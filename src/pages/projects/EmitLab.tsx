@@ -61,7 +61,7 @@ export default function EmitLab() {
       ]}
       links={[
         { label: 'CMU EMIT Lab', href: 'https://www.meche.engineering.cmu.edu/faculty/emit-lab.html' },
-        { label: 'GitHub - Weld-Recreation', href: 'https://github.com/CMU-EMIT-Lab/Weld-Recreation' }
+        { label: 'EMIT Lab on GitHub', href: 'https://github.com/CMU-EMIT-Lab' },
       ]}
       slots={
         <>

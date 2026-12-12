@@ -15,6 +15,28 @@ async function visit(page: Page, path: string) {
 }
 
 test.describe('portfolio smoke tests', () => {
+  test('shows skill evidence and opens project links on a narrow screen', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.goto('./');
+
+    const skills = page.getByRole('group', { name: 'Skills' });
+    await expect(skills.getByRole('button', { name: 'Field testing', pressed: true })).toBeVisible();
+    await expect(page.getByText(/documented mobility tests with Leica tracking/)).toBeVisible();
+
+    const cad = skills.getByRole('button', { name: 'Mechanical CAD' });
+    await cad.focus();
+    await page.keyboard.press('Enter');
+    await expect(cad).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByText(/Redesigned the stereo camera shroud for MoonRanger/)).toBeVisible();
+    await expect(page.getByText(/documented mobility tests with Leica tracking/)).toHaveCount(0);
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+    await expect(page.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/Vian-G');
+
+    await page.getByRole('group', { name: 'Case studies' }).getByRole('link', { name: 'MoonRanger' }).click();
+    await expect(page).toHaveURL(/#\/projects\/moon-ranger$/);
+    await expect(page.getByRole('heading', { level: 1, name: /MoonRanger/ })).toBeVisible();
+  });
+
   test('renders the primary pages', async ({ page }) => {
     await visit(page, '');
     await expect(page.getByRole('heading', { name: /Vian Garg/ })).toBeVisible();
