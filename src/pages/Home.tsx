@@ -8,9 +8,9 @@ import { ArrowUpRight, ArrowRight } from 'lucide-react';
 import { Link } from 'wouter';
 import { useSEO } from '@/hooks/use-seo';
 import { ResumeAction } from '@/components/ui/ResumeAction';
+import { SkillGraph } from '@/components/ui/SkillGraph';
 import { EMAIL, LOCATION_STATUS } from '@/config/contact';
 import { projects } from '@/config/projects';
-import { skills } from '@/config/skills';
 import { imageAttributes } from '@/types/images';
 
 const featuredProjects = projects.filter((p) => p.featured);
@@ -140,25 +140,17 @@ export default function Home() {
       <section className="grid grid-cols-1 md:grid-cols-12 gap-8">
         <div className="col-span-1 md:col-span-4 flex flex-col gap-4">
           <h2 className="font-mono text-sm uppercase tracking-widest text-primary flex items-center gap-2">
-            03_CAPABILITIES
+            03_SKILL_GRAPH
             <div className="w-full h-px bg-primary/30 flex-1 hidden md:block" />
           </h2>
           <p className="font-sans text-sm text-muted-foreground">
-            Core competencies across the hardware-software boundary. Tested in lab and competitive robotics environments.
+            Select a skill to see where I put it to work. Open a project for the full case study.
           </p>
         </div>
         
         <div className="col-span-1 md:col-span-8">
           <PaperSheet className="p-6 md:p-8 flex flex-col gap-8" variant="clipped">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-              {skills.map((skill) => (
-                <div key={skill.label} className="flex flex-col gap-2 border-l-2 border-border pl-4">
-                  <div className="font-mono text-xs text-muted-foreground uppercase">{skill.label}</div>
-                  <div className="font-sans font-medium text-foreground">{skill.title}</div>
-                  <div className="font-sans text-sm text-secondary-foreground leading-relaxed mt-1">{skill.description}</div>
-                </div>
-              ))}
-            </div>
+            <SkillGraph />
           </PaperSheet>
         </div>
       </section>

@@ -66,7 +66,7 @@ export default function MoonMiners() {
         { src: moonMinersPhoto4, caption: 'Mobility test bed', altText: 'Mobility test bed for evaluating rover performance' },
       ]}
       links={[
-        { label: 'Moon Miners', href: 'https://cmu-moon-miners.com' },
+        { label: 'Moon Miners', href: 'https://www.cmu-moon-miners.com/' },
       ]}
       slots={
         <section aria-labelledby="lunabotics-gallery" className="flex flex-col gap-5">
