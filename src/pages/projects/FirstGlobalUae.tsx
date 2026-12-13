@@ -17,17 +17,16 @@ export default function FirstGlobalUae() {
       subtitle="Led the UAE's 22-member national team at FIRST Global 2024 in Athens, Greece."
       metadata={[
         { key: 'ROLE', value: 'National Robotics Vice President' },
-        { key: 'CONTEXT', value: 'FIRST Global 2024 — Athens, Greece' },
+    { key: 'CONTEXT', value: 'FIRST Global 2024 – Athens, Greece' },
         { key: 'TOOLS', value: 'Mechanical Design, Team Leadership, Cascade Lift Mechanisms, Omni-Wheel Drivetrains' },
-        { key: 'TIMEFRAME', value: 'Jun 2024 – Oct 2024' },
+        { key: 'TIMEFRAME', value: 'Jan – Oct 2024' },
         { key: 'STATUS', value: 'Completed' },
       ]}
       brief="Led the UAE's 22-member national team to a 2nd-of-193-countries finish at FIRST Global 2024 in Athens, Greece."
       objective="Build a competition robot and lead the UAE national team to a top finish at FIRST Global 2024."
       workedOn={[
         'Led a 22-member national team as Robotics Vice President',
-        'Designed a robot with a 6-foot telescoping cascade lift',
-        'Implemented an omni-wheel drivetrain for omnidirectional mobility',
+        'Helped engineer the competition robot, including its 6-foot telescoping cascade lift and omni-wheel drivetrain',
       ]}
       approach={[
         'Mechanical Design',
@@ -43,7 +42,7 @@ export default function FirstGlobalUae() {
         label: 'SYSTEM SCHEMATIC / CONCEPTUAL',
         svg: <SystemsRibbonSvg activeState="06" />,
       }}
-      reinforced="Achieved a 2nd-of-193-countries finish with a robot featuring a 6-foot telescoping cascade lift and omni-wheel drivetrain. Led a 22-member national team as Robotics Vice President at FIRST Global 2024 in Athens, Greece."
+      reinforced="Team UAE placed second among 193 countries and scored a record 172 points at FIRST Global 2024."
       photos={[
         { src: firstGlobalUaePhoto, caption: 'Team UAE at FIRST Global 2024', altText: 'Team UAE at the FIRST Global 2024 competition in Athens' },
         { src: firstGlobalUaePhoto2, caption: 'Cascade lift mechanism', altText: '6-foot telescoping cascade lift mechanism on the competition robot' },

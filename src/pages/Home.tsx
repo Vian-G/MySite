@@ -14,6 +14,15 @@ import { projects } from '@/config/projects';
 import { imageAttributes } from '@/types/images';
 
 const featuredProjects = projects.filter((p) => p.featured);
+const selectedProjects = ['moon-ranger', 'flight-simulator', 'halcon', 'rethink-the-rink', 'first-global-uae']
+  .flatMap((slug) => projects.filter((project) => project.slug === slug));
+
+const metrics = [
+  { value: '1.55', label: 'Drawbar-pull ratio on BP-1 lunar simulant' },
+  { value: '296', label: 'Offline tests for EMIT robot and welder controls' },
+  { value: '5 s', label: 'SPIRIT team race-time improvement' },
+  { value: '$1,000', label: 'AppLovin prize at TartanHacks' },
+];
 
 export default function Home() {
   useSEO('Vian Garg | ECE + Robotics', 'Portfolio of Vian Garg, an ECE student with a Robotics minor working across robotics, automation, controls, autonomous systems, and embedded perception.');
@@ -40,8 +49,9 @@ export default function Home() {
             <span className="text-muted-foreground italic text-4xl md:text-6xl lg:text-7xl block mt-2">ECE + Robotics</span>
           </h1>
           
-          <div className="max-w-2xl font-sans text-lg text-secondary-foreground leading-relaxed mt-4">
-            Sophomore at Carnegie Mellon University specializing in the mechanical-electrical synthesis of autonomous systems. Focused on embedded hardware, computer vision, and industrial robotics integration.
+          <div className="max-w-2xl font-sans text-lg text-secondary-foreground leading-relaxed mt-4 space-y-3">
+            <p className="font-serif text-2xl text-foreground sm:text-3xl">I build autonomous machines from mechanism to motion.</p>
+            <p>I'm an Electrical and Computer Engineering student at Carnegie Mellon University who works across mechanical design, embedded control, perception, and physical testing. My projects range from lunar-rover mobility and industrial robotic welding to composite race vehicles and physics-based simulation.</p>
           </div>
           
           <div className="flex flex-wrap gap-4 mt-4">
@@ -75,6 +85,15 @@ export default function Home() {
         </div>
       </section>
 
+      <dl aria-label="Project results" className="grid grid-cols-2 gap-4 border-y border-border py-5 sm:grid-cols-4 sm:gap-6">
+        {metrics.map(({ value, label }) => (
+          <div key={label} className="flex flex-col gap-1 border-l-2 border-primary/30 pl-3">
+            <dt className="text-xs leading-snug text-muted-foreground sm:text-sm">{label}</dt>
+            <dd className="order-first font-serif text-2xl text-foreground sm:text-3xl">{value}</dd>
+          </div>
+        ))}
+      </dl>
+
       {/* About Snapshot */}
       <section className="flex flex-col gap-6 items-start">
         <h2 className="font-mono text-sm uppercase tracking-widest text-primary flex items-center gap-2 w-full">
@@ -84,7 +103,7 @@ export default function Home() {
         <PaperSheet className="p-6 md:p-8 max-w-3xl" variant="default">
           <div className="font-mono text-xs text-muted-foreground mb-4">{LOCATION_STATUS}</div>
           <p className="font-sans text-lg text-foreground leading-relaxed">
-            I am a sophomore at Carnegie Mellon University studying Electrical and Computer Engineering with a minor in Robotics. I am most interested in the intersection of disciplines: where mechanical systems meet electronics, where sensors inform software, and where theory turns into physical action. I am currently looking for internship opportunities in robotics, embedded systems, and controls.
+            I'm looking for internship opportunities in robotics, embedded systems, controls, and hardware-software integration.
           </p>
           <div className="mt-6">
             <Link href="/about" className="outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-[2px] inline-block">
@@ -130,6 +149,22 @@ export default function Home() {
                     ))}
                   </div>
                 </div>
+              </PaperSheet>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="selected-work" className="flex flex-col gap-6">
+        <h2 id="selected-work" className="font-mono text-sm uppercase tracking-widest text-primary border-b border-border pb-4">
+          Selected work
+        </h2>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {selectedProjects.map((project) => (
+            <Link key={project.id} href={project.href} className="group block rounded-[2px] outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <PaperSheet isInteractive className="flex h-full flex-col gap-2 p-5 group-hover:border-primary/40 transition-colors" variant="default">
+                <h3 className="font-serif text-xl text-foreground transition-colors group-hover:text-primary">{project.title}</h3>
+                <p className="text-sm leading-relaxed text-secondary-foreground">{project.result}</p>
               </PaperSheet>
             </Link>
           ))}

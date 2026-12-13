@@ -7,7 +7,9 @@ const projectRoutes = [
   { path: 'skyryder', title: 'Skyryder' },
   { path: 'spirit-buggy', title: 'SPIRIT Buggy' },
   { path: 'first-global-uae', title: 'FIRST Global Team UAE 2024' },
-  { path: 'halcon', title: 'HALCON — Aerodynamics Internship' },
+  { path: 'halcon', title: 'HALCON – Aerodynamics Internship' },
+  { path: 'flight-simulator', title: 'Flight Simulator' },
+  { path: 'rethink-the-rink', title: 'Rethink the Rink' },
 ] as const;
 
 async function visit(page: Page, path: string) {
@@ -21,18 +23,26 @@ test.describe('portfolio smoke tests', () => {
 
     const skills = page.getByRole('group', { name: 'Skills' });
     await expect(skills.getByRole('button', { name: 'Field testing', pressed: true })).toBeVisible();
-    await expect(page.getByText(/documented mobility tests with Leica tracking/)).toBeVisible();
+    await expect(page.getByText(/aligned Leica ground-travel/i)).toBeVisible();
 
     const cad = skills.getByRole('button', { name: 'Mechanical CAD' });
     await cad.focus();
     await page.keyboard.press('Enter');
     await expect(cad).toHaveAttribute('aria-pressed', 'true');
     await expect(page.getByText(/Redesigned the stereo camera shroud for MoonRanger/)).toBeVisible();
-    await expect(page.getByText(/documented mobility tests with Leica tracking/)).toHaveCount(0);
+    await expect(page.getByText(/aligned Leica ground-travel/i)).toHaveCount(0);
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
     await expect(page.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/Vian-G');
 
-    await page.getByRole('group', { name: 'Case studies' }).getByRole('link', { name: 'MoonRanger' }).click();
+    const caseStudies = page.getByRole('group', { name: 'Case studies' });
+    await expect(caseStudies.getByRole('link')).toHaveCount(5);
+    await skills.getByRole('button', { name: 'Embedded controls' }).click();
+    await expect(page.getByText(/latched fault shutdown/)).toBeVisible();
+    await expect(caseStudies.getByRole('link', { name: 'SPIRIT Buggy' })).toHaveAttribute('href', '#/projects/spirit-buggy');
+    await skills.getByRole('button', { name: 'Simulation & analysis' }).click();
+    await expect(page.getByText(/connected it to a 3D Ursina interface/)).toBeVisible();
+    await expect(caseStudies.getByRole('link', { name: 'Flight Simulator' })).toHaveAttribute('href', '#/projects/flight-simulator');
+    await caseStudies.getByRole('link', { name: 'MoonRanger' }).click();
     await expect(page).toHaveURL(/#\/projects\/moon-ranger$/);
     await expect(page.getByRole('heading', { level: 1, name: /MoonRanger/ })).toBeVisible();
   });
@@ -59,7 +69,7 @@ test.describe('portfolio smoke tests', () => {
       await visit(page, `projects/${project.path}`);
       await expect(page.getByRole('heading', { level: 1, name: new RegExp(project.title) })).toBeVisible();
       await expect(page.getByText('Overview', { exact: true })).toBeVisible();
-      await expect(page.getByRole('tab')).toHaveCount(7);
+      await expect(page.getByRole('tab')).toHaveCount(projectRoutes.length);
       await expect(page.getByRole('tab', { selected: true })).toHaveCount(1);
     });
   }
@@ -114,20 +124,26 @@ test.describe('portfolio smoke tests', () => {
     await expect.poll(steps).toBeGreaterThan(reducedSteps);
   });
 
-  test('shows seven archive entries and keeps animated illustrations separate from diagrams', async ({ page }, testInfo) => {
+  test('shows nine archive entries and keeps animated illustrations separate from diagrams', async ({ page }, testInfo) => {
     await visit(page, 'projects');
-    await expect(page.getByText('PROJECT ARCHIVE / 07 ENTRIES')).toBeVisible();
-    await expect(page.locator('[id^="project-"]')).toHaveCount(7);
+    await expect(page.getByText('PROJECT ARCHIVE / 09 ENTRIES')).toBeVisible();
+    await expect(page.locator('[id^="project-"]')).toHaveCount(projectRoutes.length);
     await expect(page.locator('aside svg')).toHaveCount(7);
     await expect(page.locator('aside img')).toHaveCount(0);
     await visit(page, '');
     const featured = page.locator('section').filter({ has: page.getByRole('heading', { name: '02_FEATURED_PROJECTS' }) });
     await expect(featured.getByRole('heading', { level: 3 })).toHaveText([
-      'CMU Moon Miners — NASA Lunabotics', 'EMIT Lab — Robotic Welding', 'SPIRIT Buggy — CMU Buggy',
+    'CMU Moon Miners – NASA Lunabotics', 'EMIT Lab – Robotic Welding', 'SPIRIT Buggy – CMU Buggy',
     ]);
     await expect(featured.locator('svg animateTransform').first()).toBeAttached();
     await expect(featured.locator('img')).toHaveCount(3);
     await expect(featured.locator('img').first()).toHaveCSS('opacity', '0');
+    const selected = page.getByRole('region', { name: 'Selected work' });
+    await expect(selected.getByRole('link')).toHaveCount(5);
+    for (const [index, slug] of ['moon-ranger', 'flight-simulator', 'halcon', 'rethink-the-rink', 'first-global-uae'].entries()) {
+      await expect(selected.getByRole('link').nth(index)).toHaveAttribute('href', `#/projects/${slug}`);
+    }
+    await expect(page.locator('dl[aria-label="Project results"] dd')).toHaveText(['1.55', '296', '5 s', '$1,000']);
     await featured.screenshot({ path: testInfo.outputPath('featured-animations.png'), animations: 'disabled', style: 'header { visibility: hidden; }' });
   });
 
@@ -155,9 +171,9 @@ test.describe('portfolio smoke tests', () => {
   }
 
   for (const viewport of [{ width: 375, height: 812 }, { width: 1440, height: 1000 }]) {
-    test(`updated content fits ${viewport.width}px and loads its images`, async ({ page }, testInfo) => {
-      await page.setViewportSize(viewport);
-      for (const path of ['', 'about', 'projects', 'projects/moon-miners', 'projects/emit-lab', 'projects/spirit-buggy', 'projects/skyryder', 'projects/halcon']) {
+    for (const path of ['', 'about', 'projects', ...projectRoutes.map((project) => `projects/${project.path}`)]) {
+      test(`${path || 'home'} fits ${viewport.width}px and loads its images`, async ({ page }, testInfo) => {
+        await page.setViewportSize(viewport);
         await visit(page, path);
         await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
         for (const image of await page.locator('img:visible').all()) {
@@ -178,8 +194,8 @@ test.describe('portfolio smoke tests', () => {
         }
         await page.screenshot({ path: testInfo.outputPath(`${path.replaceAll('/', '-') || 'home'}.png`), fullPage: true, animations: 'disabled' });
         if (!path) await page.screenshot({ path: testInfo.outputPath('home-viewport.png'), animations: 'disabled' });
-      }
-    });
+      });
+    }
   }
 
   test('safely falls back from an unknown route', async ({ page }) => {
@@ -190,6 +206,9 @@ test.describe('portfolio smoke tests', () => {
 
   test('shows the resume verification dialog before a download', async ({ page }) => {
     await visit(page, 'resume');
+    const pdf = await page.request.get('./vian-garg-resume.pdf');
+    expect(pdf.ok()).toBe(true);
+    expect(pdf.headers()['content-type']).toContain('application/pdf');
     await page.getByRole('button', { name: /Download PDF/ }).click();
 
     const dialog = page.getByRole('dialog');

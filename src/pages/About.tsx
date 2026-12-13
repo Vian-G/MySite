@@ -27,7 +27,7 @@ const stats: { label: string; value: string }[] = [
 export default function About() {
   useSEO(
     'About | Vian Garg',
-    'Vian Garg — ECE + Robotics at Carnegie Mellon. Systems engineer working across mechanical-electrical interfaces, autonomous navigation, and industrial robotics.',
+    'Vian Garg studies ECE and robotics at Carnegie Mellon and works across mechanical-electrical interfaces, autonomous navigation, and industrial robotics.',
   );
 
   return (
@@ -100,7 +100,7 @@ export default function About() {
             <PaperSheet className="p-6 md:p-8" variant="clipped">
               <div className="flex flex-col gap-5 font-sans text-foreground leading-relaxed">
                 <p>
-                  Most interesting problems live at an interface — mechanical meets electrical, sensor data meets a control loop, a human operator meets an industrial robot. I gravitate toward those seams because that's where the spec sheet ends and the real engineering starts.
+                  Most interesting problems live at an interface. Mechanical meets electrical, sensor data meets a control loop, and a human operator meets an industrial robot. I gravitate toward those seams because that's where the spec sheet ends and the real engineering starts.
                 </p>
                 <p>
                   I try to understand the full stack before touching any layer of it. On Moon Miners I read the Nav2 docs, benchmarked costmap parameters against our physical track geometry, and only then tuned. On the UR10e project I mapped the motion-capture pipeline end-to-end before writing a line of URScript.
@@ -135,7 +135,7 @@ export default function About() {
             <PaperSheet className="p-6 md:p-8" variant="default">
               <div className="flex flex-col gap-4 font-sans text-foreground leading-relaxed">
                 <p>
-                  Actively seeking summer and co-op internships in <strong>robotics</strong>, <strong>embedded systems</strong>, and <strong>controls</strong> — particularly at companies building physical AI, field robotics, or industrial automation.
+                  Actively seeking summer and co-op internships in <strong>robotics</strong>, <strong>embedded systems</strong>, and <strong>controls</strong>, particularly at companies building physical AI, field robotics, or industrial automation.
                 </p>
                 <ul className="grid grid-cols-1 gap-2 mt-2">
                   {[

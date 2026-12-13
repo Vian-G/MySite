@@ -6,23 +6,23 @@ export type SkillCategory = {
 
 export const skills: SkillCategory[] = [
   {
-    label: 'Hardware / Embedded',
-    title: 'Microcontrollers, PCB Design, Sensors',
-    description: 'STM32, ESP32, Altium Designer, I2C/SPI/UART, Motor Drivers, Power Electronics.',
-  },
-  {
     label: 'Software / Controls',
-    title: 'RTOS, Kinematics, Control Theory',
-    description: 'C/C++, Python, ROS2, PID, State Estimation, Trajectory Generation.',
+    title: 'Autonomy, Robot Motion, Computer Vision',
+    description: 'Python, C, C++, MATLAB, URScript, ROS 2, Nav2, Yaskawa YMConnect, Git, and Linux/SSH.',
   },
   {
-    label: 'Perception',
-    title: 'Computer Vision, Sensor Fusion',
-    description: 'OpenCV, LiDAR integration, Kalman Filters, SLAM fundamentals.',
+    label: 'Robotics / Embedded',
+    title: 'Teleoperation, Instrumentation, Robot Integration',
+    description: 'ESP32, UR10e, welding process telemetry, thermocouple instrumentation, relay control, KiCad, and LTspice.',
   },
   {
-    label: 'Mechanical',
-    title: 'CAD, Rapid Prototyping',
-    description: 'SolidWorks, 3D Printing, Machining fundamentals, Actuator sizing.',
+    label: 'Mechanical Design',
+    title: 'CAD, Fabrication, Structural Analysis',
+    description: 'Onshape, SolidWorks, ANSYS, composite fabrication, and metal fabrication.',
+  },
+  {
+    label: 'Simulation / Analysis',
+    title: 'Flight Dynamics, CFD, Physical and Software Testing',
+    description: 'Ursina, Pygame, state-space modeling, six-degree-of-freedom dynamics, ANSYS Fluent, XFLR5, offline regression testing, Leica metrology, and drawbar testing.',
   },
 ];

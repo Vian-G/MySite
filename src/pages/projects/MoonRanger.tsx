@@ -1,5 +1,4 @@
 import { ProjectLayout } from '@/components/layout/ProjectLayout';
-import { TechnicalFigure } from '@/components/ui/TechnicalFigure';
 import { SystemsRibbonSvg } from '@/components/ui/SystemsRibbonSvg';
 import { useSEO } from '@/hooks/use-seo';
 import moonRangerPhoto from '@/assets/projects/moon-ranger.jpg?format=webp&w=1280&quality=82';
@@ -7,44 +6,37 @@ import moonRangerPhoto2 from '@/assets/projects/moon-ranger-2.jpg?format=webp&w=
 import moonRangerPhoto3 from '@/assets/projects/moon-ranger-3.jpg?format=webp&w=1280&quality=82';
 
 export default function MoonRanger() {
-  useSEO('MoonRanger — NASA Lunar Rover | Vian Garg', 'Mechanical contributions to a CMU / Astrobotic / NASA autonomous lunar rover launching in 2029.');
+useSEO('MoonRanger – Stereo Camera Shroud | Vian Garg', 'A stereo camera shroud redesign for chassis fit, sensor visibility, and mounting clearance on the MoonRanger lunar rover.');
 
   return (
     <ProjectLayout
       slug="moon-ranger"
       plateText="PROJECT 03 / LUNAR MISSION"
-      title="MoonRanger — NASA Lunar Rover Mission"
-      subtitle="Mechanical contributions to a CMU / Astrobotic / NASA autonomous lunar rover."
+      title="MoonRanger – Stereo Camera Shroud Redesign"
+      subtitle="Chassis fit, mounting clearance, and sensor visibility for a lunar rover’s stereo camera assembly."
       metadata={[
-        { key: 'ROLE', value: 'Mechanical Engineer' },
+        { key: 'ROLE', value: 'Mechanical Design Contributor' },
         { key: 'CONTEXT', value: 'CMU / Astrobotic / NASA Ames' },
-        { key: 'TOOLS', value: 'SolidWorks, CAD, Mechanical Design, Stereo Vision Hardware Integration' },
-        { key: 'TIMEFRAME', value: 'Jan 2026 – Present' },
-        { key: 'STATUS', value: 'Active — launches 2029' },
+        { key: 'TOOLS', value: 'Mechanical CAD, fastener design, stereo vision hardware' },
+        { key: 'TIMEFRAME', value: 'Spring 2026' },
       ]}
-      brief="A CMU / Astrobotic / NASA Ames autonomous lunar rover launching in 2029 to search for water ice at the Moon's south pole."
-      objective="Redesign the camera shroud housing MoonRanger's stereo-vision navigation system to survive the lunar environment."
+      brief="I revised the stereo camera shroud on MoonRanger, an autonomous lunar rover developed by CMU, Astrobotic, and NASA Ames."
+      objective="Improve how the shroud fits the chassis while preserving sensor visibility and meeting mounting constraints."
       workedOn={[
-        "Redesigned the camera shroud housing MoonRanger's stereo-vision navigation sensors",
-        'Ensured structural and thermal integrity for the lunar south pole environment',
-        'Collaborated with CMU Robotics Institute and Astrobotic hardware teams',
+        'Adjusted the upper shroud geometry to fit the chassis and revised the mounting geometry around the stereo camera assembly.',
+        'Revised one- and two-bolt mounting options and fastener clearance, added material where needed for fasteners, unified wall thickness, and added fillets.',
       ]}
       approach={[
-        'SolidWorks',
-        'CAD',
-        'Mechanical Design',
+        'Mechanical CAD',
+        'Design for integration',
+        'Fastener design',
         'Stereo Vision Hardware',
-        'Thermal Analysis',
-      ]}
-      challenges={[
-        'Designing a shroud that protects stereo sensors across extreme lunar temperature swings.',
-        'Meeting mass and volume constraints on a suitcase-sized rover.',
       ]}
       primaryFigure={{
         label: 'SYSTEM SCHEMATIC / CONCEPTUAL',
         svg: <SystemsRibbonSvg activeState="03" />,
       }}
-      reinforced="Redesigned the camera shroud protecting MoonRanger's stereo-vision navigation system. The rover launches in 2029 aboard Firefly Aerospace's Blue Ghost lander to the lunar south pole — the first first-year-student mechanical contribution to a NASA flight mission at CMU."
+      reinforced="Integrated Revision 1 of the stereo camera shroud into the full rover CAD model."
       photos={[
         { src: moonRangerPhoto, caption: 'MoonRanger lunar render', altText: 'MoonRanger lunar render' },
         { src: moonRangerPhoto2, caption: 'Exploded CAD view', altText: 'Exploded CAD view' },
@@ -53,13 +45,6 @@ export default function MoonRanger() {
       links={[
         { label: 'MoonRanger', href: 'https://labs.ri.cmu.edu/moonranger/' },
       ]}
-      slots={
-        <>
-          <TechnicalFigure caption="Camera shroud CAD" altText="Reserved figure slot for camera shroud CAD model" isSlot />
-          <TechnicalFigure caption="Thermal analysis" altText="Reserved figure slot for thermal analysis results" isSlot />
-          <TechnicalFigure caption="Assembly view" altText="Reserved figure slot for full rover assembly view" isSlot />
-        </>
-      }
     />
   );
 }

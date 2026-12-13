@@ -40,7 +40,7 @@ export default function Resume() {
           </div>
 
           <p className="mt-6 font-mono text-[10px] text-muted-foreground uppercase tracking-wider">
-            A quick human check runs before the file opens — it takes about a second.
+            A quick human check takes about a second before the file opens.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-3 border-t border-border/50 pt-8 mt-8">
