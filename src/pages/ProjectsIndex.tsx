@@ -7,7 +7,7 @@ import { SystemsRibbonSvg, type ProjectId } from '@/components/ui/SystemsRibbonS
 import { useSEO } from '@/hooks/use-seo';
 import { useSidebarParallax } from '@/hooks/use-sidebar-parallax';
 import { usePageTransition } from '@/components/layout/PageTransitionOverlay';
-import { projects } from '@/config/projects';
+import { projects, projectNavLabel } from '@/config/projects';
 import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'wouter';
 
@@ -46,7 +46,7 @@ export default function ProjectsIndex() {
           {projects.map((prj, i) => (
             <div key={prj.id} id={`project-${prj.id}`} className="flex flex-col gap-6">
               <SectionHead>
-                {prj.id} / {prj.title.split('—')[0].split('/')[0].trim().toUpperCase()}
+                {projectNavLabel(prj)}
               </SectionHead>
 
               <div className="flex flex-col gap-3 w-full bg-secondary/30 p-6 border border-border/50">
@@ -115,7 +115,7 @@ export default function ProjectsIndex() {
         {/* RIGHT — all project animations, proportional scroll */}
         <div className="hidden lg:block relative">
           <aside ref={sidebarRef} className="flex flex-col gap-5 will-change-transform">
-            {projects.map((prj) => (
+            {projects.filter((prj) => prj.hasSchematic !== false).map((prj) => (
               <div key={prj.id} className="flex flex-col gap-2">
                 <div className="w-full aspect-square border border-border/50 bg-[#E8E6D9] p-6 shadow-[inset_0_1px_4px_rgba(0,0,0,0.05)] overflow-hidden">
                   <SystemsRibbonSvg activeState={prj.id as ProjectId} className="w-full h-full" />

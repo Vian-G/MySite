@@ -6,7 +6,9 @@ import { cn } from '@/lib/utils';
 const projectLabels = {
   'moon-miners': 'Moon Miners',
   'emit-lab': 'EMIT Lab',
+  'spirit-buggy': 'SPIRIT Buggy',
   'moon-ranger': 'MoonRanger',
+  'flight-simulator': 'Flight Simulator',
 } as const;
 
 type ProjectSlug = keyof typeof projectLabels;
@@ -21,17 +23,17 @@ const projectNodes = projects.flatMap(({ slug, href }) => {
 const skills: Skill[] = [
   {
     label: 'Field testing',
-    evidence: { 'moon-miners': 'Evaluated rover traction on lunar regolith simulant and documented mobility tests with Leica tracking.' },
+    evidence: { 'moon-miners': 'Aligned Leica ground-travel, motor encoder, and drawbar force measurements across 13 rover trials.' },
   },
   {
     label: 'Test automation',
-    evidence: { 'emit-lab': 'Built MATLAB/C++ tools and offline tests for Yaskawa welding experiments and ESAB telemetry.' },
+    evidence: { 'emit-lab': 'Validated command readback, stop, and fault handling with 296 offline tests for robot and welder control tooling.' },
   },
   {
     label: 'Embedded controls',
     evidence: {
       'moon-miners': 'Built ESP32 teleoperation with explicit arming, deadman controls, and disconnect handling.',
-      'emit-lab': 'Integrated robot commands and welding-system feedback into a recorded experiment workflow.',
+      'spirit-buggy': 'Built a Python thermal controller with four thermocouple inputs and latched fault shutdown.',
     },
   },
   {
@@ -40,6 +42,10 @@ const skills: Skill[] = [
       'moon-miners': 'Developed and tested rover track designs on lunar regolith simulant.',
       'moon-ranger': 'Redesigned the stereo camera shroud for MoonRanger.',
     },
+  },
+  {
+    label: 'Simulation & analysis',
+    evidence: { 'flight-simulator': 'Built a six-degree-of-freedom flight model and connected it to a 3D Ursina interface.' },
   },
 ];
 

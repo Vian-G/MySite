@@ -8,33 +8,35 @@ import ur10ePhoto2 from '@/assets/projects/ur10e-2.jpg?format=webp&w=1280&qualit
 import ur10ePhoto3 from '@/assets/projects/ur10e-3.jpg?format=webp&w=1280&quality=82';
 
 export default function EmitLab() {
-  useSEO('EMIT Lab — Robotic Welding | Vian Garg', 'Robotic welding research at CMU EMIT Lab: UR10e motion recreation and Yaskawa experiment software, simulation, and logging.');
+useSEO('EMIT Lab – Robotic Welding | Vian Garg', 'Robotic welding research at CMU EMIT Lab: UR10e motion recreation and Yaskawa experiment software, simulation, and logging.');
 
   return (
     <ProjectLayout
       slug="emit-lab"
       plateText="PROJECT 02 / EMIT LAB"
-      title="EMIT Lab — Robotic Welding"
+      title="EMIT Lab – Robotic Welding"
       subtitle="Human-motion recreation and industrial welding experiment software at CMU."
       metadata={[
         { key: 'ROLE', value: 'Robotics Researcher' },
         { key: 'CONTEXT', value: 'CMU Engineering Materials for Transformative Technologies Lab' },
         { key: 'TOOLS', value: 'UR10e, URScript, Python, MATLAB, C++, YMConnect, ESAB' },
-        { key: 'TIMEFRAME', value: 'Jan 2026 – Present' },
+        { key: 'TIMEFRAME', value: 'May 2026 – Present' },
         { key: 'STATUS', value: 'Active' },
       ]}
-      brief="My work at CMU's EMIT Lab spans two robotic welding workstreams: recreating human motion on a UR10e cobot, and developing MATLAB/C++ software for Yaskawa welding experiments. Both connect operator intent to inspectable robot workflows, with simulation and recorded evidence supporting validation."
-      objective="Build tools that connect human motion and experiment preparation to reviewed robot programs, while keeping offline validation distinct from physical operation."
+      brief="I build software that connects perception, robot motion, welding hardware, and experiment telemetry across UR10e and Yaskawa robotic welding workflows."
+      objective="Translate weld waypoints into inspectable robot programs and measure how the robot and welder respond during experiments."
       workedOn={[
-        'Bridged human motion input to UR10e execution via URScript',
+        'Built a Python pipeline that converts computer-vision-detected weld waypoints into URScript for a UR10e cobot',
         'Engineered remote validation infrastructure for uploading and testing scripts over VPN via SSH',
         'Mapped the full motion-capture pipeline end-to-end before writing a line of URScript',
         'Developed a MATLAB experiment interface and C++ gateway for Yaskawa robot jobs, ESAB welding integration, simulation, and session logging',
+        'Automated physical wire-feed and travel-speed sweeps, then aligned robot and welder logs to compare commanded and measured speeds and identify delayed arc feedback',
       ]}
       approach={[
         'UR10e',
         'URScript',
         'Python',
+        'Computer vision',
         'EtherNet/IP',
         'SSH',
         'Industrial Robotics',
@@ -53,7 +55,7 @@ export default function EmitLab() {
         svg: <SystemsRibbonSvg activeState="02" />,
         caption: 'Animated robot-arm illustration. The software architecture diagram is shown separately below.',
       }}
-      reinforced="Built remote URScript validation infrastructure and a shared interface for Yaskawa welding experiments. The October 28, 2026 report records 215 passing Yaskawa offline tests after rebuilding the gateway, plus 12 additional affected layout tests. Simulation, mocks, and native fake transport support software validation; they do not establish physical robot or welding operation. Live Yaskawa workflow acceptance remains pending."
+      reinforced="Validated command readback, stop, and fault handling with 296 offline tests for the robot and welder control tooling. Separate physical sweeps and synchronized logs exposed a delay in arc feedback."
       photos={[
         { src: ur10ePhoto, caption: 'UR10e robot arm', altText: 'UR10e six-axis cobot arm in the CMU lab' },
         { src: ur10ePhoto2, caption: 'ESAB U82 Welder', altText: 'ESAB U82 Welder used in the welding process' },
@@ -67,7 +69,7 @@ export default function EmitLab() {
         <>
           <section aria-labelledby="ur10e-workstream" className="flex flex-col gap-4">
             <h3 id="ur10e-workstream" className="font-serif text-2xl">UR10e / Human-motion recreation</h3>
-            <p className="leading-relaxed">I mapped the motion-capture pipeline end to end and developed the URScript layer connecting human motion to UR10e execution. Remote upload and script testing over VPN and SSH made it possible to inspect programs without being in the lab.</p>
+            <p className="leading-relaxed">I mapped the motion-capture pipeline and built the Python perception-to-motion layer that turned detected weld waypoints into URScript. Remote upload and script testing over VPN and SSH made it possible to inspect programs without being in the lab.</p>
           </section>
           <section aria-labelledby="yaskawa-workstream" className="flex flex-col gap-4">
             <h3 id="yaskawa-workstream" className="font-serif text-2xl">Yaskawa / Welding experiment software</h3>

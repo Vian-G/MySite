@@ -131,7 +131,7 @@ export function ResumeVerifyDialog({ open, onOpenChange, onVerified }: ResumeVer
 
         {flagged && (
           <p className="font-mono text-[10px] uppercase tracking-wider text-primary" role="alert">
-            Verification failed — please try again.
+            Verification failed. Please try again.
           </p>
         )}
       </DialogContent>

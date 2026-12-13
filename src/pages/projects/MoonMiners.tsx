@@ -14,37 +14,38 @@ import trackingSetup from '@/assets/projects/moon-miners-tracking-setup.jpg?form
 import trackingResults from '@/assets/projects/moon-miners-tracking-results.jpg?format=webp&w=1280&quality=82';
 
 export default function MoonMiners() {
-  useSEO('Moon Miners — NASA Lunabotics | Vian Garg', 'Rover mobility, Nav2 tuning, and Python-to-ESP32 wireless teleoperation for CMU Moon Miners.');
+useSEO('Moon Miners – NASA Lunabotics | Vian Garg', 'Rover mobility, Nav2 tuning, and Python-to-ESP32 wireless teleoperation for CMU Moon Miners.');
 
   return (
     <ProjectLayout
       slug="moon-miners"
       plateText="PROJECT 01 / ROVER SYSTEMS"
-      title="CMU Moon Miners — NASA Lunabotics"
+      title="CMU Moon Miners – NASA Lunabotics"
       subtitle="Rover mobility, autonomous navigation tuning, and wireless test-bot teleoperation."
       metadata={[
-        { key: 'ROLE', value: 'Mechanical / Robotics Engineer' },
-        { key: 'CONTEXT', value: 'CMU Moon Miners — NASA Lunabotics' },
-        { key: 'TOOLS', value: 'SolidWorks, Nav2, Python, Pygame, ESP32, UDP' },
-        { key: 'TIMEFRAME', value: 'Jan 2026 – Present' },
+        { key: 'ROLE', value: 'Mobility Lead' },
+    { key: 'CONTEXT', value: 'CMU Moon Miners – NASA Lunabotics' },
+        { key: 'TOOLS', value: 'Onshape, ROS 2 / Nav2, Python, ESP32, Leica metrology' },
+        { key: 'TIMEFRAME', value: 'Aug 2025 – Present' },
         { key: 'STATUS', value: 'Active' },
       ]}
-      brief="My work with CMU Moon Miners spans mechanical mobility, Nav2 tuning, and embedded teleoperation. Alongside the competition rover, I developed a Python/Pygame-to-ESP32 wireless control system for the Lunabotics test bot, TacoBell, with explicit operator arming and disconnect handling."
+      brief="I develop tracked mobility and test systems for a high-payload lunar rover, spanning mechanical design, embedded teleoperation, autonomy integration, and quantitative field testing."
       objective="Design and fabricate a high-payload autonomous lunar excavation rover capable of scoring autonomous-navigation points at the NASA Lunabotics competition."
       workedOn={[
-        'Built a high-payload autonomous lunar excavation rover',
-        'Designed and fabricated a metal track system',
-        'Tuned Nav2 voxel-costmap parameters to match the rover\'s physical mobility constraints and track geometry',
+        'Designed and fabricated a metal track system for the team’s lunar excavation rover',
+        'Synchronized Leica ground-travel measurements, motor encoder data, and drawbar force across 13 tracked-rover trials. Analyzed 11 qualifying runs to characterize traction versus slip.',
+        'Tuned ROS 2 / Nav2 voxel costmaps to match track geometry and the rover’s physical mobility constraints',
         'Built a Python/Pygame client and ESP32 firmware linked by authenticated UDP over the robot\'s Wi-Fi access point',
         'Added explicit arming, held deadman controls, stop/reset behavior, and disconnect handling without automatic rearming',
         'Packaged the Windows teleoperation client for sharing and validated software behavior separately from powered motor commissioning',
+        'Developing a repeatable tensile-testing workflow for printed track materials. The preliminary failure modes will inform the next test matrix.',
       ]}
       approach={[
-        'SolidWorks',
-        'Mechanical Design',
-        'Simulation',
-        'Nav2',
-        'Autonomous Systems',
+        'Onshape',
+        'Metal fabrication',
+        'ROS 2 / Nav2',
+        'Leica metrology',
+        'Drawbar testing',
         'Python / Pygame',
         'ESP32 firmware',
         'Authenticated UDP',
@@ -58,7 +59,7 @@ export default function MoonMiners() {
         label: 'SYSTEM SCHEMATIC / CONCEPTUAL',
         svg: <SystemsRibbonSvg activeState="01" />,
       }}
-      reinforced="Designed and fabricated a metal track system achieving a drawbar-pull ratio of 1.55 on BP-1 lunar regolith simulant. The team won the Caterpillar 'First Steps' Award for best first-year team and became the first first-year team to score autonomous-navigation points at NASA Lunabotics. For the separate TacoBell teleoperation system, the October 19, 2026 progress report records 71 passing software tests. That software milestone did not establish powered driving performance. The later October 31 tracking summary below documents separately supplied mobility-test evidence, with coordinate-unit and turning-radius qualifications retained in the chart."
+      reinforced="The metal track system achieved a drawbar-pull ratio of 1.55 on BP-1 lunar simulant. The team earned NASA Lunabotics autonomy points and won the Caterpillar First Steps Award for best first-year team. Separately, TacoBell teleoperation passed 71 software tests. An earlier mobility test series yielded 893 Leica observations for analysis."
       photos={[
         { src: moonMinersPhoto, caption: 'Team photo at University of Central Florida', altText: 'Team photo at University of Central Florida' },
         { src: moonMinersPhoto2, caption: 'Exploded CAD view', altText: 'Exploded CAD view' },

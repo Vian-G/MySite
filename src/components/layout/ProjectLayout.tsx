@@ -39,7 +39,7 @@ interface ProjectLayoutProps {
   workedOn?: string[];
   approach: string[] | React.ReactNode;
   challenges?: string[] | React.ReactNode;
-  primaryFigure: {
+  primaryFigure?: {
     svg: React.ReactNode;
     label: string;
     caption?: string;
@@ -130,7 +130,7 @@ export function ProjectLayout({
             <p className="font-sans text-lg text-muted-foreground">{subtitle}</p>
           </PaperSheet>
 
-          <TechnicalFigure
+          {primaryFigure && <TechnicalFigure
             caption={primaryFigure.caption || title}
             label={primaryFigure.label}
             altText={`Conceptual system schematic for ${title}`}
@@ -138,7 +138,7 @@ export function ProjectLayout({
             contentClassName={primaryFigure.contentClassName}
           >
             {primaryFigure.svg}
-          </TechnicalFigure>
+          </TechnicalFigure>}
 
           <div className="flex flex-col gap-3 w-full bg-secondary/30 p-6 border border-border/50">
             {metadata.map(({ key, value }) => (
@@ -201,13 +201,13 @@ export function ProjectLayout({
               </section>
             )}
 
-            <section>
+            {slots && <section>
               <SectionHead>Process and evidence</SectionHead>
               <div className="flex flex-col gap-6">
-                <p className="font-sans text-sm text-muted-foreground italic">Project illustration above; supporting diagrams and evidence below.</p>
+                {primaryFigure && <p className="font-sans text-sm text-muted-foreground italic">Project illustration above. Supporting diagrams and evidence below.</p>}
                 {slots}
               </div>
-            </section>
+            </section>}
 
             <section>
               <SectionHead>Results &amp; lessons learned</SectionHead>

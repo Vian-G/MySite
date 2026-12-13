@@ -15,7 +15,7 @@ const STATE_DESCRIPTIONS: Record<ProjectId, string> = {
   '02': 'Animated schematic of a six-axis robotic arm with each joint in continuous idle motion.',
   '03': 'Animated schematic of a four-wheeled lunar rover with a solar panel and spinning wheels.',
   '04': 'Animated schematic of a plane shown from a third-person chase view, swaying gently as the background scrolls past to convey forward flight.',
-  '05': 'Animated schematic of a CMU Sweepstakes buggy — low torpedo-shaped carbon-fiber shell, prone driver, reverse-trike wheels, driving along a flat track.',
+  '05': 'Animated schematic of a CMU Sweepstakes buggy with a low torpedo-shaped carbon-fiber shell, prone driver, and reverse-trike wheels, driving along a flat track.',
   '07': 'Animated aerodynamics illustration of a gently pitching airfoil with airflow bending in step with its tilt, representing the HALCON engineering internship.',
   '06': 'Animated schematic of a competition robot with a telescoping cascade lift extending and retracting above an omni-wheel drivetrain.',
 };

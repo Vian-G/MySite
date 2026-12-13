@@ -1,17 +1,18 @@
 import React from 'react';
+import { projects, projectNavLabel } from '@/config/projects';
 import { cn } from '@/lib/utils';
 import { Link, useLocation } from 'wouter';
 
 // ── Project sub-navigation tabs (used on individual project pages) ────────
-export const TABS = [
-  { label: '01 / MOON MINERS', href: '/projects/moon-miners' },
-  { label: '02 / EMIT LAB', href: '/projects/emit-lab' },
-  { label: '03 / MOONRANGER', href: '/projects/moon-ranger' },
-  { label: '04 / SKYRYDER', href: '/projects/skyryder' },
-  { label: '05 / SPIRIT BUGGY', href: '/projects/spirit-buggy' },
-  { label: '06 / FIRST GLOBAL UAE', href: '/projects/first-global-uae' },
-  { label: '07 / HALCON', href: '/projects/halcon' },
-];
+const shortTabLabels: Record<string, string | undefined> = {
+  'moon-miners': 'MOON MINERS',
+  'first-global-uae': 'FIRST GLOBAL UAE',
+};
+
+export const TABS = projects.map((project) => {
+  const shortLabel = shortTabLabels[project.slug];
+  return { label: shortLabel ? `${project.id} / ${shortLabel}` : projectNavLabel(project), href: project.href };
+});
 
 export function FolderTab() {
   const [location] = useLocation();

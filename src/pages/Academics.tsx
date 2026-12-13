@@ -136,7 +136,7 @@ const courses: Course[] = [
 export default function Academics() {
   useSEO(
     'Academics | Vian Garg',
-    'Academic background of Vian Garg — B.S. Electrical and Computer Engineering with a Robotics Minor at Carnegie Mellon University.',
+    'Vian Garg is pursuing a B.S. in Electrical and Computer Engineering with a Robotics minor at Carnegie Mellon University.',
   );
 
   const primaryCourses = courses.filter((c) => c.primary);
@@ -152,7 +152,7 @@ export default function Academics() {
         <h1 className="font-serif text-5xl md:text-6xl text-foreground leading-[1.05] tracking-tight">
           Academic Record
         </h1>
-        <p className="font-mono text-xs text-muted-foreground mt-3">Carnegie Mellon University — Pittsburgh, PA</p>
+        <p className="font-mono text-xs text-muted-foreground mt-3">Carnegie Mellon University, Pittsburgh, PA</p>
       </div>
 
       {/* Two-column body */}
@@ -184,7 +184,7 @@ export default function Academics() {
             <PaperSheet className="p-6 md:p-8" variant="default">
               <div className="flex flex-col gap-4 font-sans text-foreground leading-relaxed">
                 <p>
-                  My coursework sits at the intersection of robotics, embedded systems, and engineering fundamentals — building up from signal processing and circuit theory through computer architecture and systems programming to full-stack mobile robot design.
+                  My coursework sits at the intersection of robotics, embedded systems, and engineering fundamentals. It builds from signal processing and circuit theory through computer architecture and systems programming to full-stack mobile robot design.
                 </p>
                 <p>
                   The mechanical engineering and mathematics foundation feeds directly into controls and kinematics work, while the computer systems depth underpins the real-time software that runs on embedded platforms.
