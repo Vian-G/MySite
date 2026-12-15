@@ -1,14 +1,14 @@
+import { spiritShellPhoto } from '@/config/featured-media';
 import { ProjectLayout } from '@/components/layout/ProjectLayout';
 import { TechnicalFigure } from '@/components/ui/TechnicalFigure';
-import { SystemsRibbonSvg } from '@/components/ui/SystemsRibbonSvg';
 import { useSEO } from '@/hooks/use-seo';
 import heatingDiagram from '@/assets/projects/srs-heating-control.svg';
 import heatingSimulation from '@/assets/projects/srs-simulation.png?format=webp&w=1280&quality=82';
 import spiritBuggyPhoto from '@/assets/projects/spirit-buggy.jpg?format=webp&w=1280&quality=82';
 import spiritBuggyPhoto2 from '@/assets/projects/spirit-buggy-2.jpg?format=webp&w=1280&quality=82';
 import spiritBuggyPhoto3 from '@/assets/projects/spirit-buggy-3.jpg?format=webp&w=1280&quality=82';
-import carbonShell from '@/assets/projects/spirit-carbon-shell.jpg?format=webp&w=960&quality=78';
 import heatingRun from '@/assets/projects/spirit-heating-run.jpg?format=webp&w=1280&quality=82';
+import rollsStaging from '@/assets/projects/spirit-rolls-staging.jpg?format=webp&w=1280&quality=82';
 
 export default function SpiritBuggy() {
 useSEO('SPIRIT Buggy – CMU Buggy | Vian Garg', 'Composite vehicle fabrication, steering analysis, and heating-box instrumentation and thermal control for SPIRIT Buggy.');
@@ -16,7 +16,7 @@ useSEO('SPIRIT Buggy – CMU Buggy | Vian Garg', 'Composite vehicle fabrication,
   return (
     <ProjectLayout
       slug="spirit-buggy"
-      plateText="PROJECT 05 / VEHICLE FABRICATION"
+      cover={{ image: spiritShellPhoto, caption: "Carbon-fiber shell in the SPIRIT workshop.", layout: "tall" }}
       title="SPIRIT Buggy – CMU Buggy"
       subtitle="Composite vehicle fabrication, steering analysis, and heating-box instrumentation."
       metadata={[
@@ -54,15 +54,11 @@ useSEO('SPIRIT Buggy – CMU Buggy | Vian Garg', 'Composite vehicle fabrication,
         'Validating steering geometry under race loads before first physical test.',
         'Separating temperatures, software requests, and hardware state when diagnosing heating runs.',
       ]}
-      primaryFigure={{
-        label: 'SPIRIT BUGGY / ANIMATED ILLUSTRATION',
-        svg: <SystemsRibbonSvg activeState="05" />,
-        caption: 'Animated buggy illustration. Heating-box simulation and instrumentation are documented below.',
-      }}
       reinforced="The team’s race time improved by 5 seconds, about 3 percent. The heating-box thermal controller passed 16 hardware-free regression tests. Physical runs provided temperature and heater-state logs for warmup analysis."
       photos={[
         { src: spiritBuggyPhoto, caption: 'SPIRIT buggies at RaceDay 2026', altText: 'SPIRIT buggies at RaceDay 2026' },
         { src: spiritBuggyPhoto2, caption: 'Carbon fiber layup', altText: 'Carbon fiber layup process with Nomex honeycomb core' },
+        { src: rollsStaging, caption: 'SPIRIT buggies and tools staged for October practice rolls.', altText: 'Blue and red buggies on stands beside toolboxes and crates' },
         { src: spiritBuggyPhoto3, caption: 'SPIRIT buggy on track, 1985', altText: 'SPIRIT buggy on track, 1985' },
       ]}
       links={[
@@ -71,7 +67,7 @@ useSEO('SPIRIT Buggy – CMU Buggy | Vian Garg', 'Composite vehicle fabrication,
       slots={
         <>
           <section aria-labelledby="srs-heating" className="flex flex-col gap-4">
-            <h3 id="srs-heating" className="font-serif text-2xl">SRS / Heating-box monitoring &amp; control simulation</h3>
+            <h3 id="srs-heating" className="site-entry-title">SRS / Heating-box monitoring &amp; control simulation</h3>
             <p className="leading-relaxed">As part of SPIRIT Buggy, I migrated heating-box temperature monitoring into a Python dashboard and standalone logger, with measured history, explicit logging controls, and CSV downloads.</p>
             <ul className="list-disc list-inside space-y-2 leading-relaxed">
               <li>Phidget discovery and attach/detach reporting distinguish device descriptors from measured I/O values.</li>
@@ -86,8 +82,8 @@ useSEO('SPIRIT Buggy – CMU Buggy | Vian Garg', 'Composite vehicle fabrication,
             <p className="text-sm leading-relaxed text-muted-foreground">The October 16 verification records 43 passing tests covering device inventory, mappings, simulation states, hysteresis boundaries, faults, reset, and logging failures. Temperature acquisition had been verified earlier; disconnected thermocouples were not revalidated in Phase 2. Relay wiring, polarity, heater assignments, and physical output states were unverified in that report.</p>
           </section>
           <section aria-labelledby="spirit-workshop" className="flex flex-col gap-5">
-            <h3 id="spirit-workshop" className="font-serif text-2xl">Workshop &amp; heating-run documentation</h3>
-            <TechnicalFigure src={carbonShell} label="COMPOSITES / WORKSHOP" caption="Carbon-fiber shell during workshop fabrication." altText="Close view of a carbon-fiber buggy shell on a workshop fixture with team members working behind it." />
+            <h3 id="spirit-workshop" className="site-entry-title">Workshop &amp; heating-run documentation</h3>
+
             <TechnicalFigure src={heatingRun} label="OCTOBER 31 / TEMPERATURE LOGGING" caption="Photographed heating-run display showing four temperature channels, a rising temperature history, and a heater-ON software indicator. The display alone does not verify physical output behavior." altText="Laptop displaying a four-channel temperature log and rising temperature curves during an October 31 heating run." />
           </section>
         </>

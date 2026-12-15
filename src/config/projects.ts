@@ -1,22 +1,30 @@
+import { roverFieldPhoto, spiritShellPhoto, weldingArcPhoto } from '@/config/featured-media';
 import type { ResponsiveImage } from '@/types/images';
-import moonMinersPhoto from '@/assets/projects/moon-miners-field-test.jpg?format=webp&w=1280&quality=82';
-import moonMinersSrcSet from '@/assets/projects/moon-miners-field-test.jpg?format=webp&w=640;960;1280&quality=82&as=srcset';
-import ur10ePhoto from '@/assets/projects/ur10e.jpg?format=webp&w=1280&quality=82';
-import ur10eSrcSet from '@/assets/projects/ur10e.jpg?format=webp&w=640;960;1280&quality=82&as=srcset';
+import aegisVestPhoto from '@/assets/projects/aegisvest-prototype.jpg?format=webp&w=1280&quality=82';
 import moonRangerPhoto from '@/assets/projects/moon-ranger.jpg?format=webp&w=1280&quality=82';
 import moonRangerSrcSet from '@/assets/projects/moon-ranger.jpg?format=webp&w=640;960;1280&quality=82&as=srcset';
 import skyryderPhoto from '@/assets/projects/skyryder.jpg?format=webp&w=1280&quality=82';
 import skyryderSrcSet from '@/assets/projects/skyryder.jpg?format=webp&w=640;960;1280&quality=82&as=srcset';
-import spiritBuggyPhoto from '@/assets/projects/spirit-buggy.jpg?format=webp&w=1280&quality=82';
-import spiritBuggySrcSet from '@/assets/projects/spirit-buggy.jpg?format=webp&w=640;960;1280&quality=82&as=srcset';
 import firstGlobalUaePhoto from '@/assets/projects/first-global-uae.jpg?format=webp&w=1280&quality=82';
 import firstGlobalUaeSrcSet from '@/assets/projects/first-global-uae.jpg?format=webp&w=640;960;1280&quality=82&as=srcset';
+import flightSimulatorPhoto from '@/assets/projects/flight-simulator-flight.jpg?format=webp&w=1280&quality=82';
+import flightSimulatorSrcSet from '@/assets/projects/flight-simulator-flight.jpg?format=webp&w=640;960;1280&quality=82&as=srcset';
+
+export const aegisVestPrototype = {
+  src: aegisVestPhoto,
+  alt: 'AegisVest prototype on a mannequin at the Rethink the Rink showcase',
+  width: 1500,
+  height: 1992,
+};
 
 const cardImage = (src: string, srcSet: string): ResponsiveImage => ({
   src,
   srcSet,
   sizes: '(min-width: 1024px) 50vw, 100vw',
 });
+
+export const flightSimulatorImage = cardImage(flightSimulatorPhoto, flightSimulatorSrcSet);
+export const flightSimulatorImageAlt = 'A white airplane above green terrain in the flight simulator, with flight data overlaid';
 
 export type Project = {
   id: string;
@@ -33,7 +41,6 @@ export type Project = {
   summary: string;
   tools: string;
   facts: string[];
-  hasSchematic?: false;
   /** When true, this project is surfaced in featured contexts (e.g. homepage highlights). */
   featured?: boolean;
 };
@@ -48,8 +55,8 @@ export const projects: Project[] = [
     stack: ['Onshape', 'ROS 2 / Nav2', 'ESP32', 'Python'],
     result: 'Designed and fabricated a metal track system achieving a drawbar-pull ratio of 1.55 on BP-1 simulant.',
     href: '/projects/moon-miners',
-    photo: cardImage(moonMinersPhoto, moonMinersSrcSet),
-    imageAlt: 'CMU Moon Miners tracked excavation rover in an outdoor sand test area.',
+    photo: roverFieldPhoto,
+    imageAlt: roverFieldPhoto.alt,
     summary:
       'Tracked mobility and test systems for a high-payload lunar rover, including mechanical design, teleoperation, Nav2 costmap tuning, and quantitative field testing.',
     tools: 'Onshape, ROS 2, Nav2, ESP32, Python, Leica metrology, drawbar testing',
@@ -70,8 +77,8 @@ export const projects: Project[] = [
     stack: ['UR10e', 'MATLAB / C++', 'YMConnect', 'ESAB'],
     result: 'Validated robot and welder control behavior with 296 offline tests.',
     href: '/projects/emit-lab',
-    photo: cardImage(ur10ePhoto, ur10eSrcSet),
-    imageAlt: 'UR10e cobot used in the EMIT Lab human-motion recreation workstream.',
+    photo: weldingArcPhoto,
+    imageAlt: weldingArcPhoto.alt,
     summary: 'Software that connects weld perception to UR10e motion and records robot and welder telemetry during Yaskawa and ESAB experiments.',
     tools: 'UR10e, URScript, Python, computer vision, MATLAB, C++, YMConnect, ESAB, Linux/SSH',
     facts: [
@@ -127,7 +134,8 @@ export const projects: Project[] = [
     stack: ['SolidWorks', 'Composites', 'Python', 'Instrumentation'],
     result: 'The team improved its race time by 5 seconds, approximately 3 percent.',
     href: '/projects/spirit-buggy',
-    photo: cardImage(spiritBuggyPhoto, spiritBuggySrcSet),
+    photo: spiritShellPhoto,
+    imageAlt: spiritShellPhoto.alt,
     summary:
       'Composite vehicle fabrication and steering analysis, plus instrumentation and thermal control for the team’s heating box.',
     tools: 'SolidWorks, ANSYS, carbon fiber, Nomex, Python, thermocouple instrumentation, relay control',
@@ -188,24 +196,30 @@ export const projects: Project[] = [
     stack: ['Python', 'Ursina', '6-DOF Dynamics', 'State-Space Modeling'],
     result: 'Won the $1,000 AppLovin prize at TartanHacks and reduced load time by 8.37 seconds.',
     href: '/projects/flight-simulator',
+    photo: flightSimulatorImage,
+    imageAlt: flightSimulatorImageAlt,
     summary: 'An interactive flight simulator with custom six-degree-of-freedom physics and state-space dynamics connected to a 3D Ursina interface.',
     tools: 'Python, Ursina, six-degree-of-freedom dynamics, state-space modeling',
     facts: ['$1,000 AppLovin prize at TartanHacks among 1,200+ competitors', '8.37-second reduction in load time'],
-    hasSchematic: false,
   },
   {
     id: '09',
     slug: 'rethink-the-rink',
-    title: 'Rethink the Rink – Protective Equipment Design',
+    title: 'AegisVest – Rethink the Rink',
     role: 'Engineer, CMU Manufacturing Futures Institute',
     problem: 'Balance impact absorption, mobility, and cooling in a goalie chest protector.',
     stack: ['Product Design', 'Impact Protection', 'Thermal Management'],
     result: 'Covestro licensed the design. It was selected for potential commercialization with Bauer Hockey.',
     href: '/projects/rethink-the-rink',
-    summary: 'A goalie chest-protector concept combining hexagonal impact plates with motorsport-inspired thermal management.',
+    photo: aegisVestPrototype,
+    imageAlt: aegisVestPrototype.alt,
+    summary: 'A goalie chest-protector concept pairing motion-powered airflow with a Type 5 pentagonal impact lattice.',
     tools: 'Product design, impact protection, thermal management, manufacturing design',
-    facts: ['Design licensed by Covestro', 'Selected for potential Bauer Hockey commercialization'],
-    hasSchematic: false,
+    facts: [
+      'Compared stock foam and three lattice geometries in impact simulation',
+      'Designed a movement-powered bellows and one-way air channels for cooling',
+      'Design licensed by Covestro and selected for potential Bauer Hockey commercialization',
+    ],
   },
 ];
 
@@ -224,9 +238,4 @@ export function getAdjacentProjects(slug: string): { prev: Project; next: Projec
   const prev = projects[(idx - 1 + projects.length) % projects.length];
   const next = projects[(idx + 1) % projects.length];
   return { prev, next };
-}
-
-/** Formats a project into a short navigation label, e.g. "01 / MOON MINERS". */
-export function projectNavLabel(project: Project): string {
-  return `${project.id} / ${project.title.split(' – ')[0].split('/')[0].trim().toUpperCase()}`;
 }

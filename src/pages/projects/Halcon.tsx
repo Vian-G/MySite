@@ -8,7 +8,6 @@ useSEO('HALCON – Aerodynamics Internship | Vian Garg', 'Aerodynamics Engineeri
   return (
     <ProjectLayout
       slug="halcon"
-      plateText="PROJECT 07 / HALCON INTERNSHIP"
       title="HALCON – Aerodynamics Internship"
       subtitle="A summer working across aerodynamic analysis, mathematical modeling, and simulation."
       metadata={[
@@ -33,8 +32,7 @@ useSEO('HALCON – Aerodynamics Internship | Vian Garg', 'Aerodynamics Engineeri
       ]}
       primaryFigure={{
         label: 'AERODYNAMICS / LIVE FLUID SIMULATION',
-        svg: <AirfoilFlowDemo />,
-        contentClassName: 'max-w-none p-3 drop-shadow-none',
+        content: <AirfoilFlowDemo />,
         caption: 'Live, coarse-grid 2D flow solver created for this portfolio. Adjust the airfoil angle to restart the flow around a new orientation. This is not HALCON simulation data.',
       }}
       reinforced="The NEAT-based controller achieved 93 percent targeting success in project tests."

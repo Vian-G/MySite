@@ -1,6 +1,4 @@
 import { ProjectLayout } from '@/components/layout/ProjectLayout';
-import { TechnicalFigure } from '@/components/ui/TechnicalFigure';
-import { SystemsRibbonSvg } from '@/components/ui/SystemsRibbonSvg';
 import { useSEO } from '@/hooks/use-seo';
 import firstGlobalUaePhoto from '@/assets/projects/first-global-uae.jpg?format=webp&w=1280&quality=82';
 import firstGlobalUaePhoto2 from '@/assets/projects/first-global-uae-2.jpg?format=webp&w=1280&quality=82';
@@ -12,7 +10,6 @@ export default function FirstGlobalUae() {
   return (
     <ProjectLayout
       slug="first-global-uae"
-      plateText="PROJECT 06 / COMPETITION ROBOTICS"
       title="FIRST Global Team UAE 2024"
       subtitle="Led the UAE's 22-member national team at FIRST Global 2024 in Athens, Greece."
       metadata={[
@@ -38,10 +35,6 @@ export default function FirstGlobalUae() {
         'Designing a reliable 6-foot cascade lift within competition weight and size limits.',
         'Coordinating a 22-member team across design, build, and competition phases.',
       ]}
-      primaryFigure={{
-        label: 'SYSTEM SCHEMATIC / CONCEPTUAL',
-        svg: <SystemsRibbonSvg activeState="06" />,
-      }}
       reinforced="Team UAE placed second among 193 countries and scored a record 172 points at FIRST Global 2024."
       photos={[
         { src: firstGlobalUaePhoto, caption: 'Team UAE at FIRST Global 2024', altText: 'Team UAE at the FIRST Global 2024 competition in Athens' },
@@ -52,13 +45,6 @@ export default function FirstGlobalUae() {
         { label: 'FIRST Global Team UAE 2024', href: 'https://first.global/2024-nations/united-arab-emirates-2024/' },
         { label: 'Khaleej Times Article', href: 'https://www.khaleejtimes.com/uae/education/dubai-students-passports-stolen-in-athens-team-still-bags-silver-in-robotics-contest' },
       ]}
-      slots={
-        <>
-          <TechnicalFigure caption="Robot CAD" altText="Reserved figure slot for competition robot CAD" isSlot />
-          <TechnicalFigure caption="Cascade lift detail" altText="Reserved figure slot for cascade lift mechanism detail" isSlot />
-          <TechnicalFigure caption="Competition field" altText="Reserved figure slot for robot on competition field" isSlot />
-        </>
-      }
     />
   );
 }

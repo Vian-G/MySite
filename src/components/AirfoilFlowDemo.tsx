@@ -9,13 +9,13 @@ function paint(canvas: HTMLCanvasElement, flow: AirfoilFlow, phase: number) {
   for (let cell = 0; cell < flow.solid.length; cell++) {
     const speed = Math.hypot(flow.u[cell], flow.v[cell]) / FLOW_SPEED;
     const tint = Math.max(0, Math.min(1, (speed - 0.85) / 0.8));
-    const rgb = flow.solid[cell] ? [43, 45, 42] : [241 - 57 * tint, 237 - 171 * tint, 228 - 183 * tint];
+    const rgb = flow.solid[cell] ? [34, 31, 27] : [248 - 88 * tint, 245 - 180 * tint, 237 - 201 * tint];
     for (let channel = 0; channel < 3; channel++) pixels.data[cell * 4 + channel] = rgb[channel];
     pixels.data[cell * 4 + 3] = 255;
   }
   context.putImageData(pixels, 0, 0);
   // Integrate streamlines through the current numerical velocity field.
-  context.strokeStyle = '#2b2d2a'; context.lineWidth = 0.45;
+  context.strokeStyle = '#221f1b'; context.lineWidth = 0.45;
   context.setLineDash([2.5, 2.5]); context.lineDashOffset = -phase;
   for (let seed = 8; seed < flow.height - 4; seed += 8) {
     let x = 2, y = seed;
@@ -86,7 +86,6 @@ export default function AirfoilFlowDemo() {
     return () => cancelAnimationFrame(frame);
   }, [flow, running, visible]);
 
-  const button = 'border border-border bg-card px-3 py-2 text-xs font-mono hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
   return (
     <div className="flex w-full min-w-0 flex-col gap-4" data-testid="airfoil-flow">
       <canvas ref={canvas} width={FLOW_WIDTH} height={FLOW_HEIGHT} role="img" aria-label="Live two-dimensional fluid simulation around a symmetric airfoil; color shows local flow speed and dashed lines follow the computed velocity field." className="aspect-[12/7] w-full border border-border/50" />
@@ -96,8 +95,8 @@ export default function AirfoilFlowDemo() {
         <input id="airfoil-pitch" type="range" min="-15" max="15" step="1" value={pitch} onChange={(event) => setPitch(Number(event.target.value))} className="w-full accent-primary" />
       </label>
       <div className="flex flex-wrap gap-2">
-        <button type="button" className={button} onClick={() => setRunOverride(!running)}>{running ? 'Pause flow' : 'Run flow'}</button>
-        <button type="button" className={button} onClick={() => setResetKey((value) => value + 1)}>Reset flow</button>
+        <button type="button" className="site-button" onClick={() => setRunOverride(!running)}>{running ? 'Pause flow' : 'Run flow'}</button>
+        <button type="button" className="site-text-link" onClick={() => setResetKey((value) => value + 1)}>Reset flow</button>
       </div>
       <p className="font-mono text-[10px] leading-relaxed text-muted-foreground">{FLOW_WIDTH} × {FLOW_HEIGHT} cells · Re ≈ {Math.round(FLOW_REYNOLDS)} · <output data-testid="flow-steps">{steps}</output> steps{!running ? ' · paused' : !visible ? ' · outside view' : ''}</p>
       {error && <p role="alert" className="text-sm text-primary">{error}</p>}

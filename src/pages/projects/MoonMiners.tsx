@@ -1,17 +1,17 @@
+import { roverFieldPhoto } from '@/config/featured-media';
 import { ProjectLayout } from '@/components/layout/ProjectLayout';
 import { TechnicalFigure } from '@/components/ui/TechnicalFigure';
-import { SystemsRibbonSvg } from '@/components/ui/SystemsRibbonSvg';
 import { useSEO } from '@/hooks/use-seo';
 import moonMinersPhoto from '@/assets/projects/moon-miners.jpg?format=webp&w=1280&quality=82';
 import moonMinersPhoto2 from '@/assets/projects/moon-miners-2.jpg?format=webp&w=1280&quality=82';
 import moonMinersPhoto3 from '@/assets/projects/moon-miners-3.jpg?format=webp&w=1280&quality=82';
 import moonMinersPhoto4 from '@/assets/projects/moon-miners-4.jpg?format=webp&w=1280&quality=82';
-import fieldTest from '@/assets/projects/moon-miners-field-test.jpg?format=webp&w=1280&quality=82';
 import digging from '@/assets/projects/moon-miners-digging.jpg?format=webp&w=1280&quality=82';
 import pitWork from '@/assets/projects/moon-miners-pit.jpg?format=webp&w=1280&quality=82';
 import award from '@/assets/projects/moon-miners-award.jpg?format=webp&w=960&quality=78';
 import trackingSetup from '@/assets/projects/moon-miners-tracking-setup.jpg?format=webp&w=960&quality=78';
 import trackingResults from '@/assets/projects/moon-miners-tracking-results.jpg?format=webp&w=1280&quality=82';
+import avionicsBench from '@/assets/projects/moon-miners-avionics-bench.jpg?format=webp&w=1280&quality=82';
 
 export default function MoonMiners() {
 useSEO('Moon Miners – NASA Lunabotics | Vian Garg', 'Rover mobility, Nav2 tuning, and Python-to-ESP32 wireless teleoperation for CMU Moon Miners.');
@@ -19,7 +19,7 @@ useSEO('Moon Miners – NASA Lunabotics | Vian Garg', 'Rover mobility, Nav2 tuni
   return (
     <ProjectLayout
       slug="moon-miners"
-      plateText="PROJECT 01 / ROVER SYSTEMS"
+      cover={{ image: roverFieldPhoto, caption: "Moon Miners excavation rover during an outdoor mobility test." }}
       title="CMU Moon Miners – NASA Lunabotics"
       subtitle="Rover mobility, autonomous navigation tuning, and wireless test-bot teleoperation."
       metadata={[
@@ -55,15 +55,12 @@ useSEO('Moon Miners – NASA Lunabotics | Vian Garg', 'Rover mobility, Nav2 tuni
         'Matching autonomous navigation parameters to physical track geometry constraints.',
         'Handling stale commands and lost connections while keeping arming and operator intent explicit.',
       ]}
-      primaryFigure={{
-        label: 'SYSTEM SCHEMATIC / CONCEPTUAL',
-        svg: <SystemsRibbonSvg activeState="01" />,
-      }}
       reinforced="The metal track system achieved a drawbar-pull ratio of 1.55 on BP-1 lunar simulant. The team earned NASA Lunabotics autonomy points and won the Caterpillar First Steps Award for best first-year team. Separately, TacoBell teleoperation passed 71 software tests. An earlier mobility test series yielded 893 Leica observations for analysis."
       photos={[
         { src: moonMinersPhoto, caption: 'Team photo at University of Central Florida', altText: 'Team photo at University of Central Florida' },
         { src: moonMinersPhoto2, caption: 'Exploded CAD view', altText: 'Exploded CAD view' },
         { src: moonMinersPhoto3, caption: 'ATLAS Robot in Exolith Lab Arena', altText: 'ATLAS Robot in Exolith Lab Arena' },
+        { src: avionicsBench, caption: 'Moon Miners teammates working on rover avionics at the bench.', altText: 'Two teammates assembling an electronics component at a workbench' },
         { src: moonMinersPhoto4, caption: 'Mobility test bed', altText: 'Mobility test bed for evaluating rover performance' },
       ]}
       links={[
@@ -71,9 +68,9 @@ useSEO('Moon Miners – NASA Lunabotics | Vian Garg', 'Rover mobility, Nav2 tuni
       ]}
       slots={
         <section aria-labelledby="lunabotics-gallery" className="flex flex-col gap-5">
-          <h3 id="lunabotics-gallery" className="font-serif text-2xl">Field testing, pit work &amp; competition</h3>
+          <h3 id="lunabotics-gallery" className="site-entry-title">Field testing, pit work &amp; competition</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <TechnicalFigure src={fieldTest} label="FIELD TESTING" caption="The tracked excavation rover in an outdoor sand test area." altText="Side view of the Moon Miners rover showing its tracks, excavation conveyor, and sensor mast during outdoor testing." />
+
             <TechnicalFigure src={digging} label="EXCAVATION" caption="The excavation conveyor working in the test arena." altText="Moon Miners rover digging into simulant with its excavation conveyor inside an enclosed arena." />
             <TechnicalFigure src={pitWork} label="PIT WORK" caption="Electronics and integration work at the pit table." altText="Team members working with rover electronics, wiring, batteries, and laptops on a pit table." />
             <TechnicalFigure src={award} label="TEAM / COMPETITION" caption="Moon Miners team members with a NASA Lunabotics award." altText="Four Moon Miners team members holding an award in front of the NASA globe sign." />

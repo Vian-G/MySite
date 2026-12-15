@@ -1,4 +1,6 @@
 import { ProjectLayout } from '@/components/layout/ProjectLayout';
+import flightAnalytics from '@/assets/projects/flight-simulator-analytics.jpg?format=webp&w=1280&quality=82';
+import { flightSimulatorImage, flightSimulatorImageAlt } from '@/config/projects';
 import { useSEO } from '@/hooks/use-seo';
 
 export default function FlightSimulator() {
@@ -7,7 +9,6 @@ export default function FlightSimulator() {
   return (
     <ProjectLayout
       slug="flight-simulator"
-      plateText="PROJECT 08 / FLIGHT DYNAMICS"
       title="Flight Simulator – 6-DOF Physics and 3D Simulation"
       subtitle="Custom flight physics and an interactive 3D simulator for low-spec systems."
       metadata={[
@@ -22,6 +23,10 @@ export default function FlightSimulator() {
       ]}
       approach={['Python', 'Ursina', '6-DOF flight dynamics', 'State-space modeling']}
       reinforced="Reduced load time by 8.37 seconds and won the $1,000 AppLovin prize at TartanHacks, which drew more than 1,200 competitors."
+      photos={[
+        { src: flightSimulatorImage, caption: 'The working simulator during a test flight.', altText: flightSimulatorImageAlt },
+        { src: flightAnalytics, caption: 'The simulator’s post-flight analytics screen after a test run.', altText: 'Four time-series plots on the simulator’s post-flight analytics screen' },
+      ]}
     />
   );
 }

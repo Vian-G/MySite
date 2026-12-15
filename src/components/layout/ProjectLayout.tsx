@@ -1,14 +1,11 @@
-import React from 'react';
-import { MetalDataPlate } from '@/components/ui/MetalDataPlate';
-import { PaperSheet } from '@/components/ui/PaperSheet';
-import { FolderTab } from '@/components/ui/FolderTab';
-import { TechnicalFigure } from '@/components/ui/TechnicalFigure';
-import { PhysicalButton } from '@/components/ui/PhysicalButton';
+import type { ReactNode } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Link } from 'wouter';
-import { getAdjacentProjects, projectNavLabel } from '@/config/projects';
-import { useSidebarParallax } from '@/hooks/use-sidebar-parallax';
-import type { ImageSource } from '@/types/images';
+import { FactList } from '@/components/layout/FactList';
+import { PageIntro } from '@/components/layout/PageIntro';
+import { TechnicalFigure } from '@/components/ui/TechnicalFigure';
+import { getAdjacentProjects, projects } from '@/config/projects';
+import { imageAttributes, type ImageSource } from '@/types/images';
 
 export interface ProjectPhoto {
   src: ImageSource;
@@ -21,39 +18,41 @@ export interface ProjectLink {
   href: string;
 }
 
-/** An explicit ordered entry in the metadata table. */
 export interface ProjectMetadataEntry {
   key: string;
   value: string;
 }
 
+interface ProjectCover {
+  image: { src: string; alt: string; width: number; height: number; srcSet?: string; sizes?: string };
+  caption: string;
+  layout?: 'tall' | 'arc';
+}
+
 interface ProjectLayoutProps {
   slug: string;
-  plateText: string;
   title: string;
   subtitle: string;
-  /** Ordered array of key/value pairs rendered in the metadata table. */
   metadata: ProjectMetadataEntry[];
   brief: string;
   objective?: string;
   workedOn?: string[];
-  approach: string[] | React.ReactNode;
-  challenges?: string[] | React.ReactNode;
+  approach: string[];
+  challenges?: string[];
+  cover?: ProjectCover;
   primaryFigure?: {
-    svg: React.ReactNode;
+    content: ReactNode;
     label: string;
-    caption?: string;
-    contentClassName?: string;
+    caption: string;
   };
   reinforced: string;
-  slots?: React.ReactNode;
+  slots?: ReactNode;
   photos?: ProjectPhoto[];
   links?: ProjectLink[];
 }
 
 export function ProjectLayout({
   slug,
-  plateText,
   title,
   subtitle,
   metadata,
@@ -62,204 +61,169 @@ export function ProjectLayout({
   workedOn,
   approach,
   challenges,
+  cover,
   primaryFigure,
   reinforced,
   slots,
-  photos,
-  links,
+  photos = [],
+  links = [],
 }: ProjectLayoutProps) {
   const { prev, next } = getAdjacentProjects(slug);
-  const hasPhotos = photos && photos.length > 0;
-  const hasLinks = links && links.length > 0;
-  const sidebarRef = useSidebarParallax<HTMLElement>();
-
-  const SectionHead = ({ children }: { children: React.ReactNode }) => (
-    <h2 className="font-mono text-[10px] sm:text-xs text-muted-foreground uppercase tracking-wider mb-4 border-b border-border pb-2 flex items-center gap-2">
-      <div className="w-1.5 h-1.5 bg-primary rounded-[1px]" />
-      {children}
-    </h2>
+  const leadPhoto = cover ? undefined : photos[0];
+  const gallery = cover ? photos : photos.slice(1);
+  const splitCover = cover?.layout;
+  const coverClass = splitCover ? `case-cover-${splitCover}` : 'case-cover-wide';
+  const leadFigure = primaryFigure && (
+    <TechnicalFigure label={primaryFigure.label} caption={primaryFigure.caption}>
+      {primaryFigure.content}
+    </TechnicalFigure>
   );
 
-  const linkButtons = hasLinks ? (
-    <div className="flex flex-col gap-2">
-      {links!.map((link, idx) => (
-        <a
-          key={idx}
-          href={link.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="w-full outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-[2px]"
-        >
-          <PhysicalButton asDiv variant="rust" size="lg" className="w-full justify-between gap-2 text-lg py-4">
-            {link.label}
-            <ArrowUpRight className="w-5 h-5 shrink-0" strokeWidth={2} aria-hidden="true" />
-          </PhysicalButton>
-        </a>
-      ))}
-    </div>
-  ) : null;
-
-  const photoFigures = hasPhotos ? photos!.map((photo, idx) => (
-    <TechnicalFigure
-      key={idx}
-      src={photo.src}
-      caption={photo.caption ?? ''}
-      altText={photo.altText ?? photo.caption ?? title}
-      figureNumber={String(idx + 2).padStart(2, '0')}
-      label={`PHOTO / FIG. ${String(idx + 2).padStart(2, '0')}`}
-    />
-  )) : null;
-
   return (
-    <div className="animate-in fade-in duration-700 pb-16 flex flex-col gap-8">
+    <article className="site-stack">
+      <div className="case-heading">
+        <PageIntro
+          title={title}
+          eyebrow={
+            <Link href="/projects" className="site-text-link">
+              <ArrowLeft size={16} aria-hidden="true" /> All projects
+            </Link>
+          }
+          description={subtitle}
+        />
 
-      <FolderTab />
-      <div className="-mt-4">
-        <MetalDataPlate>{plateText}</MetalDataPlate>
+        <div className={splitCover ? 'site-split case-lead case-lead-split' : 'case-lead'}>
+          {cover && (
+            <figure className={`site-figure case-cover ${coverClass}`}>
+              <img {...cover.image} fetchPriority="high" decoding="async" />
+              <figcaption>{cover.caption}</figcaption>
+            </figure>
+          )}
+          {leadPhoto && (
+            <figure className="site-figure case-cover">
+              <img
+                {...imageAttributes(leadPhoto.src)}
+                alt={leadPhoto.altText ?? leadPhoto.caption ?? title}
+                decoding="async"
+              />
+              {leadPhoto.caption && <figcaption>{leadPhoto.caption}</figcaption>}
+            </figure>
+          )}
+          {!splitCover && leadFigure}
+          <section className="site-prose case-overview">
+            <h2 className="site-heading">Overview</h2>
+            <p className="site-copy">{brief}</p>
+            {splitCover && leadFigure}
+          </section>
+        </div>
       </div>
 
-      <div className={hasPhotos
-        ? 'w-full grid grid-cols-1 lg:grid-cols-[1fr_420px] gap-10 items-start'
-        : 'w-full max-w-3xl flex flex-col gap-8'
-      }>
-
-        {/* LEFT — body */}
-        <div className="flex flex-col gap-8 min-w-0">
-          <PaperSheet className="p-8 md:p-12 w-full" variant="clipped">
-            <h1 className="font-serif text-4xl md:text-5xl text-foreground mb-4 leading-tight">{title}</h1>
-            <p className="font-sans text-lg text-muted-foreground">{subtitle}</p>
-          </PaperSheet>
-
-          {primaryFigure && <TechnicalFigure
-            caption={primaryFigure.caption || title}
-            label={primaryFigure.label}
-            altText={`Conceptual system schematic for ${title}`}
-            figureNumber="01"
-            contentClassName={primaryFigure.contentClassName}
-          >
-            {primaryFigure.svg}
-          </TechnicalFigure>}
-
-          <div className="flex flex-col gap-3 w-full bg-secondary/30 p-6 border border-border/50">
-            {metadata.map(({ key, value }) => (
-              <div key={key} className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-6 border-b border-border/40 pb-2 last:border-0 last:pb-0">
-                <span className="font-mono text-[10px] sm:text-xs text-muted-foreground w-24 shrink-0 uppercase tracking-wider">{key}</span>
-                <span className="font-mono text-[10px] sm:text-xs text-secondary-foreground">{value}</span>
-              </div>
-            ))}
-          </div>
-
-          <div className="flex flex-col gap-12">
+      <div className="site-section case-body">
+        <div className="case-evidence">
+          {objective && (
             <section>
-              <SectionHead>Overview</SectionHead>
-              <p className="font-sans text-foreground leading-relaxed">{brief}</p>
+              <h2 className="site-heading">Objective</h2>
+              <p className="site-copy">{objective}</p>
             </section>
-
-            {objective && (
-              <section>
-                <SectionHead>Objective</SectionHead>
-                <p className="font-sans text-foreground leading-relaxed">{objective}</p>
-              </section>
-            )}
-
-            {workedOn && workedOn.length > 0 && (
-              <section>
-                <SectionHead>What I built</SectionHead>
-                <ul className="list-disc list-inside font-sans text-foreground leading-relaxed space-y-2">
-                  {workedOn.map((item, idx) => (
-                    <li key={idx} className="pl-1 marker:text-muted-foreground">{item}</li>
-                  ))}
-                </ul>
-              </section>
-            )}
-
+          )}
+          {workedOn && workedOn.length > 0 && (
             <section>
-              <SectionHead>Tools &amp; Stack</SectionHead>
-              {Array.isArray(approach) ? (
-                <div className="flex flex-wrap gap-2">
-                  {approach.map((item, idx) => (
-                    <span key={idx} className="font-mono text-[10px] sm:text-xs bg-secondary text-secondary-foreground px-2 py-1 rounded-[2px] border border-border shadow-sm uppercase tracking-wider">
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              ) : approach}
+              <h2 className="site-heading">What I built</h2>
+              <ul className="site-bullets site-copy">
+                {workedOn.map((item) => <li key={item}>{item}</li>)}
+              </ul>
             </section>
-
-            {challenges && (
-              <section>
-                <SectionHead>Key Challenges</SectionHead>
-                {Array.isArray(challenges) ? (
-                  <ul className="list-disc list-inside font-sans text-foreground leading-relaxed space-y-2">
-                    {challenges.map((item, idx) => (
-                      <li key={idx} className="pl-1 marker:text-muted-foreground">{item}</li>
-                    ))}
-                  </ul>
-                ) : (
-                  <div className="font-sans text-foreground leading-relaxed">{challenges}</div>
-                )}
-              </section>
-            )}
-
-            {slots && <section>
-              <SectionHead>Process and evidence</SectionHead>
-              <div className="flex flex-col gap-6">
-                {primaryFigure && <p className="font-sans text-sm text-muted-foreground italic">Project illustration above. Supporting diagrams and evidence below.</p>}
-                {slots}
-              </div>
-            </section>}
-
+          )}
+          {challenges && challenges.length > 0 && (
             <section>
-              <SectionHead>Results &amp; lessons learned</SectionHead>
-              <p className="font-sans text-foreground leading-relaxed border-l-2 border-primary/60 pl-4 py-1">{reinforced}</p>
+              <h2 className="site-heading">Key challenges</h2>
+              <ul className="site-bullets site-copy">
+                {challenges.map((item) => <li key={item}>{item}</li>)}
+              </ul>
             </section>
-          </div>
-
-          {/* Mobile: links + photos below body */}
-          {(hasLinks || hasPhotos) && (
-            <div className="lg:hidden flex flex-col gap-5 mt-4">
-              {linkButtons}
-              {photoFigures}
-            </div>
+          )}
+          <section>
+            <h2 className="site-heading">Results</h2>
+            <p className="site-copy case-result">{reinforced}</p>
+          </section>
+          {slots && (
+            <section>
+              <h2 className="site-heading">Process and evidence</h2>
+              <div className="case-evidence site-copy">{slots}</div>
+            </section>
           )}
         </div>
 
-        {/* RIGHT — proportional-scroll photo column, desktop only */}
-        {hasPhotos && (
-          <div className="hidden lg:block relative">
-            <aside
-              ref={sidebarRef}
-              className="flex flex-col gap-5 will-change-transform"
-            >
-              {linkButtons}
-              {photoFigures}
-            </aside>
-          </div>
-        )}
-
-        {/* No photos but has links — show on desktop inline after body */}
-        {!hasPhotos && hasLinks && (
-          <div className="flex flex-col gap-2 mt-2">
-            {linkButtons}
-          </div>
-        )}
-
+        <aside className="case-aside" aria-label="Project details and resources">
+          <section>
+            <h2 className="site-entry-title">Project details</h2>
+            <FactList items={metadata.filter(({ key }) => key !== 'TOOLS').map(({ key, value }) => ({
+              label: key.charAt(0) + key.slice(1).toLowerCase(),
+              value,
+            }))} />
+          </section>
+          <section>
+            <h2 className="site-entry-title">Tools and methods</h2>
+            <p className="site-copy">{approach.join(', ')}</p>
+          </section>
+          {links.length > 0 && (
+            <section>
+              <h2 className="site-entry-title">Resources</h2>
+              <ul className="site-list">
+                {links.map(({ label, href }) => (
+                  <li key={href}>
+                    <a className="site-row-link" href={href} target="_blank" rel="noopener noreferrer">
+                      {label} <ArrowUpRight size={16} aria-hidden="true" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </aside>
       </div>
 
-      <div className="w-full flex flex-col sm:flex-row justify-between items-center gap-4 pt-8 border-t border-border">
-        <Link href={prev.href} className="w-full sm:w-auto outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-[2px]">
-          <PhysicalButton asDiv variant="graphite" className="w-full sm:w-auto flex gap-3 text-xs" data-testid="nav-prev">
-            <span className="text-muted-foreground/70 inline-flex items-center gap-1"><ArrowLeft className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" /> Previous</span>
-            <span>{projectNavLabel(prev)}</span>
-          </PhysicalButton>
+      {gallery.length > 0 && (
+        <section className="site-section site-prose" aria-label="Project gallery">
+          <h2 className="site-heading">Gallery</h2>
+          <div className="case-gallery">
+            {gallery.map((photo, index) => (
+              <TechnicalFigure
+                key={photo.caption ?? index}
+                src={photo.src}
+                caption={photo.caption}
+                altText={photo.altText ?? photo.caption ?? title}
+              />
+            ))}
+          </div>
+        </section>
+      )}
+
+      <nav aria-label="Adjacent projects" className="site-section case-next">
+        <Link href={prev.href} data-testid="nav-prev">
+          <span className="site-kicker"><ArrowLeft size={16} aria-hidden="true" /> Previous project</span>
+          <strong>{prev.title}</strong>
         </Link>
-        <Link href={next.href} className="w-full sm:w-auto outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-[2px]">
-          <PhysicalButton asDiv variant="graphite" className="w-full sm:w-auto flex gap-3 text-xs" data-testid="nav-next">
-            <span>{projectNavLabel(next)}</span>
-            <span className="text-muted-foreground/70 inline-flex items-center gap-1">Next <ArrowRight className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" /></span>
-          </PhysicalButton>
+        <Link href={next.href} data-testid="nav-next">
+          <span className="site-kicker">Next project <ArrowRight size={16} aria-hidden="true" /></span>
+          <strong>{next.title}</strong>
         </Link>
-      </div>
-    </div>
+      </nav>
+      <nav aria-label="Project navigation">
+        <ul className="project-index-links">
+          {projects.map((project) => (
+            <li key={project.slug}>
+              <Link
+                className="site-text-link"
+                href={project.href}
+                aria-current={project.slug === slug ? 'page' : undefined}
+              >
+                {project.title.split(' – ')[0]}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </article>
   );
 }
