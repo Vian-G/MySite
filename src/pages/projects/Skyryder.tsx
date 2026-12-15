@@ -1,6 +1,4 @@
 import { ProjectLayout } from '@/components/layout/ProjectLayout';
-import { TechnicalFigure } from '@/components/ui/TechnicalFigure';
-import { SystemsRibbonSvg } from '@/components/ui/SystemsRibbonSvg';
 import { useSEO } from '@/hooks/use-seo';
 import skyryderPhoto from '@/assets/projects/skyryder.jpg?format=webp&w=1280&quality=82';
 import skyryderPhoto2 from '@/assets/projects/skyryder-2.jpg?format=webp&w=1280&quality=82';
@@ -12,7 +10,6 @@ export default function Skyryder() {
   return (
     <ProjectLayout
       slug="skyryder"
-      plateText="PROJECT 04 / INTERACTIVE WORK"
       title="Skyryder"
       subtitle="An original playable game project, designed and built independently."
       metadata={[
@@ -32,10 +29,6 @@ export default function Skyryder() {
         'Level Design',
         'Itch.io',
       ]}
-      primaryFigure={{
-        label: 'SYSTEM SCHEMATIC / CONCEPTUAL',
-        svg: <SystemsRibbonSvg activeState="04" />,
-      }}
       reinforced="Published independently on itch.io. Demonstrates the ability to scope, execute, and ship a self-directed creative project from concept to completion."
       photos={[
         { src: skyryderPhoto, caption: 'Skyryder gameplay', altText: 'Skyryder game screenshot showing gameplay' },
@@ -45,12 +38,6 @@ export default function Skyryder() {
       links={[
         { label: 'Play on itch.io', href: 'https://vian-g.itch.io/skyryder' },
       ]}
-      slots={
-        <>
-          <TechnicalFigure caption="Gameplay screenshot" altText="Reserved figure slot for gameplay screenshot" isSlot />
-          <TechnicalFigure caption="Level map" altText="Reserved figure slot for level map overview" isSlot />
-        </>
-      }
     />
   );
 }

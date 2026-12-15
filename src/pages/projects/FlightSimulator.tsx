@@ -7,7 +7,6 @@ export default function FlightSimulator() {
   return (
     <ProjectLayout
       slug="flight-simulator"
-      plateText="PROJECT 08 / FLIGHT DYNAMICS"
       title="Flight Simulator – 6-DOF Physics and 3D Simulation"
       subtitle="Custom flight physics and an interactive 3D simulator for low-spec systems."
       metadata={[

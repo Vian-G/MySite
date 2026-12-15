@@ -1,5 +1,4 @@
 import { ProjectLayout } from '@/components/layout/ProjectLayout';
-import { SystemsRibbonSvg } from '@/components/ui/SystemsRibbonSvg';
 import { useSEO } from '@/hooks/use-seo';
 import moonRangerPhoto from '@/assets/projects/moon-ranger.jpg?format=webp&w=1280&quality=82';
 import moonRangerPhoto2 from '@/assets/projects/moon-ranger-2.jpg?format=webp&w=1280&quality=82';
@@ -11,7 +10,6 @@ useSEO('MoonRanger – Stereo Camera Shroud | Vian Garg', 'A stereo camera shrou
   return (
     <ProjectLayout
       slug="moon-ranger"
-      plateText="PROJECT 03 / LUNAR MISSION"
       title="MoonRanger – Stereo Camera Shroud Redesign"
       subtitle="Chassis fit, mounting clearance, and sensor visibility for a lunar rover’s stereo camera assembly."
       metadata={[
@@ -32,10 +30,6 @@ useSEO('MoonRanger – Stereo Camera Shroud | Vian Garg', 'A stereo camera shrou
         'Fastener design',
         'Stereo Vision Hardware',
       ]}
-      primaryFigure={{
-        label: 'SYSTEM SCHEMATIC / CONCEPTUAL',
-        svg: <SystemsRibbonSvg activeState="03" />,
-      }}
       reinforced="Integrated Revision 1 of the stereo camera shroud into the full rover CAD model."
       photos={[
         { src: moonRangerPhoto, caption: 'MoonRanger lunar render', altText: 'MoonRanger lunar render' },

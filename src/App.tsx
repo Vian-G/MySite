@@ -5,7 +5,6 @@ import NotFound from '@/pages/not-found';
 import { Redirect, Route, Switch, Router as WouterRouter } from 'wouter';
 import { useHashLocation } from 'wouter/use-hash-location';
 import { Shell } from '@/components/layout/Shell';
-import { PageTransitionProvider } from '@/components/layout/PageTransitionOverlay';
 
 import Home from '@/pages/Home';
 import ProjectsIndex from '@/pages/ProjectsIndex';
@@ -64,13 +63,11 @@ function App() {
   return (
     <TooltipProvider>
       <WouterRouter hook={useHashLocation}>
-        <PageTransitionProvider>
-          <Shell>
-            <Suspense fallback={<div className="min-h-[40vh]" aria-label="Loading page" />}>
-              <Router />
-            </Suspense>
-          </Shell>
-        </PageTransitionProvider>
+        <Shell>
+          <Suspense fallback={<p className="site-note" role="status">Loading page…</p>}>
+            <Router />
+          </Suspense>
+        </Shell>
       </WouterRouter>
       <Toaster />
     </TooltipProvider>

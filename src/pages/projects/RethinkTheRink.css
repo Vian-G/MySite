@@ -1,0 +1,51 @@
+.aegis-diagram {
+  border-block: 1px solid var(--site-rule);
+}
+
+.aegis-mechanism {
+  display: grid;
+  grid-template-columns: minmax(80px, 0.66fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(12px, 2vw, 25px);
+  padding-block: 16px;
+}
+
+.aegis-mechanism + .aegis-mechanism {
+  border-top: 1px solid var(--site-rule);
+}
+
+.aegis-mechanism img {
+  width: 100%;
+  background: var(--site-wash);
+}
+
+.aegis-mechanism h3 {
+  margin-block: 3px 5px;
+  color: var(--site-ink);
+  font-size: clamp(0.94rem, 1.35vw, 1.18rem);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.aegis-mechanism p:not(.site-kicker) {
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.aegis-mechanism p:not(.site-kicker, .aegis-flow) { color: var(--site-muted); }
+
+.aegis-mechanism .aegis-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 5px;
+  margin-top: 7px;
+  color: var(--site-accent);
+  font-weight: 600;
+}
+
+.aegis-flow svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}

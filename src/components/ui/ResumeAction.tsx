@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useRef, useState } from 'react';
 import { RESUME_PDF_URL, RESUME_FILENAME } from '@/config/resume';
 import { useResumeVerification } from '@/hooks/use-resume-verification';
 import { ResumeVerifyDialog } from '@/components/ui/ResumeVerifyDialog';
@@ -34,6 +34,7 @@ function performResumeAction(mode: ResumeActionMode) {
 export function ResumeAction({ mode, children }: ResumeActionProps) {
   const { isVerified, verify } = useResumeVerification();
   const [dialogOpen, setDialogOpen] = useState(false);
+  const trigger = useRef<HTMLElement | null>(null);
 
   const handleClick = useCallback(
     (event: React.MouseEvent) => {
@@ -41,6 +42,7 @@ export function ResumeAction({ mode, children }: ResumeActionProps) {
       if (isVerified) {
         performResumeAction(mode);
       } else {
+        trigger.current = event.currentTarget instanceof HTMLElement ? event.currentTarget : null;
         setDialogOpen(true);
       }
     },
@@ -56,7 +58,16 @@ export function ResumeAction({ mode, children }: ResumeActionProps) {
   return (
     <>
       {children(handleClick)}
-      <ResumeVerifyDialog open={dialogOpen} onOpenChange={setDialogOpen} onVerified={handleVerified} />
+      <ResumeVerifyDialog
+        open={dialogOpen}
+        onOpenChange={setDialogOpen}
+        onVerified={handleVerified}
+        onCloseAutoFocus={(event) => {
+          if (!trigger.current?.isConnected) return;
+          event.preventDefault();
+          trigger.current.focus();
+        }}
+      />
     </>
   );
 }
