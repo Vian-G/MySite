@@ -8,6 +8,7 @@ import spiritBuggyPhoto from '@/assets/projects/spirit-buggy.jpg?format=webp&w=1
 import spiritBuggyPhoto2 from '@/assets/projects/spirit-buggy-2.jpg?format=webp&w=1280&quality=82';
 import spiritBuggyPhoto3 from '@/assets/projects/spirit-buggy-3.jpg?format=webp&w=1280&quality=82';
 import heatingRun from '@/assets/projects/spirit-heating-run.jpg?format=webp&w=1280&quality=82';
+import rollsStaging from '@/assets/projects/spirit-rolls-staging.jpg?format=webp&w=1280&quality=82';
 
 export default function SpiritBuggy() {
 useSEO('SPIRIT Buggy – CMU Buggy | Vian Garg', 'Composite vehicle fabrication, steering analysis, and heating-box instrumentation and thermal control for SPIRIT Buggy.');
@@ -57,6 +58,7 @@ useSEO('SPIRIT Buggy – CMU Buggy | Vian Garg', 'Composite vehicle fabrication,
       photos={[
         { src: spiritBuggyPhoto, caption: 'SPIRIT buggies at RaceDay 2026', altText: 'SPIRIT buggies at RaceDay 2026' },
         { src: spiritBuggyPhoto2, caption: 'Carbon fiber layup', altText: 'Carbon fiber layup process with Nomex honeycomb core' },
+        { src: rollsStaging, caption: 'SPIRIT buggies and tools staged for October practice rolls.', altText: 'Blue and red buggies on stands beside toolboxes and crates' },
         { src: spiritBuggyPhoto3, caption: 'SPIRIT buggy on track, 1985', altText: 'SPIRIT buggy on track, 1985' },
       ]}
       links={[

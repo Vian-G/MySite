@@ -7,6 +7,8 @@ import skyryderPhoto from '@/assets/projects/skyryder.jpg?format=webp&w=1280&qua
 import skyryderSrcSet from '@/assets/projects/skyryder.jpg?format=webp&w=640;960;1280&quality=82&as=srcset';
 import firstGlobalUaePhoto from '@/assets/projects/first-global-uae.jpg?format=webp&w=1280&quality=82';
 import firstGlobalUaeSrcSet from '@/assets/projects/first-global-uae.jpg?format=webp&w=640;960;1280&quality=82&as=srcset';
+import flightSimulatorPhoto from '@/assets/projects/flight-simulator-flight.jpg?format=webp&w=1280&quality=82';
+import flightSimulatorSrcSet from '@/assets/projects/flight-simulator-flight.jpg?format=webp&w=640;960;1280&quality=82&as=srcset';
 
 export const aegisVestPrototype = {
   src: aegisVestPhoto,
@@ -20,6 +22,9 @@ const cardImage = (src: string, srcSet: string): ResponsiveImage => ({
   srcSet,
   sizes: '(min-width: 1024px) 50vw, 100vw',
 });
+
+export const flightSimulatorImage = cardImage(flightSimulatorPhoto, flightSimulatorSrcSet);
+export const flightSimulatorImageAlt = 'A white airplane above green terrain in the flight simulator, with flight data overlaid';
 
 export type Project = {
   id: string;
@@ -191,6 +196,8 @@ export const projects: Project[] = [
     stack: ['Python', 'Ursina', '6-DOF Dynamics', 'State-Space Modeling'],
     result: 'Won the $1,000 AppLovin prize at TartanHacks and reduced load time by 8.37 seconds.',
     href: '/projects/flight-simulator',
+    photo: flightSimulatorImage,
+    imageAlt: flightSimulatorImageAlt,
     summary: 'An interactive flight simulator with custom six-degree-of-freedom physics and state-space dynamics connected to a 3D Ursina interface.',
     tools: 'Python, Ursina, six-degree-of-freedom dynamics, state-space modeling',
     facts: ['$1,000 AppLovin prize at TartanHacks among 1,200+ competitors', '8.37-second reduction in load time'],

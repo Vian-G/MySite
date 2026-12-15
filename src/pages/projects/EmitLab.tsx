@@ -2,6 +2,9 @@ import { weldingArcPhoto, weldingTelemetryPlot } from '@/config/featured-media';
 import { ProjectLayout } from '@/components/layout/ProjectLayout';
 import { TechnicalFigure } from '@/components/ui/TechnicalFigure';
 import { useSEO } from '@/hooks/use-seo';
+import ur10ePhoto from '@/assets/projects/ur10e.jpg?format=webp&w=1280&quality=82';
+import weldingCell from '@/assets/projects/ur10e-2.jpg?format=webp&w=1280&quality=82';
+import motionCaptureSetup from '@/assets/projects/ur10e-3.jpg?format=webp&w=1280&quality=82';
 import yaskawaDiagram from '@/assets/projects/yaskawa-welding.svg';
 
 export default function EmitLab() {
@@ -11,6 +14,11 @@ useSEO('EMIT Lab – Robotic Welding | Vian Garg', 'Robotic welding research at 
     <ProjectLayout
       slug="emit-lab"
       cover={{ image: weldingArcPhoto, caption: "Welding arc at the test piece, from lab footage.", layout: "arc" }}
+      photos={[
+        { src: ur10ePhoto, caption: 'UR10e robot arm.', altText: 'UR10e cobot arm beside a work surface in the lab' },
+        { src: weldingCell, caption: 'Robotic welding hardware.', altText: 'Close view of a robotic welding head and its cabling' },
+        { src: motionCaptureSetup, caption: 'Lab test area.', altText: 'Overhead view of a fenced robot test cell' },
+      ]}
       title="EMIT Lab – Robotic Welding"
       subtitle="Human-motion recreation and industrial welding experiment software at CMU."
       metadata={[

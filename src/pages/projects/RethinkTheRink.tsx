@@ -1,5 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import bellows from '@/assets/projects/aegisvest-bellows.png?format=webp&quality=90';
+import componentSamples from '@/assets/projects/aegisvest-component-samples.jpg?format=webp&w=1280&quality=82';
 import lattice from '@/assets/projects/aegisvest-lattice.png?format=webp&quality=90';
 import { ProjectLayout } from '@/components/layout/ProjectLayout';
 import { aegisVestPrototype } from '@/config/projects';
@@ -56,7 +57,7 @@ export default function RethinkTheRink() {
         caption: "The team’s AegisVest display prototype at the 2026 Rethink the Rink Make-a-Thon.",
         layout: 'tall',
       }}
-      brief="Our team designed a chest protector around two problems goalies face at once: staying cool under padding and managing impact without giving up mobility."
+      brief="Our team designed a chest protector to help goalies stay cool under padding and manage impacts while retaining mobility."
       primaryFigure={{
         content: <AegisVestDiagram />,
         label: 'Design diagram',
@@ -68,6 +69,9 @@ export default function RethinkTheRink() {
       ]}
       approach={['Product design', 'Impact protection', 'Thermal management', 'Manufacturing design']}
       reinforced="In the team’s simulations, the Type 5 lattice spread force and absorbed energy better than stock foam. The next engineering step was testing a functional prototype made with the selected materials. Covestro licensed the team’s design. It was selected for potential commercialization with Bauer Hockey."
+      photos={[
+        { src: componentSamples, caption: 'The bellows mock-up and lattice sample on display at the Make-a-Thon.', altText: 'Bellows mock-up on a blue base next to a cutout lattice sample on a display table' },
+      ]}
     />
   );
 }

@@ -11,6 +11,7 @@ import pitWork from '@/assets/projects/moon-miners-pit.jpg?format=webp&w=1280&qu
 import award from '@/assets/projects/moon-miners-award.jpg?format=webp&w=960&quality=78';
 import trackingSetup from '@/assets/projects/moon-miners-tracking-setup.jpg?format=webp&w=960&quality=78';
 import trackingResults from '@/assets/projects/moon-miners-tracking-results.jpg?format=webp&w=1280&quality=82';
+import avionicsBench from '@/assets/projects/moon-miners-avionics-bench.jpg?format=webp&w=1280&quality=82';
 
 export default function MoonMiners() {
 useSEO('Moon Miners – NASA Lunabotics | Vian Garg', 'Rover mobility, Nav2 tuning, and Python-to-ESP32 wireless teleoperation for CMU Moon Miners.');
@@ -59,6 +60,7 @@ useSEO('Moon Miners – NASA Lunabotics | Vian Garg', 'Rover mobility, Nav2 tuni
         { src: moonMinersPhoto, caption: 'Team photo at University of Central Florida', altText: 'Team photo at University of Central Florida' },
         { src: moonMinersPhoto2, caption: 'Exploded CAD view', altText: 'Exploded CAD view' },
         { src: moonMinersPhoto3, caption: 'ATLAS Robot in Exolith Lab Arena', altText: 'ATLAS Robot in Exolith Lab Arena' },
+        { src: avionicsBench, caption: 'Moon Miners teammates working on rover avionics at the bench.', altText: 'Two teammates assembling an electronics component at a workbench' },
         { src: moonMinersPhoto4, caption: 'Mobility test bed', altText: 'Mobility test bed for evaluating rover performance' },
       ]}
       links={[

@@ -3,6 +3,7 @@ import { useSEO } from '@/hooks/use-seo';
 import moonRangerPhoto from '@/assets/projects/moon-ranger.jpg?format=webp&w=1280&quality=82';
 import moonRangerPhoto2 from '@/assets/projects/moon-ranger-2.jpg?format=webp&w=1280&quality=82';
 import moonRangerPhoto3 from '@/assets/projects/moon-ranger-3.jpg?format=webp&w=1280&quality=82';
+import shroudPrint from '@/assets/projects/moon-ranger-shroud-print.jpg?format=webp&w=960&quality=78';
 
 export default function MoonRanger() {
 useSEO('MoonRanger – Stereo Camera Shroud | Vian Garg', 'A stereo camera shroud redesign for chassis fit, sensor visibility, and mounting clearance on the MoonRanger lunar rover.');
@@ -33,6 +34,7 @@ useSEO('MoonRanger – Stereo Camera Shroud | Vian Garg', 'A stereo camera shrou
       reinforced="Integrated Revision 1 of the stereo camera shroud into the full rover CAD model."
       photos={[
         { src: moonRangerPhoto, caption: 'MoonRanger lunar render', altText: 'MoonRanger lunar render' },
+        { src: shroudPrint, caption: 'A 3D print of the stereo camera shroud.', altText: 'Two red 3D-printed shroud pieces with round camera openings' },
         { src: moonRangerPhoto2, caption: 'Exploded CAD view', altText: 'Exploded CAD view' },
         { src: moonRangerPhoto3, caption: 'Stereo vision camera shroud system FEA', altText: 'Stereo vision camera shroud system FEA' },
       ]}
