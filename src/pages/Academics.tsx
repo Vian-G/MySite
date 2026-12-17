@@ -12,16 +12,39 @@ const education = [
   { label: 'Honors', value: 'Dean’s List, Fall 2025 and Spring 2026' },
 ];
 
-const courses = [
-  { code: '16-861', title: 'Mobile Robot Design (Space Robotics)', description: 'Terramechanics, navigation, sensing, and actuation for mobile platforms in unstructured environments.' },
-  { code: '18-213', title: 'Computer Systems', description: 'Memory hierarchy, computer architecture, concurrency, and systems programming in C.' },
-  { code: '18-290', title: 'Signals and Systems', description: 'Analysis of signals and systems, including frequency domain techniques and signal processing.' },
-  { code: '15-122', title: 'Principles of Imperative Computation', description: 'Introduction to C, data structures, and algorithms.' },
-  { code: '18-100', title: 'Introduction to Electrical and Computer Engineering', description: 'Computer architecture, communication protocols, and signal processing fundamentals.' },
-  { code: '21-254', title: 'Linear Algebra and Vector Calculus for Engineers' },
-  { code: '21-260', title: 'Differential Equations' },
-  { code: '24-101', title: 'Fundamentals of Mechanical Engineering' },
-  { code: '21-127', title: 'Concepts of Mathematics' },
+const coursework = [
+  {
+    term: 'Spring 2027 · Registered',
+    courses: [
+      ['16-350', 'Planning Techniques for Robotics'],
+      ['16-377', 'Automated Musical Instruments'],
+      ['18-240', 'Structure and Design of Digital Systems'],
+      ['18-448', 'Cyber-Physical System Design'],
+      ['36-226', 'Introduction to Statistical Inference'],
+      ['39-210', 'Experiential Learning I'],
+    ],
+  },
+  {
+    term: 'Fall 2026 · Completed',
+    courses: [
+      ['18-213', 'Introduction to Computer Systems'],
+      ['18-220', 'Electronic Devices and Analog Circuits'],
+      ['18-290', 'Signals and Systems'],
+      ['18-200', 'ECE Sophomore Seminar'],
+      ['82-293', 'Russian Cinema: From the Bolshevik Revolution to Putin’s Russia'],
+    ],
+  },
+  {
+    term: 'First year · Selected courses',
+    courses: [
+      ['15-122', 'Principles of Imperative Computation'],
+      ['18-100', 'Introduction to Electrical and Computer Engineering'],
+      ['21-127', 'Concepts of Mathematics'],
+      ['21-254', 'Linear Algebra and Vector Calculus for Engineers'],
+      ['21-260', 'Differential Equations'],
+      ['24-101', 'Fundamentals of Mechanical Engineering'],
+    ],
+  },
 ];
 
 export default function Academics() {
@@ -39,8 +62,8 @@ export default function Academics() {
         <div className="site-prose">
           <h2 className="site-heading">Education</h2>
           <FactList items={education} />
-          <p className="site-copy">My coursework connects signal processing and circuit theory with computer architecture, systems programming, and full-stack mobile robot design.</p>
-          <p className="site-copy">Mechanical engineering and mathematics inform my work on controls and kinematics, while computer systems courses support the software that runs on embedded platforms.</p>
+          <p className="site-copy">Somehow, I still have a 4.0. I’m taking Statistical Inference next semester to find out what the odds were.</p>
+          <p className="site-copy">This fall I studied how circuits handle signals and how computers run code. Next semester I’ll be studying how robots plan their movements and how to make musical instruments play themselves.</p>
           <div className="site-actions">
             <Link href="/projects" className="site-button">See my work <ArrowRight size={16} aria-hidden="true" /></Link>
             <Link href="/resume" className="site-text-link">View résumé <ArrowRight size={16} aria-hidden="true" /></Link>
@@ -49,17 +72,19 @@ export default function Academics() {
 
         <div className="site-prose">
           <h2 className="site-heading">Coursework</h2>
-          <ul className="site-list">
-            {courses.map(({ code, title, description }) => (
-              <li className="course-row" key={code}>
-                <span className="site-kicker">{code}</span>
-                <div>
-                  <h3>{title}</h3>
-                  {description && <p className="site-note">{description}</p>}
-                </div>
-              </li>
-            ))}
-          </ul>
+          {coursework.map(({ term, courses }) => (
+            <section className="site-prose" key={term}>
+              <h3 className="site-kicker">{term}</h3>
+              <ul className="site-list">
+                {courses.map(([code, title]) => (
+                  <li className="course-row" key={code}>
+                    <span className="site-kicker">{code}</span>
+                    <span className="font-semibold">{title}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
         </div>
       </section>
     </div>
