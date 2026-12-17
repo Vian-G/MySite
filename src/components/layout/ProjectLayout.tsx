@@ -68,7 +68,6 @@ export function ProjectLayout({
   photos = [],
   links = [],
 }: ProjectLayoutProps) {
-  const { prev, next } = getAdjacentProjects(slug);
   const leadPhoto = cover ? undefined : photos[0];
   const gallery = cover ? photos : photos.slice(1);
   const splitCover = cover?.layout;
@@ -199,6 +198,15 @@ export function ProjectLayout({
         </section>
       )}
 
+      <ProjectNavigation slug={slug} />
+    </article>
+  );
+}
+
+export function ProjectNavigation({ slug }: { slug: string }) {
+  const { prev, next } = getAdjacentProjects(slug);
+  return (
+    <>
       <nav aria-label="Adjacent projects" className="site-section case-next">
         <Link href={prev.href} data-testid="nav-prev">
           <span className="site-kicker"><ArrowLeft size={16} aria-hidden="true" /> Previous project</span>
@@ -224,6 +232,6 @@ export function ProjectLayout({
           ))}
         </ul>
       </nav>
-    </article>
+    </>
   );
 }

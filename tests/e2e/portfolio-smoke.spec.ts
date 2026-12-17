@@ -10,6 +10,7 @@ const projectRoutes = [
   { path: 'halcon', title: 'HALCON – Aerodynamics Internship' },
   { path: 'flight-simulator', title: 'Flight Simulator' },
   { path: 'rethink-the-rink', title: 'Rethink the Rink' },
+  { path: 'surface-frame', title: 'SurfaceFrame' },
 ] as const;
 
 async function visit(page: Page, path: string) {
