@@ -1,5 +1,7 @@
 import { roverFieldPhoto, spiritShellPhoto, weldingArcPhoto } from '@/config/featured-media';
 import type { ResponsiveImage } from '@/types/images';
+import surfacePhoto from '@/assets/projects/surface-frame-room.jpg?format=webp&w=1280&quality=82';
+import surfaceSrcSet from '@/assets/projects/surface-frame-room.jpg?format=webp&w=640;960;1280&quality=82&as=srcset';
 import aegisVestPhoto from '@/assets/projects/aegisvest-prototype.jpg?format=webp&w=1280&quality=82';
 import moonRangerPhoto from '@/assets/projects/moon-ranger.jpg?format=webp&w=1280&quality=82';
 import moonRangerSrcSet from '@/assets/projects/moon-ranger.jpg?format=webp&w=640;960;1280&quality=82&as=srcset';
@@ -219,6 +221,24 @@ export const projects: Project[] = [
       'Compared stock foam and three lattice geometries in impact simulation',
       'Designed a movement-powered bellows and one-way air channels for cooling',
       'Design licensed by Covestro and selected for potential Bauer Hockey commercialization',
+    ],
+  },
+  {
+    id: '10',
+    slug: 'surface-frame',
+    title: 'SurfaceFrame – Immich-powered digital photo frame',
+    role: 'Personal project',
+    problem: 'Update a slideshow from an Immich album while keeping a working collection available.',
+    stack: ['Immich', 'Raspberry Pi OS', 'SSH', 'SHA-256'],
+    result: 'Receiver installed and tested in isolation. Album monitoring and sender integration are pending.',
+    href: '/projects/surface-frame',
+    photo: cardImage(surfacePhoto, surfaceSrcSet),
+    imageAlt: 'Surface RT on a side table displaying a waterfront skyline beside a glowing lamp',
+    summary: 'A second life for a Surface RT as a digital photo frame, with a self-hosted library and a way to recover from failed updates.',
+    tools: 'Immich v3, Ubuntu, Docker Compose, PostgreSQL, Raspberry Pi OS, SSH/SCP, SHA-256, renameat2',
+    facts: [
+      'Checks staged images and their SHA-256 manifest before activation',
+      'Restores the previous collection if the slideshow fails to start',
     ],
   },
 ];
