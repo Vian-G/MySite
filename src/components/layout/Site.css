@@ -5,15 +5,28 @@
   --site-rule: #cfc7b7;
   --site-wash: #efe9dc;
   --site-accent: #a04124;
-  --site-accent-hover: #842f18;
+  --site-accent-hover: #81341d;
   --site-gutter: 20px;
   --site-section-gap: clamp(64px, 7vw, 108px);
   --site-gap: clamp(22px, 3.5vw, 50px);
 }
 
+html { overflow-x: clip; }
+body { overflow-wrap: anywhere; font-variant-numeric: normal; }
+code, pre, kbd, samp { font-variant-numeric: slashed-zero; }
+blockquote, q { hanging-punctuation: first; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 .site-shell {
   display: flex;
-  min-height: 100dvh;
+  min-height: 100svh;
   flex-direction: column;
 }
 
@@ -133,7 +146,7 @@
 
 .site-kicker {
   color: var(--site-accent);
-  font-size: 0.7rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   letter-spacing: 0.115em;
   line-height: 1.5;
@@ -161,6 +174,7 @@
 }
 
 .site-button {
+  max-width: 100%;
   padding: 9px 15px;
   color: var(--site-paper);
   background: var(--site-accent);
@@ -255,7 +269,7 @@
 
 .site-facts dt {
   color: var(--site-muted);
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
   line-height: 1.5;
 }
 
@@ -301,7 +315,7 @@
 .site-figure figcaption {
   margin-top: 9px;
   color: var(--site-muted);
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
   line-height: 1.5;
 }
 
@@ -427,7 +441,7 @@
   border: 1px solid var(--site-rule);
   padding: clamp(24px, 6vw, 42px);
   background: var(--site-paper);
-  box-shadow: 0 12px 36px rgb(34 31 27 / 16%);
+  box-shadow: 0 12px 36px color-mix(in srgb, var(--site-ink) 16%, transparent);
 }
 
 .site-dialog .site-entry-title { padding-inline-end: 30px; }

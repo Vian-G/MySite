@@ -8,8 +8,9 @@ function paint(canvas: HTMLCanvasElement, flow: AirfoilFlow, phase: number) {
   const pixels = context.createImageData(flow.width, flow.height);
   for (let cell = 0; cell < flow.solid.length; cell++) {
     const speed = Math.hypot(flow.u[cell], flow.v[cell]) / FLOW_SPEED;
-    const tint = Math.max(0, Math.min(1, (speed - 0.85) / 0.8));
-    const rgb = flow.solid[cell] ? [34, 31, 27] : [248 - 88 * tint, 245 - 180 * tint, 237 - 201 * tint];
+    const t = Math.max(0, Math.min(1, (speed - 0.85) / 0.8));
+    const tint = t * t * (3 - 2 * t);
+    const rgb = flow.solid[cell] ? [34, 31, 27] : [248 - 88 * tint, 240 - 175 * tint, 238 - 202 * tint];
     for (let channel = 0; channel < 3; channel++) pixels.data[cell * 4 + channel] = rgb[channel];
     pixels.data[cell * 4 + 3] = 255;
   }
@@ -64,15 +65,14 @@ export default function AirfoilFlowDemo() {
   useEffect(() => {
     const element = canvas.current;
     if (!element || !running || !visible) return;
-    let frame = 0, lastStats = 0, lastPaint = 0;
+    let frame = 0, lastStats = 0;
     const tick = (now: number) => {
-      if (!document.hidden && now - lastPaint >= 32) {
+      if (!document.hidden) {
         try {
           const start = performance.now();
           let iterations = 0;
-          do { flow.step(2); iterations += 2; } while (iterations < 12 && performance.now() - start < 8);
+          do { flow.step(2); iterations += 2; } while (iterations < 6 && performance.now() - start < 4);
           paint(element, flow, now / 120);
-          lastPaint = now;
           if (now - lastStats > 250) { setSteps(flow.steps); lastStats = now; }
         } catch (failure) {
           setError(failure instanceof Error ? failure.message : 'Unable to advance the flow.');
@@ -89,7 +89,7 @@ export default function AirfoilFlowDemo() {
   return (
     <div className="flex w-full min-w-0 flex-col gap-4" data-testid="airfoil-flow">
       <canvas ref={canvas} width={FLOW_WIDTH} height={FLOW_HEIGHT} role="img" aria-label="Live two-dimensional fluid simulation around a symmetric airfoil; color shows local flow speed and dashed lines follow the computed velocity field." className="aspect-[12/7] w-full border border-border/50" />
-      <div className="flex justify-between gap-3 font-mono text-[10px] text-muted-foreground"><span>Low speed / parchment</span><span>High speed / rust</span></div>
+      <div className="flex justify-between gap-3 font-mono text-sm text-muted-foreground"><span>Low speed / parchment</span><span>High speed / rust</span></div>
       <label className="flex flex-col gap-2 text-sm" htmlFor="airfoil-pitch">
         <span className="flex justify-between gap-2">Airfoil angle <output>{pitch}°</output></span>
         <input id="airfoil-pitch" type="range" min="-15" max="15" step="1" value={pitch} onChange={(event) => setPitch(Number(event.target.value))} className="w-full accent-primary" />
@@ -98,7 +98,7 @@ export default function AirfoilFlowDemo() {
         <button type="button" className="site-button" onClick={() => setRunOverride(!running)}>{running ? 'Pause flow' : 'Run flow'}</button>
         <button type="button" className="site-text-link" onClick={() => setResetKey((value) => value + 1)}>Reset flow</button>
       </div>
-      <p className="font-mono text-[10px] leading-relaxed text-muted-foreground">{FLOW_WIDTH} × {FLOW_HEIGHT} cells · Re ≈ {Math.round(FLOW_REYNOLDS)} · <output data-testid="flow-steps">{steps}</output> steps{!running ? ' · paused' : !visible ? ' · outside view' : ''}</p>
+      <p className="font-mono text-sm leading-relaxed text-muted-foreground">{FLOW_WIDTH} × {FLOW_HEIGHT} cells · Re ≈ {Math.round(FLOW_REYNOLDS)} · <output data-testid="flow-steps">{steps}</output> steps{!running ? ' · paused' : !visible ? ' · outside view' : ''}</p>
       {error && <p role="alert" className="text-sm text-primary">{error}</p>}
       <details className="text-xs leading-relaxed text-muted-foreground">
         <summary className="cursor-pointer text-foreground">Model &amp; limits</summary>
