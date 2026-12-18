@@ -177,7 +177,7 @@ export const projects: Project[] = [
     role: 'Aerodynamics Engineering Intern',
     problem: 'Exploring aerodynamic behavior and stability through engineering analysis and simulation.',
     stack: ['ANSYS Fluent', 'XFLR5', 'Python', 'Simulation'],
-    result: 'A NEAT-based controller achieved 93 percent targeting success in project tests.',
+    result: 'The NEAT controller reached 93% accuracy in a 500-hit Pygame simulation.',
     href: '/projects/halcon',
     type: 'Internship / HALCON, EDGE Group',
     summary: 'Aerodynamic analysis, state-space flight models, simulation tools, and a machine-learning controller at HALCON, EDGE Group.',
@@ -186,7 +186,7 @@ export const projects: Project[] = [
       'Aerodynamics Engineering Intern, June–August 2024, Abu Dhabi, UAE',
       'Performed CFD and stability analysis using ANSYS Fluent and XFLR5',
       'Built state-space utilities, a matrix calculator, and a Pygame simulation environment',
-      '93 percent targeting success in project tests',
+      '93% accuracy in a 500-hit Pygame simulation',
     ],
   },
   {

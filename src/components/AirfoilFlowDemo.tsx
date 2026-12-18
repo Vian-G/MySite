@@ -2,40 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { AirfoilFlow, FLOW_CHORD, FLOW_HEIGHT, FLOW_REYNOLDS, FLOW_SPEED, FLOW_WIDTH } from '@/lib/airfoil-flow';
 import { usePrefersReducedMotion } from '@/hooks/use-reduced-motion';
 
-function paint(canvas: HTMLCanvasElement, flow: AirfoilFlow, phase: number) {
-  const context = canvas.getContext('2d');
-  if (!context) return;
-  const pixels = context.createImageData(flow.width, flow.height);
-  for (let cell = 0; cell < flow.solid.length; cell++) {
-    const speed = Math.hypot(flow.u[cell], flow.v[cell]) / FLOW_SPEED;
-    const t = Math.max(0, Math.min(1, (speed - 0.85) / 0.8));
-    const tint = t * t * (3 - 2 * t);
-    const rgb = flow.solid[cell] ? [34, 31, 27] : [248 - 88 * tint, 240 - 175 * tint, 238 - 202 * tint];
-    for (let channel = 0; channel < 3; channel++) pixels.data[cell * 4 + channel] = rgb[channel];
-    pixels.data[cell * 4 + 3] = 255;
-  }
-  context.putImageData(pixels, 0, 0);
-  // Integrate streamlines through the current numerical velocity field.
-  context.strokeStyle = '#221f1b'; context.lineWidth = 0.45;
-  context.setLineDash([2.5, 2.5]); context.lineDashOffset = -phase;
-  for (let seed = 8; seed < flow.height - 4; seed += 8) {
-    let x = 2, y = seed;
-    context.beginPath(); context.moveTo(x, y);
-    for (let segment = 0; segment < 220; segment++) {
-      const ix = Math.round(x), iy = Math.round(y);
-      if (ix < 1 || ix >= flow.width - 1 || iy < 1 || iy >= flow.height - 1) break;
-      const cell = iy * flow.width + ix;
-      if (flow.solid[cell]) break;
-      const speed = Math.hypot(flow.u[cell], flow.v[cell]);
-      if (speed < 0.002) break;
-      x += 1.1 * flow.u[cell] / speed; y += 1.1 * flow.v[cell] / speed;
-      context.lineTo(x, y);
-    }
-    context.stroke();
-  }
-  context.setLineDash([]);
-  canvas.dataset.steps = String(flow.steps);
-}
+import { cellAt, cp, createPlot, palettes, plotHeight, scale, speed, type Field } from './airfoil-plot';
 
 export default function AirfoilFlowDemo() {
   const [pitch, setPitch] = useState(8);
@@ -49,6 +16,12 @@ export default function AirfoilFlowDemo() {
   const running = runOverride ?? !reducedMotion;
   const flow = useMemo(() => new AirfoilFlow(pitch), [pitch, resetKey]);
 
+  const [field, setField] = useState<Field>('Speed');
+  const [lines, setLines] = useState(true);
+  const [probe, setProbe] = useState({ x: 0.38, y: 0.34 });
+  const cell = cellAt(probe.x, probe.y);
+  const paint = useMemo(() => createPlot(flow), [flow]);
+
   useEffect(() => {
     const element = canvas.current;
     if (!element) return;
@@ -59,8 +32,11 @@ export default function AirfoilFlowDemo() {
 
   useEffect(() => {
     setError(''); setSteps(0);
-    if (canvas.current) paint(canvas.current, flow, 0);
   }, [flow]);
+
+  useEffect(() => {
+    if (canvas.current) paint(canvas.current, field, lines);
+  }, [paint, field, lines]);
 
   useEffect(() => {
     const element = canvas.current;
@@ -72,7 +48,7 @@ export default function AirfoilFlowDemo() {
           const start = performance.now();
           let iterations = 0;
           do { flow.step(2); iterations += 2; } while (iterations < 6 && performance.now() - start < 4);
-          paint(element, flow, now / 120);
+          paint(element, field, lines);
           if (now - lastStats > 250) { setSteps(flow.steps); lastStats = now; }
         } catch (failure) {
           setError(failure instanceof Error ? failure.message : 'Unable to advance the flow.');
@@ -84,26 +60,74 @@ export default function AirfoilFlowDemo() {
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [flow, running, visible]);
+  }, [flow, running, visible, paint, field, lines]);
 
   return (
-    <div className="flex w-full min-w-0 flex-col gap-4" data-testid="airfoil-flow">
-      <canvas ref={canvas} width={FLOW_WIDTH} height={FLOW_HEIGHT} role="img" aria-label="Live two-dimensional fluid simulation around a symmetric airfoil; color shows local flow speed and dashed lines follow the computed velocity field." className="aspect-[12/7] w-full border border-border/50" />
-      <div className="flex justify-between gap-3 font-mono text-sm text-muted-foreground"><span>Low speed / parchment</span><span>High speed / rust</span></div>
+    <div className="flex w-full min-w-0 flex-col gap-3 md:w-3/4" data-testid="airfoil-flow">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <strong className="text-sm">NACA 0012 · 2D flow</strong>
+        <div className="flex flex-wrap items-center gap-3 text-sm">
+          <div className="flex" role="group" aria-label="Flow field">
+            {(['Speed', 'Pressure'] as const).map(name => (
+              <button key={name} type="button" aria-pressed={field === name} onClick={() => setField(name)}
+                className="cursor-pointer border px-3 py-2 font-medium aria-pressed:bg-primary aria-pressed:text-primary-foreground">
+                {name}
+              </button>
+            ))}
+          </div>
+          <label className="flex items-center gap-2"><input type="checkbox" checked={lines} onChange={e => setLines(e.target.checked)} className="accent-primary" />Streamlines</label>
+        </div>
+      </div>
+      <div className="relative">
+        <canvas ref={canvas} width={FLOW_WIDTH * scale} height={plotHeight * scale} role="img"
+          aria-label={field + ' field around a symmetric airfoil. Click to position the probe.'}
+          onClick={event => {
+            const rect = event.currentTarget.getBoundingClientRect();
+            setProbe({ x: (event.clientX - rect.left) / rect.width, y: (event.clientY - rect.top) / rect.height });
+          }}
+          className="block w-full cursor-crosshair" />
+        <button type="button" aria-label="Flow probe, use arrow keys to move"
+          onKeyDown={event => {
+            const dx = Number(event.key === 'ArrowRight') - Number(event.key === 'ArrowLeft');
+            const dy = Number(event.key === 'ArrowDown') - Number(event.key === 'ArrowUp');
+            if (!dx && !dy) return;
+            event.preventDefault();
+            setProbe(({ x, y }) => ({
+              x: Math.max(0, Math.min(1, x + dx / FLOW_WIDTH)),
+              y: Math.max(0, Math.min(1, y + dy / plotHeight)),
+            }));
+          }}
+          style={{ left: probe.x * 100 + '%', top: probe.y * 100 + '%' }}
+          className="absolute size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-primary ring-1 ring-foreground" />
+      </div>
+      <div className="flex items-center gap-4 text-sm">
+        <span className="font-medium">{field === 'Speed' ? 'V / V∞' : 'Cₚ'}</span>
+        <div className="flex-1">
+          <div className="h-2" style={{ background: 'linear-gradient(to right, ' + palettes[field].join(',') + ')' }} />
+          <div className="mt-1 flex justify-between font-mono text-muted-foreground">
+            {(field === 'Speed' ? ['0', '0.4', '0.8', '1.2', '1.6+'] : ['≤−1', '−0.5', '0', '0.5', '≥1']).map(t => <span key={t}>{t}</span>)}
+          </div>
+        </div>
+      </div>
+      <div className="flex flex-wrap justify-between gap-2 border-y py-2 text-sm">
+        <span>Probe · tap plot or use arrow keys</span>
+        <span className="font-mono tabular-nums">{flow.solid[cell] ? 'Inside airfoil' :
+          'V / V∞ ' + speed(flow, cell).toFixed(2) + ' · Cₚ ' + cp(flow, cell).toFixed(2)}</span>
+      </div>
       <label className="flex flex-col gap-2 text-sm" htmlFor="airfoil-pitch">
         <span className="flex justify-between gap-2">Airfoil angle <output>{pitch}°</output></span>
         <input id="airfoil-pitch" type="range" min="-15" max="15" step="1" value={pitch} onChange={(event) => setPitch(Number(event.target.value))} className="w-full accent-primary" />
       </label>
       <div className="flex flex-wrap gap-2">
-        <button type="button" className="site-button" onClick={() => setRunOverride(!running)}>{running ? 'Pause flow' : 'Run flow'}</button>
+        <button type="button" className="site-button" onClick={() => { setSteps(flow.steps); setRunOverride(!running); }}>{running ? 'Pause flow' : 'Run flow'}</button>
         <button type="button" className="site-text-link" onClick={() => setResetKey((value) => value + 1)}>Reset flow</button>
       </div>
       <p className="font-mono text-sm leading-relaxed text-muted-foreground">{FLOW_WIDTH} × {FLOW_HEIGHT} cells · Re ≈ {Math.round(FLOW_REYNOLDS)} · <output data-testid="flow-steps">{steps}</output> steps{!running ? ' · paused' : !visible ? ' · outside view' : ''}</p>
       {error && <p role="alert" className="text-sm text-primary">{error}</p>}
-      <details className="text-xs leading-relaxed text-muted-foreground">
+      <details className="text-sm leading-relaxed text-muted-foreground">
         <summary className="cursor-pointer text-foreground">Model &amp; limits</summary>
         <p className="mt-2">D2Q9 lattice Boltzmann solver with viscous collision, streaming, and no-slip bounce-back at a symmetric 12%-thick airfoil. Uniform inlet and far-field boundaries; zero-gradient outlet. Chord: {FLOW_CHORD} cells. Changing angle resets the flow so each body stays fixed during its solve.</p>
-        <p className="mt-2">This is a coarse, low-Reynolds-number 2D demonstration in lattice units. It does not model turbulence or provide validated lift, drag, or real-world design predictions. The dashed lines are instantaneous streamlines, not particle trajectories. It is a portfolio demo, not HALCON simulation data.</p>
+        <p className="mt-2">This is a coarse, low-Reynolds-number 2D demonstration in lattice units. It does not model turbulence or provide validated lift, drag, or real-world design predictions. Lines trace instantaneous velocity. White dashes indicate direction. The orange dot marks the quarter-chord pivot. V / V∞ is speed relative to the inlet. Cₚ compares lattice pressure to the inlet pressure, normalized by inlet dynamic pressure. Colors saturate at the scale limits. It is a portfolio demo, not HALCON simulation data.</p>
       </details>
     </div>
   );

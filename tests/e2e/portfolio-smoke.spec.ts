@@ -115,6 +115,17 @@ test.describe('portfolio smoke tests', () => {
     const pixels = await canvas.evaluate((element) => (element as HTMLCanvasElement).toDataURL());
     await page.evaluate(() => new Promise<void>((resolve) => { let frames = 0; const tick = () => ++frames === 8 ? resolve() : requestAnimationFrame(tick); requestAnimationFrame(tick); }));
     expect(await steps()).toBe(pausedSteps);
+    await demo.getByRole('button', { name: 'Pressure' }).click();
+    await expect(demo.getByRole('button', { name: 'Pressure' })).toHaveAttribute('aria-pressed', 'true');
+    expect(await canvas.evaluate(element => (element as HTMLCanvasElement).toDataURL())).not.toBe(pixels);
+    await demo.getByLabel('Streamlines').uncheck();
+    const probe = demo.getByRole('button', { name: /Flow probe/ });
+    const before = await probe.boundingBox();
+    await probe.press('ArrowRight');
+    expect((await probe.boundingBox())!.x).toBeGreaterThan(before!.x);
+    expect(await steps()).toBe(pausedSteps);
+    await demo.getByLabel('Streamlines').check();
+    await demo.getByRole('button', { name: 'Speed' }).click();
     await demo.getByLabel('Airfoil angle').press('End');
     await expect(demo.locator('output').first()).toHaveText('15°');
     await expect.poll(steps).toBe(0);
