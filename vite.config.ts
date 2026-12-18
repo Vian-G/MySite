@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs';
 import path from 'path';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
@@ -10,12 +9,14 @@ export default defineConfig({
   plugins: [react(), tailwindcss(), imagetools(), {
     name: 'portfolio-preview',
     apply: 'build',
-    generateBundle() {
-      this.emitFile({
-        type: 'asset',
-        fileName: 'portfolio-preview.jpg',
-        source: readFileSync(path.resolve(import.meta.dirname, 'src/assets/projects/moon-miners-field-test.jpg')),
-      });
+    transformIndexHtml(html, { bundle }) {
+      const preview = Object.values(bundle ?? {})
+        .filter(file => file.type === 'asset' && /^assets\/moon-miners-field-test-.*\.webp$/.test(file.fileName))
+        .map(file => file.type === 'asset' ? file : null)
+        .filter(file => file !== null)
+        .sort((a, b) => b.source.length - a.source.length)[0];
+      if (!preview) throw new Error('Missing Moon Miners social preview');
+      return html.replaceAll('portfolio-preview.webp', preview.fileName);
     },
   }],
   resolve: {
