@@ -66,7 +66,7 @@
   align-items: center;
   justify-content: center;
   color: var(--site-accent);
-  font-size: .78rem;
+  font-size: 0.8125rem;
   font-weight: 500;
 }
 
@@ -135,7 +135,7 @@
   .sf-sequence li::before { left: 13.5px; }
   .sf-sequence svg { grid-column: 1; grid-row: 1 / 3; }
   .sf-sequence .site-kicker { grid-column: 2; text-align: left; }
-  .sf-link { gap: 0; font-size: .72rem; }
+  .sf-link { gap: 0; font-size: 0.8125rem; }
   .sf-link svg { flex-shrink: 0; }
   .sf-storage > div { grid-template-columns: 1fr 28px 1fr; gap: 6px; }
   .sf-storage svg { width: 28px; }

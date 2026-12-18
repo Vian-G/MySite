@@ -52,7 +52,7 @@
 .home-figure figcaption {
   margin-top: 9px;
   color: var(--site-muted);
-  font-size: 0.76rem;
+  font-size: 0.8125rem;
   line-height: 1.45;
 }
 
@@ -63,12 +63,12 @@
   object-position: 50% 70%;
 }
 
-.home-rover-copy,
 .home-project-section {
   border-top: 1px solid var(--site-rule);
 }
 
 .home-rover-copy {
+  border-top: 2px solid var(--site-accent);
   display: grid;
   gap: 18px;
   align-items: start;
@@ -122,7 +122,7 @@
 .home-result dt {
   max-width: 21ch;
   color: var(--site-muted);
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
   line-height: 1.4;
 }
 
@@ -140,7 +140,7 @@
 .home-skills,
 .home-about {
   display: grid;
-  gap: clamp(22px, 3.5vw, 50px);
+  gap: var(--site-gap);
 }
 
 .home-weld-photo img {
@@ -238,11 +238,7 @@
     grid-column: 1 / -1;
   }
 
-  .home-spirit {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: center;
-  }
-
+  .home-spirit,
   .home-more,
   .home-skills,
   .home-about {
@@ -263,11 +259,6 @@
 
   .home-emit .home-project-copy {
     grid-column: auto;
-  }
-
-  .home-spirit {
-    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
-    gap: clamp(54px, 9vw, 134px);
   }
 }
 

@@ -6,7 +6,19 @@ import { imagetools } from 'vite-imagetools';
 
 export default defineConfig({
   base: '/user/viang/',  
-  plugins: [react(), tailwindcss(), imagetools()],
+  plugins: [react(), tailwindcss(), imagetools(), {
+    name: 'portfolio-preview',
+    apply: 'build',
+    transformIndexHtml(html, { bundle }) {
+      const preview = Object.values(bundle ?? {})
+        .filter(file => file.type === 'asset' && /^assets\/moon-miners-field-test-.*\.webp$/.test(file.fileName))
+        .map(file => file.type === 'asset' ? file : null)
+        .filter(file => file !== null)
+        .sort((a, b) => b.source.length - a.source.length)[0];
+      if (!preview) throw new Error('Missing Moon Miners social preview');
+      return html.replaceAll('portfolio-preview.webp', preview.fileName);
+    },
+  }],
   resolve: {
     alias: {
       '@': path.resolve(import.meta.dirname, 'src'),
