@@ -6,6 +6,11 @@ export const FLOW_CHORD = 64;
 export const FLOW_SPEED = 0.045;
 export const FLOW_TAU = 0.68;
 export const FLOW_REYNOLDS = FLOW_SPEED * FLOW_CHORD / ((FLOW_TAU - 0.5) / 3);
+export const FLOW_PIVOT = 64;
+export function halfThickness(s: number) {
+  return 5 * 0.12 * FLOW_CHORD * (0.2969 * Math.sqrt(s) - 0.126 * s - 0.3516 * s ** 2 + 0.2843 * s ** 3 - 0.1036 * s ** 4);
+}
+
 const CX = [0, 1, 0, -1, 0, 1, -1, -1, 1];
 const CY = [0, 0, 1, 0, -1, 1, 1, -1, -1];
 const OPPOSITE = [0, 3, 4, 1, 2, 7, 8, 5, 6];
@@ -36,13 +41,13 @@ export class AirfoilFlow {
     for (let y = 0; y < this.height; y++) {
       for (let x = 0; x < this.width; x++) {
         const cell = y * this.width + x;
-        const dx = x - 64, dy = y - (this.height - 1) / 2;
+        const dx = x - FLOW_PIVOT, dy = y - (this.height - 1) / 2;
         const chordPosition = (cos * dx + sin * dy + FLOW_CHORD / 4) / FLOW_CHORD;
         const normalPosition = -sin * dx + cos * dy;
         if (chordPosition >= 0 && chordPosition <= 1) {
           // Closed trailing-edge, symmetric 12%-thickness airfoil.
           const s = chordPosition;
-          const thickness = 5 * 0.12 * FLOW_CHORD * (0.2969 * Math.sqrt(s) - 0.126 * s - 0.3516 * s ** 2 + 0.2843 * s ** 3 - 0.1036 * s ** 4);
+          const thickness = halfThickness(s);
           this.solid[cell] = Number(Math.abs(normalPosition) <= Math.max(0.5, thickness));
         }
         for (let q = 0; q < 9; q++) this.populations[cell * 9 + q] = equilibrium(q, 1, this.solid[cell] ? 0 : FLOW_SPEED, 0);
