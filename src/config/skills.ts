@@ -23,6 +23,6 @@ export const skills: SkillCategory[] = [
   {
     label: 'Simulation / Analysis',
     title: 'Flight Dynamics, CFD, Physical and Software Testing',
-    description: 'Ursina, Pygame, state-space modeling, six-degree-of-freedom dynamics, ANSYS Fluent, XFLR5, offline regression testing, Leica metrology, and drawbar testing.',
+    description: 'Ursina, Pygame, state space modeling, six degree of freedom dynamics, ANSYS Fluent, XFLR5, offline regression testing, Leica metrology, and drawbar testing.',
   },
 ];

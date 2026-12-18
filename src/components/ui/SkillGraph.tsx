@@ -23,7 +23,7 @@ const projectNodes = projects.flatMap(({ slug, href }) => {
 const skills: Skill[] = [
   {
     label: 'Field testing',
-    evidence: { 'moon-miners': 'Aligned Leica ground-travel, motor encoder, and drawbar force measurements across 13 rover trials.' },
+    evidence: { 'moon-miners': 'Aligned Leica ground travel, motor encoder, and drawbar force measurements across 13 rover trials.' },
   },
   {
     label: 'Test automation',
@@ -45,7 +45,7 @@ const skills: Skill[] = [
   },
   {
     label: 'Simulation & analysis',
-    evidence: { 'flight-simulator': 'Built a six-degree-of-freedom flight model and connected it to a 3D Ursina interface.' },
+    evidence: { 'flight-simulator': 'Built a six degree of freedom flight model and connected it to a 3D Ursina interface.' },
   },
 ];
 

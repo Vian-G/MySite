@@ -19,3 +19,4 @@
 15. Use `min-height: 100svh` for full-screen sections so content can grow.
 16. Tint shadows to suit colored surfaces.
 17. Where practical, hang opening quotation marks outside the text alignment edge.
+18. Avoid hyphens, en dashes, and em dashes in visible portfolio copy. Rephrase compounds, use “to” for ranges, and separate titles with a middle dot. Preserve exact names, identifiers, URLs, code, and mathematical operators.

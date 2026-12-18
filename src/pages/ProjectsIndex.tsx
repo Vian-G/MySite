@@ -45,6 +45,7 @@ export default function ProjectsIndex() {
                   <figure className="site-figure archive-media">
                     <img
                       {...preview}
+                      style={project.slug === 'halcon' ? { aspectRatio: '16 / 9' } : undefined}
                       sizes="(min-width: 700px) 40vw, calc(100vw - 40px)"
                       loading="lazy"
                       decoding="async"

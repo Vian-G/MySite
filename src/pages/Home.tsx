@@ -74,7 +74,7 @@ export default function Home() {
               <p>I designed and fabricated a metal track system and measured how the rover moved under load across 13 field trials.</p>
               <CaseStudyLink slug="moon-miners" name="Moon Miners" />
             </div>
-            <ProjectResult value="1.55">Drawbar-pull ratio on BP-1 lunar simulant</ProjectResult>
+            <ProjectResult value="1.55">Drawbar pull ratio on BP-1 lunar simulant</ProjectResult>
           </div>
         </article>
 
@@ -111,7 +111,7 @@ export default function Home() {
               loading="lazy"
               decoding="async"
             />
-            <figcaption>Carbon-fiber shell in the SPIRIT workshop.</figcaption>
+            <figcaption>Carbon fiber shell in the SPIRIT workshop.</figcaption>
           </figure>
           <div className="home-project-copy">
             <p className="site-kicker">Composite fabrication · CMU Buggy</p>
@@ -150,7 +150,7 @@ export default function Home() {
       <section className="home-about home-project-section" aria-labelledby="home-about-title">
         <div>
           <h2 id="home-about-title">About me</h2>
-          <p>I’m looking for internships in robotics, embedded systems, controls, and hardware-software integration.</p>
+          <p>I’m looking for internships in robotics, embedded systems, controls, and hardware software integration.</p>
         </div>
         <div className="site-actions">
           <Link className="site-text-link" href="/about">More about me <ArrowRight size={17} aria-hidden="true" /></Link>

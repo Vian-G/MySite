@@ -22,11 +22,11 @@ const interests = [
   'Industrial automation and collaborative robots',
   'Embedded perception systems',
   'Aerospace and space robotics',
-  'Hardware-software co-design',
+  'Hardware software codesign',
 ];
 
 export default function About() {
-  useSEO('About | Vian Garg', 'Vian Garg studies ECE and robotics at Carnegie Mellon and works across mechanical-electrical interfaces, autonomous navigation, and industrial robotics.');
+  useSEO('About | Vian Garg', 'Vian Garg studies ECE and robotics at Carnegie Mellon and works across mechanical electrical interfaces, autonomous navigation, and industrial robotics.');
 
   return (
     <div className="site-stack">
@@ -51,7 +51,7 @@ export default function About() {
         <div className="site-prose">
           <h2 id="approach-title" className="site-heading">How I work</h2>
           <p className="site-copy">I like the places where mechanical systems meet electronics, sensor data feeds a control loop, and an operator works with an industrial robot.</p>
-          <p className="site-copy">I try to understand the whole system before changing one part. On Moon Miners, I benchmarked Nav2 costmap settings against the rover’s track geometry before tuning them. On the UR10e project, I mapped the motion-capture pipeline before writing the URScript interface.</p>
+          <p className="site-copy">I try to understand the whole system before changing one part. On Moon Miners, I benchmarked Nav2 costmap settings against the rover’s track geometry before tuning them. On the UR10e project, I mapped the motion capture pipeline before writing the URScript interface.</p>
           <p className="site-copy">For MoonRanger, I redesigned the stereo camera shroud to fit the rover assembly while preserving sensor visibility and mounting clearance.</p>
           <FactList items={background} />
         </div>
@@ -76,7 +76,7 @@ export default function About() {
       <section className="site-section site-split" aria-labelledby="availability-title">
         <div className="site-prose">
           <h2 id="availability-title" className="site-heading">What I’m looking for</h2>
-          <p className="site-copy">I’m seeking summer and co-op internships in robotics, embedded systems, and controls.</p>
+          <p className="site-copy">I’m seeking summer internships and cooperative education placements in robotics, embedded systems, and controls.</p>
           <div className="site-actions">
             <Link href="/projects" className="site-button">See my work <ArrowRight size={16} aria-hidden="true" /></Link>
             <a className="site-text-link" href={`mailto:${EMAIL}`}>Get in touch <ArrowUpRight size={16} aria-hidden="true" /></a>

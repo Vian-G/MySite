@@ -8,7 +8,7 @@ import motionCaptureSetup from '@/assets/projects/ur10e-3.jpg?format=webp&w=1280
 import yaskawaDiagram from '@/assets/projects/yaskawa-welding.svg';
 
 export default function EmitLab() {
-useSEO('EMIT Lab – Robotic Welding | Vian Garg', 'Robotic welding research at CMU EMIT Lab: UR10e motion recreation and Yaskawa experiment software, simulation, and logging.');
+useSEO('EMIT Lab · Robotic Welding | Vian Garg', 'Robotic welding research at CMU EMIT Lab: UR10e motion recreation and Yaskawa experiment software, simulation, and logging.');
 
   return (
     <ProjectLayout
@@ -19,23 +19,23 @@ useSEO('EMIT Lab – Robotic Welding | Vian Garg', 'Robotic welding research at 
         { src: weldingCell, caption: 'Robotic welding hardware.', altText: 'Close view of a robotic welding head and its cabling' },
         { src: motionCaptureSetup, caption: 'Lab test area.', altText: 'Overhead view of a fenced robot test cell' },
       ]}
-      title="EMIT Lab – Robotic Welding"
-      subtitle="Human-motion recreation and industrial welding experiment software at CMU."
+      title="EMIT Lab · Robotic Welding"
+      subtitle="Human motion recreation and industrial welding experiment software at CMU."
       metadata={[
         { key: 'ROLE', value: 'Robotics Researcher' },
         { key: 'CONTEXT', value: 'CMU Engineering Materials for Transformative Technologies Lab' },
         { key: 'TOOLS', value: 'UR10e, URScript, Python, MATLAB, C++, YMConnect, ESAB' },
-        { key: 'TIMEFRAME', value: 'May 2026 – Present' },
+        { key: 'TIMEFRAME', value: 'May 2026 to present' },
         { key: 'STATUS', value: 'Active' },
       ]}
       brief="I build software that connects perception, robot motion, welding hardware, and experiment telemetry across UR10e and Yaskawa robotic welding workflows."
       objective="Translate weld waypoints into inspectable robot programs and measure how the robot and welder respond during experiments."
       workedOn={[
-        'Built a Python pipeline that converts computer-vision-detected weld waypoints into URScript for a UR10e cobot',
+        'Built a Python pipeline that converts computer vision detected weld waypoints into URScript for a UR10e cobot',
         'Engineered remote validation infrastructure for uploading and testing scripts over VPN via SSH',
-        'Mapped the full motion-capture pipeline end-to-end before writing a line of URScript',
+        'Mapped the full motion capture pipeline end to end before writing a line of URScript',
         'Developed a MATLAB experiment interface and C++ gateway for Yaskawa robot jobs, ESAB welding integration, simulation, and session logging',
-        'Automated physical wire-feed and travel-speed sweeps, then aligned robot and welder logs to compare commanded and measured speeds and identify delayed arc feedback',
+        'Automated physical wire feed and travel speed sweeps, then aligned robot and welder logs to compare commanded and measured speeds and identify delayed arc feedback',
       ]}
       approach={[
         'UR10e',
@@ -51,7 +51,7 @@ useSEO('EMIT Lab – Robotic Welding | Vian Garg', 'Robotic welding research at 
         'Offline simulation',
       ]}
       challenges={[
-        'Mapping the complete motion-capture-to-execution pipeline before implementation.',
+        'Mapping the complete motion capture to execution pipeline before implementation.',
         'Remote script validation without physical lab access.',
         'Keeping job review and experiment preparation separate from explicit live actions.',
       ]}
@@ -63,8 +63,8 @@ useSEO('EMIT Lab – Robotic Welding | Vian Garg', 'Robotic welding research at 
       slots={
         <>
           <section aria-labelledby="ur10e-workstream" className="flex flex-col gap-4">
-            <h3 id="ur10e-workstream" className="site-entry-title">UR10e / Human-motion recreation</h3>
-            <p className="leading-relaxed">I mapped the motion-capture pipeline and built the Python perception-to-motion layer that turned detected weld waypoints into URScript. Remote upload and script testing over VPN and SSH made it possible to inspect programs without being in the lab.</p>
+            <h3 id="ur10e-workstream" className="site-entry-title">UR10e / Human motion recreation</h3>
+            <p className="leading-relaxed">I mapped the motion capture pipeline and built the Python perception to motion layer that turned detected weld waypoints into URScript. Remote upload and script testing over VPN and SSH made it possible to inspect programs without being in the lab.</p>
           </section>
           <section aria-labelledby="yaskawa-workstream" className="flex flex-col gap-4">
             <h3 id="yaskawa-workstream" className="site-entry-title">Yaskawa / Welding experiment software</h3>
