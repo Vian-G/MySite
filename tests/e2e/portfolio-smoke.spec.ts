@@ -7,7 +7,7 @@ const projectRoutes = [
   { path: 'skyryder', title: 'Skyryder' },
   { path: 'spirit-buggy', title: 'SPIRIT Buggy' },
   { path: 'first-global-uae', title: 'FIRST Global Team UAE 2024' },
-  { path: 'halcon', title: 'HALCON – Aerodynamics Internship' },
+  { path: 'halcon', title: 'HALCON · Aerodynamics Internship' },
   { path: 'flight-simulator', title: 'Flight Simulator' },
   { path: 'rethink-the-rink', title: 'Rethink the Rink' },
   { path: 'surface-frame', title: 'SurfaceFrame' },
@@ -24,14 +24,14 @@ test.describe('portfolio smoke tests', () => {
 
     const skills = page.getByRole('group', { name: 'Skills' });
     await expect(skills.getByRole('button', { name: 'Field testing', pressed: true })).toBeVisible();
-    await expect(page.getByText(/aligned Leica ground-travel/i)).toBeVisible();
+    await expect(page.getByText(/aligned Leica ground travel/i)).toBeVisible();
 
     const cad = skills.getByRole('button', { name: 'Mechanical CAD' });
     await cad.focus();
     await page.keyboard.press('Enter');
     await expect(cad).toHaveAttribute('aria-pressed', 'true');
     await expect(page.getByText(/Redesigned the stereo camera shroud for MoonRanger/)).toBeVisible();
-    await expect(page.getByText(/aligned Leica ground-travel/i)).toHaveCount(0);
+    await expect(page.getByText(/aligned Leica ground travel/i)).toHaveCount(0);
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
     await expect(page.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/Vian-G');
 
@@ -185,15 +185,15 @@ test.describe('portfolio smoke tests', () => {
 
   test('groups both welding systems under EMIT and heating under SPIRIT', async ({ page }) => {
     await visit(page, 'projects/emit-lab');
-    await expect(page.getByRole('heading', { name: 'UR10e / Human-motion recreation' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'UR10e / Human motion recreation' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Yaskawa / Welding experiment software' })).toBeVisible();
     await expect(page.getByRole('img', { name: /bright welding arc/ })).toBeVisible();
     await expect(page.getByRole('img', { name: /Recorded traces/ })).toBeVisible();
     await expect(page.getByRole('img', { name: /Software architecture diagram/ })).toBeVisible();
     await visit(page, 'projects/spirit-buggy');
-    await expect(page.getByRole('heading', { name: /SRS \/ Heating-box/ })).toBeVisible();
-    await expect(page.getByRole('img', { name: /Carbon-fiber buggy shell/ })).toBeVisible();
-    await expect(page.getByRole('img', { name: /Heating-box architecture diagram/ })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /SRS \/ Heating box/ })).toBeVisible();
+    await expect(page.getByRole('img', { name: /Carbon fiber buggy shell/ })).toBeVisible();
+    await expect(page.getByRole('img', { name: /Heating box architecture diagram/ })).toBeVisible();
     await expect(page.getByRole('img', { name: /SRS heating dashboard showing Zone 0/ })).toBeVisible();
   });
 
@@ -202,7 +202,7 @@ test.describe('portfolio smoke tests', () => {
     await expect(page.getByRole('heading', { level: 1, name: /AegisVest/ })).toBeVisible();
     await expect(page.getByRole('img', { name: /AegisVest prototype on a mannequin/ })).toBeVisible();
     const diagram = page.getByRole('group', { name: 'AegisVest heat and impact diagram' });
-    await expect(diagram.getByRole('heading', { name: 'Motion-powered airflow' })).toBeVisible();
+    await expect(diagram.getByRole('heading', { name: 'Motion powered airflow' })).toBeVisible();
     await expect(diagram.getByText('Warm exhaust')).toBeVisible();
     await expect(diagram.getByRole('heading', { name: 'Type 5 pentagonal lattice' })).toBeVisible();
     await expect(diagram.getByRole('img')).toHaveCount(2);

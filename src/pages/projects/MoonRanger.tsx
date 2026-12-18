@@ -6,12 +6,12 @@ import moonRangerPhoto3 from '@/assets/projects/moon-ranger-3.jpg?format=webp&w=
 import shroudPrint from '@/assets/projects/moon-ranger-shroud-print.jpg?format=webp&w=960&quality=78';
 
 export default function MoonRanger() {
-useSEO('MoonRanger – Stereo Camera Shroud | Vian Garg', 'A stereo camera shroud redesign for chassis fit, sensor visibility, and mounting clearance on the MoonRanger lunar rover.');
+useSEO('MoonRanger · Stereo Camera Shroud | Vian Garg', 'A stereo camera shroud redesign for chassis fit, sensor visibility, and mounting clearance on the MoonRanger lunar rover.');
 
   return (
     <ProjectLayout
       slug="moon-ranger"
-      title="MoonRanger – Stereo Camera Shroud Redesign"
+      title="MoonRanger · Stereo Camera Shroud Redesign"
       subtitle="Chassis fit, mounting clearance, and sensor visibility for a lunar rover’s stereo camera assembly."
       metadata={[
         { key: 'ROLE', value: 'Mechanical Design Contributor' },
@@ -23,7 +23,7 @@ useSEO('MoonRanger – Stereo Camera Shroud | Vian Garg', 'A stereo camera shrou
       objective="Improve how the shroud fits the chassis while preserving sensor visibility and meeting mounting constraints."
       workedOn={[
         'Adjusted the upper shroud geometry to fit the chassis and revised the mounting geometry around the stereo camera assembly.',
-        'Revised one- and two-bolt mounting options and fastener clearance, added material where needed for fasteners, unified wall thickness, and added fillets.',
+        'Revised one- and two bolt mounting options and fastener clearance, added material where needed for fasteners, unified wall thickness, and added fillets.',
       ]}
       approach={[
         'Mechanical CAD',
@@ -34,7 +34,7 @@ useSEO('MoonRanger – Stereo Camera Shroud | Vian Garg', 'A stereo camera shrou
       reinforced="Integrated Revision 1 of the stereo camera shroud into the full rover CAD model."
       photos={[
         { src: moonRangerPhoto, caption: 'MoonRanger lunar render', altText: 'MoonRanger lunar render' },
-        { src: shroudPrint, caption: 'A 3D print of the stereo camera shroud.', altText: 'Two red 3D-printed shroud pieces with round camera openings' },
+        { src: shroudPrint, caption: 'A 3D print of the stereo camera shroud.', altText: 'Two red 3D printed shroud pieces with round camera openings' },
         { src: moonRangerPhoto2, caption: 'Exploded CAD view', altText: 'Exploded CAD view' },
         { src: moonRangerPhoto3, caption: 'Stereo vision camera shroud system FEA', altText: 'Stereo vision camera shroud system FEA' },
       ]}

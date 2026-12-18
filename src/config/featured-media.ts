@@ -15,7 +15,7 @@ export const roverFieldPhoto = {
 
 export const weldingArcPhoto = {
   src: weldPhoto,
-  alt: 'Close-up of a bright welding arc and sparks at a metal test piece',
+  alt: 'Detail of a bright welding arc and sparks at a metal test piece',
   width: 840,
   height: 1066,
 };
@@ -29,7 +29,7 @@ export const weldingTelemetryPlot = {
 
 export const spiritShellPhoto = {
   src: shellPhoto,
-  alt: 'Carbon-fiber buggy shell on a fabrication fixture in the SPIRIT workshop',
+  alt: 'Carbon fiber buggy shell on a fabrication fixture in the SPIRIT workshop',
   width: 3120,
   height: 4160,
 };

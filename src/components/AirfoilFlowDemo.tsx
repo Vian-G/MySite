@@ -126,8 +126,8 @@ export default function AirfoilFlowDemo() {
       {error && <p role="alert" className="text-sm text-primary">{error}</p>}
       <details className="text-sm leading-relaxed text-muted-foreground">
         <summary className="cursor-pointer text-foreground">Model &amp; limits</summary>
-        <p className="mt-2">D2Q9 lattice Boltzmann solver with viscous collision, streaming, and no-slip bounce-back at a symmetric 12%-thick airfoil. Uniform inlet and far-field boundaries; zero-gradient outlet. Chord: {FLOW_CHORD} cells. Changing angle resets the flow so each body stays fixed during its solve.</p>
-        <p className="mt-2">This is a coarse, low-Reynolds-number 2D demonstration in lattice units. It does not model turbulence or provide validated lift, drag, or real-world design predictions. Lines trace instantaneous velocity. White dashes indicate direction. The orange dot marks the quarter-chord pivot. V / V∞ is speed relative to the inlet. Cₚ compares lattice pressure to the inlet pressure, normalized by inlet dynamic pressure. Colors saturate at the scale limits. It is a portfolio demo, not HALCON simulation data.</p>
+        <p className="mt-2">D2Q9 lattice Boltzmann solver with viscous collision, streaming, and no slip bounce back at a symmetric airfoil with a thickness of 12% of its chord. Uniform inlet and far field boundaries; zero gradient outlet. Chord: {FLOW_CHORD} cells. Changing angle resets the flow so each body stays fixed during its solve.</p>
+        <p className="mt-2">This is a coarse, low Reynolds number 2D demonstration in lattice units. It does not model turbulence or provide validated lift, drag, or real world design predictions. Lines trace instantaneous velocity. White dashes indicate direction. The orange dot marks the pivot at one quarter of the chord. V / V∞ is speed relative to the inlet. Cₚ compares lattice pressure to the inlet pressure, normalized by inlet dynamic pressure. Colors saturate at the scale limits. It is a portfolio demo, not HALCON simulation data.</p>
       </details>
     </div>
   );

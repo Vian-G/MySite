@@ -1,48 +1,88 @@
 import { ProjectLayout } from '@/components/layout/ProjectLayout';
 import { TechnicalFigure } from '@/components/ui/TechnicalFigure';
+import glider from '@/assets/projects/halcon-glider.png?format=webp&quality=90';
+import response from '@/assets/projects/halcon-response.png?format=webp&quality=90';
 import wake from '@/assets/projects/halcon-wake.png?format=webp&quality=90';
 import AirfoilFlowDemo from '@/components/AirfoilFlowDemo';
 import { useSEO } from '@/hooks/use-seo';
 
+// Frame the original 960 × 540 slide figures without redrawing the plots.
+function SlidePanel({ src, alt, x, y, width, height }: {
+  src: string; alt: string; x: number; y: number; width: number; height: number;
+}) {
+  return (
+    <div className="overflow-hidden" style={{ aspectRatio: width + ' / ' + height }}>
+      <img src={src} alt={alt} loading="lazy" width={960} height={540}
+        style={{ maxWidth: 'none', width: (960 / width) * 100 + '%', transform: 'translate(' + (-x / 960) * 100 + '%, ' + (-y / 540) * 100 + '%)' }} />
+    </div>
+  );
+}
+
 export default function Halcon() {
-  useSEO('HALCON – Aerodynamics Internship | Vian Garg', 'Aerodynamics Engineering Internship at HALCON, EDGE Group in Abu Dhabi: CFD, stability analysis, engineering utilities, and simulation programming.');
+  useSEO('HALCON · Aerodynamics Internship | Vian Garg', 'Aerodynamics Engineering Internship at HALCON, EDGE Group in Abu Dhabi: CFD, stability analysis, engineering utilities, and simulation programming.');
 
   return (
     <ProjectLayout
       slug="halcon"
-      title="HALCON – Aerodynamics Internship"
+      title="HALCON · Aerodynamics Internship"
       subtitle="Eight weeks studying flight stability, from a modular glider in XFLR5 to a playable flight model in Python."
       metadata={[
         { key: 'ROLE', value: 'Aerodynamics Engineering Intern' },
         { key: 'ORGANIZATION', value: 'HALCON, EDGE Group' },
         { key: 'LOCATION', value: 'Abu Dhabi, UAE' },
-        { key: 'TIMEFRAME', value: 'June 24 – August 16, 2024' },
+        { key: 'TIMEFRAME', value: 'June 24 to August 16, 2024' },
         { key: 'TOOLS', value: 'ANSYS Fluent, XFLR5, OpenRocket, Python, Pygame, NEAT' },
         { key: 'STATUS', value: 'Completed internship' },
       ]}
-      brief="At HALCON in Abu Dhabi, I studied how aircraft respond to changes in geometry and control inputs. I built a glider model in XFLR5, wrote a state-space solver in Python, and turned that solver into a game where I could fly the model myself."
+      brief="At HALCON in Abu Dhabi, I studied how aircraft respond to changes in geometry and control inputs. I built a glider model in XFLR5, wrote a state space solver in Python, and turned that solver into a game where I could fly the model myself."
       workedOn={[
         'In XFLR5, I analyzed NACA airfoils and built a scale model of a modular glider. I varied the center of gravity and horizontal stabilizer configuration to compare stability.',
-        'I wrote a matrix calculator and used Euler integration to follow longitudinal motion over time. I compared short- and long-period oscillations with and without a linear controller.',
+        'I wrote a matrix calculator and used Euler integration to follow longitudinal motion over time. I compared oscillations over short and long periods with and without a linear controller.',
         'In Pygame, I connected the elevator controls to the flight model and added randomized targets, collision detection, and scoring. I then reorganized the game into classes so a neural network could play it.',
         'I designed a model rocket in OpenRocket and compared recovery and propulsion options. I modeled it in Onshape, built the surrounding fluid domain in SpaceClaim, and studied the wake in Ansys Fluent.',
       ]}
       approach={['XFLR5', 'OpenRocket', 'Onshape', 'SpaceClaim', 'Ansys Fluent', 'Python', 'Pygame', 'NEAT']}
       links={[{ label: 'Boom2D · Pygame simulator and NEAT code on GitHub', href: 'https://github.com/Vian-G/Boom2D' }]}
       slots={
-        <TechnicalFigure
-          src={wake}
-          altText="Four Fluent plots at 0°, 15°, 30°, and 45°. The wake extends straight behind the rocket at 0° and angles upward at 45°."
-          label="ANSYS FLUENT / MODEL ROCKET"
-          caption="Turbulent kinetic energy in the wake at four angles of attack, from my internship presentation. Each panel has its own color scale, so compare the wake shape rather than the colors across panels."
-        />
+        <>
+          <TechnicalFigure
+            label="XFLR5 / MODULAR GLIDER"
+            caption="I used the same scale model to compare how moving the center of gravity and changing the horizontal stabilizer affected stability."
+          >
+            <div className="grid grid-cols-2 items-center gap-3 max-w-lg">
+              <SlidePanel src={glider} alt="Oblique view of the glider and its modeled wake in XFLR5" x={16} y={71} width={228} height={120} />
+              <SlidePanel src={glider} alt="Top view of the glider with the yaw stability direction marked" x={16} y={208} width={228} height={278} />
+            </div>
+          </TechnicalFigure>
+          <TechnicalFigure
+            label="STATE SPACE MODEL / PITCH RESPONSE"
+            caption="The plots show the same four variables over ten seconds. With feedback, the body angle settles sooner. The vertical scales differ between runs."
+          >
+            <div className="grid grid-cols-1 min-[520px]:grid-cols-2 gap-4 max-w-xl">
+              <div>
+                <p className="site-note mb-2">Without feedback</p>
+                <SlidePanel src={response} alt="Uncontrolled velocity, moment and angle traces with repeated oscillations" x={13} y={87} width={220} height={188} />
+              </div>
+              <div>
+                <p className="site-note mb-2">With feedback</p>
+                <SlidePanel src={response} alt="Controlled traces showing the body angle settling near zero" x={13} y={308} width={220} height={189} />
+              </div>
+            </div>
+          </TechnicalFigure>
+          <TechnicalFigure
+            src={wake}
+            altText="Four Fluent plots at 0°, 15°, 30°, and 45°. The wake extends straight behind the rocket at 0° and angles upward at 45°."
+            label="ANSYS FLUENT / MODEL ROCKET"
+            caption="Turbulent kinetic energy in the wake at four angles of attack, from my internship presentation. Each panel has its own color scale, so compare the wake shape rather than the colors across panels."
+          />
+        </>
       }
       primaryFigure={{
         label: 'AERODYNAMICS / LIVE FLUID SIMULATION',
         content: <AirfoilFlowDemo />,
-        caption: 'Live, coarse-grid 2D flow solver created for this portfolio. Adjust the airfoil angle to restart the flow around a new orientation. This is not HALCON simulation data.',
+        caption: 'Live, coarse grid 2D flow solver created for this portfolio. Adjust the airfoil angle to restart the flow around a new orientation. This is not HALCON simulation data.',
       }}
-      reinforced="The NEAT controller recorded 93% accuracy in a 500-hit Pygame simulation."
+      reinforced="The NEAT controller recorded 93% accuracy in a Pygame simulation with 500 hits."
     />
   );
 }

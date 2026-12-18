@@ -11,11 +11,11 @@ function AegisVestDiagram() {
   return (
     <div className="aegis-diagram" role="group" aria-label="AegisVest heat and impact diagram">
       <div className="aegis-mechanism">
-        <img src={bellows} alt="Team rendering of the red and blue one-way bellows assembly" width={637} height={392} decoding="async" />
+        <img src={bellows} alt="Team rendering of the red and blue one way bellows assembly" width={637} height={392} decoding="async" />
         <div>
           <p className="site-kicker">Heat</p>
-          <h3>Motion-powered airflow</h3>
-          <p>Body movement compresses the bellows. One-way valves and channels are designed to route cooler air in and warm air out.</p>
+          <h3>Motion powered airflow</h3>
+          <p>Body movement compresses the bellows. One way valves and channels are designed to route cooler air in and warm air out.</p>
           <p className="aegis-flow">
             <span>Cool intake</span><ArrowRight aria-hidden="true" />
             <span>Bellows</span><ArrowRight aria-hidden="true" />
@@ -40,17 +40,17 @@ function AegisVestDiagram() {
 }
 
 export default function RethinkTheRink() {
-  useSEO('AegisVest – Rethink the Rink | Vian Garg', 'A hockey goalie chest-protector concept with movement-powered ventilation and a pentagonal impact lattice.');
+  useSEO('AegisVest · Rethink the Rink | Vian Garg', 'A hockey goalie chest protector concept with movement powered ventilation and a pentagonal impact lattice.');
 
   return (
     <ProjectLayout
       slug="rethink-the-rink"
-      title="AegisVest – Rethink the Rink"
+      title="AegisVest · Rethink the Rink"
       subtitle="A goalie chest protector designed around airflow and impact protection."
       metadata={[
         { key: 'ROLE', value: 'Engineer' },
         { key: 'CONTEXT', value: 'Rethink the Rink Make-a-Thon, CMU Manufacturing Futures Institute' },
-        { key: 'TIMEFRAME', value: 'Jan – Mar 2026' },
+        { key: 'TIMEFRAME', value: 'Jan to Mar 2026' },
       ]}
       cover={{
         image: aegisVestPrototype,
@@ -64,13 +64,13 @@ export default function RethinkTheRink() {
         caption: "Component renders from the team’s final poster. The arrows describe the intended operation.",
       }}
       workedOn={[
-        'Built a bellows mock-up and designed one-way channels to bring cooler air into the vest.',
+        'Built a bellows mockup and designed one way channels to bring cooler air into the vest.',
         'Compared stock foam, hexagonal, modified Kagome, and Type 5 pentagonal designs in impact simulations.',
       ]}
       approach={['Product design', 'Impact protection', 'Thermal management', 'Manufacturing design']}
       reinforced="In the team’s simulations, the Type 5 lattice spread force and absorbed energy better than stock foam. The next engineering step was testing a functional prototype made with the selected materials. Covestro licensed the team’s design. It was selected for potential commercialization with Bauer Hockey."
       photos={[
-        { src: componentSamples, caption: 'The bellows mock-up and lattice sample on display at the Make-a-Thon.', altText: 'Bellows mock-up on a blue base next to a cutout lattice sample on a display table' },
+        { src: componentSamples, caption: 'The bellows mockup and lattice sample on display at the Make-a-Thon.', altText: 'Bellows mockup on a blue base next to a cutout lattice sample on a display table' },
       ]}
     />
   );

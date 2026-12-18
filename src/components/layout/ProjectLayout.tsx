@@ -226,7 +226,7 @@ export function ProjectNavigation({ slug }: { slug: string }) {
                 href={project.href}
                 aria-current={project.slug === slug ? 'page' : undefined}
               >
-                {project.title.split(' – ')[0]}
+                {project.title.split(' · ')[0]}
               </Link>
             </li>
           ))}

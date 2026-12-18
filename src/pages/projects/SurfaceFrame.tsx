@@ -123,14 +123,14 @@ function Storage() {
 }
 
 export default function SurfaceFrame() {
-  useSEO('SurfaceFrame – Immich digital photo frame | Vian Garg', 'Repurposing a Surface RT as a photo frame with staged updates, checksum verification and automatic rollback.');
+  useSEO('SurfaceFrame · Immich digital photo frame | Vian Garg', 'Repurposing a Surface RT as a photo frame with staged updates, checksum verification and automatic rollback.');
 
   return (
     <article className="site-stack sf">
       <div className="case-heading">
         <PageIntro title="SurfaceFrame" eyebrow={
           <Link href="/projects" className="site-text-link"><ArrowLeft size={16} /> All projects</Link>
-        } description="A Surface RT repurposed as a digital photo frame, designed to display one album from my self-hosted Immich library.">
+        } description="A Surface RT repurposed as a digital photo frame, designed to display one album from the Immich library I host.">
           <div className="sf-tags"><span>Immich v3</span><span>Raspberry Pi OS</span><span>SSH/SCP</span></div>
         </PageIntro>
         <div className="site-split case-lead case-lead-split">
