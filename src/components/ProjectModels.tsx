@@ -43,8 +43,8 @@ export function BuggyModel() {
   const [rolling, setRolling] = useState(true);
   return (
     <ModelStage name="Buggy model" poster={buggyPoster} load={loadBuggy} values={{ steer, peel, rolling: rolling && !peel }}
-      description="3D model of a low, streamlined push buggy with a carbon fiber shell and a steered front wheel"
-      caption="Simplified model based on workshop photos and build notes. The shell sandwiches honeycomb between two carbon skins. Layer thickness and steering parts are not to scale.">
+      description="3D model of a low torpedo shaped buggy with a carbon fiber shell, a clear windshield, three wheels, and a tall pushbar"
+      caption="Simplified model shaped from a side photo of a SPIRIT buggy. The shell sandwiches honeycomb between two carbon skins. Widths, steering parts, and layer spacing are approximate.">
       <Slider label="Steer" min={-20} max={20} value={steer} onChange={setSteer} text={`${steer} degrees`} />
       <button type="button" className="site-text-link" onClick={() => setPeel(!peel)}>{peel ? 'Close the shell' : 'Peel the shell'}</button>
       {!reduced && !peel && <button type="button" className="site-text-link" onClick={() => setRolling(!rolling)}>{rolling ? 'Stop wheels' : 'Roll wheels'}</button>}
@@ -83,19 +83,15 @@ export function ShroudModel() {
 
 export function WeldModel() {
   const reduced = usePrefersReducedMotion();
-  const [robot, setRobot] = useState<'ur10e' | 'yaskawa'>('ur10e');
   const [running, setRunning] = useState(true);
   const [restarts, setRestarts] = useState(0);
   return (
-    <ModelStage name="Welding robot model" poster={weldPoster} load={loadWeld} values={{ robot, running, restarts }}
-      description={robot === 'ur10e' ? '3D model of a UR10e style arm welding a square path' : '3D model of a Yaskawa style arm welding a straight line'}
-      caption={robot === 'ur10e'
-        ? 'The torch follows the waypoints and speeds in a URScript file my Python pipeline generated. The arm is simplified and the arc is illustrative.'
-        : 'An illustrative straight pass at the 4 mm per second used in one of our bead jobs. The arm is simplified and no recorded data is shown.'}>
-      <Choice label="Robot" value={robot} onChange={(value) => { setRobot(value); setRestarts(restarts + 1); }} options={[['ur10e', 'UR10e'], ['yaskawa', 'Yaskawa']]} />
+    <ModelStage name="Welding robot model" poster={weldPoster} load={loadWeld} values={{ running, restarts }}
+      description="3D model of a UR10e style arm and a Yaskawa style arm side by side, welding the same square path"
+      caption="Both arms run the same waypoints and speeds from a URScript file my Python pipeline generated for the UR10e. The Yaskawa pass is illustrative, and both arms are simplified.">
       {!reduced && (
         <>
-          <button type="button" className="site-text-link" onClick={() => setRunning(!running)}>{running ? 'Pause robot' : 'Run robot'}</button>
+          <button type="button" className="site-text-link" onClick={() => setRunning(!running)}>{running ? 'Pause robots' : 'Run robots'}</button>
           <button type="button" className="site-text-link" onClick={() => { setRunning(true); setRestarts(restarts + 1); }}>Start over</button>
         </>
       )}

@@ -232,9 +232,9 @@ test.describe('portfolio smoke tests', () => {
       await expect(model.getByRole('button', { name: 'Hide camera views' })).toBeVisible();
     }],
     ['emit-lab', 'Welding robot model', async (model) => {
-      await model.getByRole('button', { name: 'Yaskawa' }).click();
-      await expect(model.getByRole('button', { name: 'Yaskawa' })).toHaveAttribute('aria-pressed', 'true');
-      await expect(model.locator('output')).toHaveText(/4 mm\/s/);
+      await expect(model.locator('output')).toHaveText(/Both welding at 20 mm\/s, shown at 5X/);
+      await model.getByRole('button', { name: 'Pause robots' }).click();
+      await expect(model.getByRole('button', { name: 'Run robots' })).toBeVisible();
     }],
     ['flight-simulator', 'Flight demo', async (model, page) => {
       const before = await model.locator('output').textContent();

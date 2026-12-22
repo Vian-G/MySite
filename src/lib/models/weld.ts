@@ -11,11 +11,8 @@ const BOX: Move[] = [
   { to: [3, -7.5, 0.45], speed: 0.2, arc: true }, { to: [3, -6, 0.45], speed: 0.2, arc: true },
   { to: [3, -6, 2.6], speed: 3, arc: false },
 ];
-// A straight pass at the 4 mm per second used in the lab's bead job, on a plate of the same length.
-const BEAD: Move[] = [
-  { to: [7.1, 0.5, 2], speed: 1, arc: false }, { to: [7.1, 0.5, 0.45], speed: 1, arc: false },
-  { to: [7.1, -0.5, 0.45], speed: 0.04, arc: true }, { to: [7.1, -0.5, 2], speed: 1, arc: false },
-];
+const START: Point = [3, -6, 3.4];
+const PACE = 5;
 
 interface Arm { base: Group; shoulder: Group; elbow: Group; wrist: Group; links: [number, number]; offset: [number, number]; drop: number }
 
@@ -67,7 +64,7 @@ function yaskawaArm({ add, dark, steel, paint }: StageTools, root: Group): Arm {
   add(rod(0.98, 2.2, 'z'), blue, elbow);
   add(rod(0.66, 2.5, 'z'), dark, elbow);
   add(box(1.7, 1.5, 1.5), blue, elbow).position.x = -0.7;
-  add(rod(0.72, 4.9, 'x', 0.46), blue, elbow).position.x = 3.2;
+  add(rod(0.72, 5.3, 'x', 0.46), blue, elbow).position.x = 3.4;
   const wrist = new Group();
   wrist.position.x = 6.4;
   elbow.add(wrist);
@@ -76,7 +73,7 @@ function yaskawaArm({ add, dark, steel, paint }: StageTools, root: Group): Arm {
   return { base, shoulder, elbow, wrist, links: [6.14, 6.4], offset: [1.55, 4.5], drop: 1 };
 }
 
-const TORCH = 4.52;
+const TORCH = 4.52, BEADS = 160, SPARKS = 180;
 function addTorch({ add, dark, metal, paint }: StageTools, wrist: Group, drop: number) {
   const torch = new Group();
   torch.position.y = -drop;
@@ -90,40 +87,49 @@ function addTorch({ add, dark, metal, paint }: StageTools, wrist: Group, drop: n
 
 export const createWeld: ModelFactory = (stage) => {
   const { root, scene, add, many } = stage;
+  // Both cells share one clock and one path, so the arms stay in step.
   const cells = [
-    { name: 'UR10e', build: urArm, moves: BOX, plate: [3.4, 3.4] as const, middle: [3.75, -6.75] as const, shift: -4, turn: 1.08, start: [3, -6, 3.4] as Point },
-    { name: 'Yaskawa', build: yaskawaArm, moves: BEAD, plate: [0.381, 1.143] as const, middle: [7.1, 0] as const, shift: -4.6, turn: 0, start: [7.1, 0.5, 3] as Point },
-  ].map(({ name, build, moves, plate, middle, shift, turn, start }) => {
+    { name: 'UR10e', build: urArm, shift: -8.2 },
+    { name: 'Yaskawa', build: yaskawaArm, shift: 1.6 },
+  ].map(({ name, build, shift }) => {
     const group = new Group();
-    group.position.x = shift;
-    group.rotation.y = turn;
+    group.position.set(shift, 0, -2.6);
+    group.rotation.y = 0.33;
     root.add(group);
     const arm = build(stage, group);
     addTorch(stage, arm.wrist, arm.drop);
-    add(box(4.6, 0.32, 4.6), stage.dark, group).position.set(middle[0], 0.17, -middle[1]);
-    add(box(plate[0], 0.1, plate[1]), stage.metal, group).position.set(middle[0], 0.38, -middle[1]);
-    const bead = many(new SphereGeometry(0.07, 10, 8), stage.accent, 420, group);
+    add(box(4.6, 0.32, 4.6), stage.dark, group).position.set(3.75, 0.17, 6.75);
+    add(box(3.4, 0.1, 3.4), stage.metal, group).position.set(3.75, 0.38, 6.75);
+    const bead = many(new SphereGeometry(0.07, 10, 8), stage.accent, BEADS, group);
     bead.count = 0;
-    return { name, group, arm, moves, start, bead, step: 0, at: new Vector3(...start), wait: 0, last: new Vector3(99, 0, 0) };
+    const glow = add(new SphereGeometry(0.16, 16, 12), new MeshBasicMaterial({ color: new Color(4, 3.2, 2.4), blending: AdditiveBlending, transparent: true }), scene);
+    glow.castShadow = false;
+    const light = new PointLight('#ffb27a', 0, 14, 1.6);
+    scene.add(light);
+    const label = new Group();
+    label.position.set(0, -0.7, 1.8);
+    group.add(label);
+    return { name, group, arm, bead, glow, light, label, tip: new Vector3() };
   });
 
-  const sparks = 90;
-  const positions = new Float32Array(sparks * 3), velocity = new Float32Array(sparks * 3), life = new Float32Array(sparks);
+  const positions = new Float32Array(SPARKS * 3).fill(-50), velocity = new Float32Array(SPARKS * 3), life = new Float32Array(SPARKS);
   const cloud = new BufferGeometry();
   cloud.setAttribute('position', new BufferAttribute(positions, 3));
   const points = new Points(cloud, new PointsMaterial({ color: '#e8672a', size: 0.11, transparent: true, depthWrite: false }));
   points.frustumCulled = false;
   scene.add(points);
-  const glow = add(new SphereGeometry(0.16, 16, 12), new MeshBasicMaterial({ color: new Color(4, 3.2, 2.4), blending: AdditiveBlending, transparent: true }), scene);
-  glow.castShadow = false;
-  const light = new PointLight('#ffb27a', 0, 14, 1.6);
-  scene.add(light);
 
-  const goal = new Vector3(), tip = new Vector3(), matrix = new Matrix4();
-  let restarts = 0;
+  const at = new Vector3(...START), goal = new Vector3(), last = new Vector3(99, 0, 0), matrix = new Matrix4();
+  let restarts = 0, step = 0, wait = 0;
+  const reset = () => {
+    step = wait = 0;
+    at.set(...START);
+    last.x = 99;
+    cells.forEach(({ bead }) => { bead.count = 0; });
+  };
 
   /** Two link arm with the torch held vertical. */
-  const pose = (arm: Arm, [x, y, z]: Point) => {
+  const pose = (arm: Arm, { x, y, z }: Vector3) => {
     arm.base.rotation.y = Math.atan2(y, x);
     const r = Math.hypot(x, y) - arm.offset[0], h = z + TORCH + arm.drop - arm.offset[1];
     const [a, b] = arm.links, d = clamp(Math.hypot(r, h), Math.abs(a - b) + 0.01, a + b - 0.01);
@@ -135,59 +141,55 @@ export const createWeld: ModelFactory = (stage) => {
   };
 
   return {
-    view: { width: 15.5, height: 14, center: 5.9, yaw: -0.5, pitch: 0.2 },
+    view: { width: 22, height: 15.2, center: 5.7, yaw: -0.12, pitch: 0.26 },
+    labels: cells.map(({ name, label }) => ({ text: name, at: label })),
     update(values, dt) {
       const still = stage.reducedMotion();
-      if (Number(values.restarts) !== restarts) {
-        restarts = Number(values.restarts);
-        cells.forEach((cell) => { cell.step = 0; cell.wait = 0; cell.at.set(...cell.start); cell.bead.count = 0; cell.last.x = 99; });
-      }
-      const cell = cells[values.robot === 'yaskawa' ? 1 : 0];
-      cells.forEach(({ group }) => { group.visible = cell.group === group; });
-      const pace = cell.name === 'UR10e' ? 5 : 3;
-      const running = Boolean(values.running) && (!still || !cell.bead.count);
-      let budget = running ? (still ? 1e4 : dt * pace) : 0;
-      const move = cell.moves[cell.step];
-      let arc = false;
+      if (Number(values.restarts) !== restarts) { restarts = Number(values.restarts); reset(); }
+      const running = Boolean(values.running) && (!still || !cells[0].bead.count);
+      let budget = running ? (still ? 1e4 : dt * PACE) : 0, arc = false;
       while (budget > 0) {
-        const current = cell.moves[cell.step];
-        if (!current) {
-          if (still) break;
-          cell.wait += budget / pace;
-          if (cell.wait > 2.5) { cell.step = 0; cell.wait = 0; cell.bead.count = 0; cell.last.x = 99; cell.at.set(...cell.start); }
+        const move = BOX[step];
+        if (!move) {
+          wait += budget / PACE;
+          if (!still && wait > 2.5) reset();
           break;
         }
-        goal.set(...current.to);
-        const left = cell.at.distanceTo(goal), stride = Math.min(left, current.speed * Math.min(budget, still ? 0.2 : budget));
-        // Free moves play in real time, so only welding speeds up.
-        cell.at.lerp(goal, left ? stride / left : 1);
-        budget -= current.arc ? stride / current.speed : (stride / current.speed) * pace;
-        arc = current.arc && cell.at.z < 0.5;
-        if (arc && cell.at.distanceTo(cell.last) > (cell.name === 'UR10e' ? 0.06 : 0.03) && cell.bead.count < 420) {
-          cell.last.copy(cell.at);
-          const flat = cell.name === 'UR10e' ? 1 : 0.6;
-          matrix.makeScale(flat, flat * 0.55, flat).setPosition(cell.at.x, 0.44, -cell.at.y);
-          cell.bead.setMatrixAt(cell.bead.count++, matrix);
-          cell.bead.instanceMatrix.needsUpdate = true;
+        goal.set(...move.to);
+        const left = at.distanceTo(goal);
+        // Short strides keep the bead even at any frame rate.
+        const stride = Math.min(left, move.speed * budget, move.arc ? 0.06 : Infinity);
+        at.lerp(goal, left ? stride / left : 1);
+        budget -= stride / move.speed;
+        arc = move.arc && at.z < 0.5;
+        if (arc && at.distanceTo(last) > 0.055 && cells[0].bead.count < BEADS) {
+          last.copy(at);
+          matrix.makeScale(1, 0.55, 1).setPosition(at.x, 0.44, -at.y);
+          cells.forEach(({ bead }) => {
+            bead.setMatrixAt(bead.count++, matrix);
+            bead.instanceMatrix.needsUpdate = true;
+          });
         }
-        if (left - stride < 1e-6) cell.step += 1;
+        if (left - stride < 1e-6) step += 1;
       }
-      pose(cell.arm, [cell.at.x, cell.at.y, cell.at.z]);
-      root.updateMatrixWorld(true);
-      tip.set(cell.at.x, cell.at.z, -cell.at.y).applyMatrix4(cell.group.matrixWorld);
-
       const burning = arc && running && !still;
-      glow.visible = burning;
-      glow.position.copy(tip);
-      light.position.copy(tip).setY(tip.y + 0.5);
-      light.intensity = burning ? 26 + Math.sin(performance.now() * 0.05) * 5 : 0;
+      cells.forEach(({ arm, group, glow, light, tip }) => {
+        pose(arm, at);
+        group.updateWorldMatrix(true, true);
+        tip.set(at.x, at.z, -at.y).applyMatrix4(group.matrixWorld);
+        glow.visible = burning;
+        glow.position.copy(tip);
+        light.position.copy(tip).setY(tip.y + 0.5);
+        light.intensity = burning ? 26 + Math.sin(performance.now() * 0.05) * 5 : 0;
+      });
+
       let alive = false;
-      for (let i = 0; i < sparks; i++) {
+      for (let i = 0; i < SPARKS; i++) {
         life[i] -= dt;
         if (life[i] <= 0 && burning && Math.random() < 0.25) {
           const a = Math.random() * Math.PI * 2, s = 0.8 + Math.random() * 2.6;
           life[i] = 0.25 + Math.random() * 0.5;
-          positions.set([tip.x, tip.y, tip.z], i * 3);
+          cells[i % 2].tip.toArray(positions, i * 3);
           velocity.set([Math.cos(a) * s, 1.5 + Math.random() * 3.4, Math.sin(a) * s], i * 3);
         }
         if (life[i] > 0) {
@@ -198,8 +200,7 @@ export const createWeld: ModelFactory = (stage) => {
         } else positions[i * 3 + 1] = -50;
       }
       cloud.attributes.position.needsUpdate = true;
-      const active = move ?? cell.moves[cell.moves.length - 1];
-      stage.readout(arc ? `Welding at ${Math.round(active.speed * 100)} mm/s, shown ${pace} times faster` : cell.step >= cell.moves.length ? 'Pass complete' : 'Moving with the torch off');
+      stage.readout(arc ? 'Both welding at 20 mm/s, shown at 5X' : step >= BOX.length ? 'Pass complete' : 'Moving with the torch off, shown at 5X');
       return (running && !still) || alive;
     },
   };
