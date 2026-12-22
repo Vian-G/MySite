@@ -2,20 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import poster from '@/assets/track-poster.webp';
 import { usePrefersReducedMotion } from '@/hooks/use-reduced-motion';
 import type { TrackScene } from '@/lib/track-scene';
+import { hasFastWebGL } from '@/lib/webgl';
 import './TrackHero.css';
 
 const parts = ['Grouser', 'Drive tooth', 'Sprocket', 'Side plate', 'Motor'];
-
-/** Software rendering would stall the page, so check for a GPU before downloading Three.js. */
-function hasFastWebGL() {
-  const context = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true });
-  if (!context) return false;
-  // Some browsers do not count their own software renderer as a caveat, so check its name too.
-  const info = context.getExtension('WEBGL_debug_renderer_info');
-  const name = String(context.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : context.RENDERER));
-  context.getExtension('WEBGL_lose_context')?.loseContext();
-  return !/swiftshader|llvmpipe|softpipe|software|basic render/i.test(name);
-}
 
 export function TrackHero() {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -98,7 +88,7 @@ export function TrackHero() {
         ))}
       </div>
       <div className="track-caption">
-        <p className="site-note">Simplified model of the metal track I designed for Moon Miners. {ready && 'Drag to turn it.'}</p>
+        <p className="site-note">Simplified model of last year’s metal track, which I designed for Moon Miners. {ready && 'Drag to turn it.'}</p>
         {ready && (
           <div className="site-actions">
             <button type="button" className="site-text-link" onClick={() => scene.current?.turn(Math.PI / 4)}>Turn</button>

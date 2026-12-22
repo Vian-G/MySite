@@ -2,6 +2,8 @@ import { ArrowUpRight } from 'lucide-react';
 import { roverFieldPhoto } from '@/config/featured-media';
 import { ProjectLayout } from '@/components/layout/ProjectLayout';
 import { TechnicalFigure } from '@/components/ui/TechnicalFigure';
+import { RoverModel } from '@/components/ProjectModels';
+import { TrackHero } from '@/components/TrackHero';
 import { TrackRuns } from '@/components/TrackRuns';
 import { useSEO } from '@/hooks/use-seo';
 import moonMinersPhoto from '@/assets/projects/moon-miners.jpg?format=webp&w=1280&quality=82';
@@ -57,6 +59,7 @@ useSEO('Moon Miners · NASA Lunabotics | Vian Garg', 'Rover mobility, Nav2 tunin
         'Matching autonomous navigation parameters to physical track geometry constraints.',
         'Handling stale commands and lost connections while keeping arming and operator intent explicit.',
       ]}
+      model={<><RoverModel /><TrackHero /></>}
       reinforced="The metal track system achieved a drawbar pull ratio of 1.55 on BP-1 lunar simulant. The team earned NASA Lunabotics autonomy points and won the Caterpillar First Steps Award for best first year team. Separately, TacoBell teleoperation passed 71 software tests. An earlier mobility test series yielded 893 Leica observations for analysis."
       photos={[
         { src: moonMinersPhoto, caption: 'Team photo at University of Central Florida', altText: 'Team photo at University of Central Florida' },

@@ -1,5 +1,8 @@
 import halconWake from '@/assets/projects/halcon-wake.png?format=webp&quality=90';
-import { roverFieldPhoto, spiritShellPhoto, weldingArcPhoto } from '@/config/featured-media';
+import weldClose from '@/assets/models/weld-close.webp';
+import flightBank from '@/assets/models/flight-bank.webp';
+import diggingPhoto from '@/assets/projects/moon-miners-digging.jpg?format=webp&w=960&quality=78';
+import { spiritBuggiesPhoto } from '@/config/featured-media';
 import type { ResponsiveImage } from '@/types/images';
 import surfacePhoto from '@/assets/projects/surface-frame-room.jpg?format=webp&w=1280&quality=82';
 import surfaceSrcSet from '@/assets/projects/surface-frame-room.jpg?format=webp&w=640;960;1280&quality=82&as=srcset';
@@ -8,8 +11,7 @@ import moonRangerPhoto from '@/assets/projects/moon-ranger.jpg?format=webp&w=128
 import moonRangerSrcSet from '@/assets/projects/moon-ranger.jpg?format=webp&w=640;960;1280&quality=82&as=srcset';
 import skyryderPhoto from '@/assets/projects/skyryder.jpg?format=webp&w=1280&quality=82';
 import skyryderSrcSet from '@/assets/projects/skyryder.jpg?format=webp&w=640;960;1280&quality=82&as=srcset';
-import firstGlobalUaePhoto from '@/assets/projects/first-global-uae.jpg?format=webp&w=1280&quality=82';
-import firstGlobalUaeSrcSet from '@/assets/projects/first-global-uae.jpg?format=webp&w=640;960;1280&quality=82&as=srcset';
+import firstGlobalUaePhoto from '@/assets/projects/first-global-uae-2.jpg?format=webp&w=960&quality=78';
 import flightSimulatorPhoto from '@/assets/projects/flight-simulator-flight.jpg?format=webp&w=1280&quality=82';
 import flightSimulatorSrcSet from '@/assets/projects/flight-simulator-flight.jpg?format=webp&w=640;960;1280&quality=82&as=srcset';
 
@@ -48,6 +50,7 @@ export type Project = {
   featured?: boolean;
 };
 
+/** Strongest visuals first. This order drives the archive and the previous and next links. */
 export const projects: Project[] = [
   {
     id: '01',
@@ -58,8 +61,8 @@ export const projects: Project[] = [
     stack: ['Onshape', 'ROS 2 / Nav2', 'ESP32', 'Python'],
     result: 'Designed and fabricated a metal track system achieving a drawbar pull ratio of 1.55 on BP‑1 simulant.',
     href: '/projects/moon-miners',
-    photo: roverFieldPhoto,
-    imageAlt: roverFieldPhoto.alt,
+    photo: { src: diggingPhoto },
+    imageAlt: 'Moon Miners rover throwing up dust as its conveyor digs in the test arena',
     summary:
       'Tracked mobility and test systems for a high payload lunar rover, including mechanical design, teleoperation, Nav2 costmap tuning, and quantitative field testing.',
     tools: 'Onshape, ROS 2, Nav2, ESP32, Python, Leica metrology, drawbar testing',
@@ -80,8 +83,8 @@ export const projects: Project[] = [
     stack: ['UR10e', 'MATLAB / C++', 'YMConnect', 'ESAB'],
     result: 'Validated robot and welder control behavior with 296 offline tests.',
     href: '/projects/emit-lab',
-    photo: weldingArcPhoto,
-    imageAlt: weldingArcPhoto.alt,
+    photo: { src: weldClose },
+    imageAlt: '3D model of a robot torch throwing sparks while it stacks weld beads into a twisted square tower',
     summary: 'Software that connects weld perception to UR10e motion and records robot and welder telemetry during Yaskawa and ESAB experiments.',
     tools: 'UR10e, URScript, Python, computer vision, MATLAB, C++, YMConnect, ESAB, Linux/SSH',
     facts: [
@@ -93,6 +96,28 @@ export const projects: Project[] = [
   },
   {
     id: '03',
+    slug: 'spirit-buggy',
+    title: 'SPIRIT Buggy · CMU Buggy',
+    role: 'Build Lead',
+    problem: "SPIRIT's first new carbon fiber buggy design in more than 15 years.",
+    stack: ['SolidWorks', 'Composites', 'Python', 'Instrumentation'],
+    result: 'The team improved its race time by 5 seconds, approximately 3 percent.',
+    href: '/projects/spirit-buggy',
+    photo: spiritBuggiesPhoto,
+    imageAlt: spiritBuggiesPhoto.alt,
+    summary:
+      'Composite vehicle fabrication and steering analysis, plus instrumentation and thermal control for the team’s heating box.',
+    tools: 'SolidWorks, ANSYS, carbon fiber, Nomex, Python, thermocouple instrumentation, relay control',
+    facts: [
+      'Led SPIRIT’s first new carbon fiber buggy design in more than 15 years',
+      'Introduced male mold construction with Nomex and carbon fiber',
+      '16 hardware free thermal controller regression tests',
+      '5 second team race time improvement, about 3 percent',
+    ],
+    featured: true,
+  },
+  {
+    id: '04',
     slug: 'moon-ranger',
     title: 'MoonRanger · Stereo Camera Shroud Redesign',
     role: 'Mechanical Design Contributor',
@@ -111,7 +136,47 @@ export const projects: Project[] = [
     featured: false,
   },
   {
-    id: '04',
+    id: '05',
+    slug: 'rethink-the-rink',
+    title: 'AegisVest · Rethink the Rink',
+    role: 'Engineer, CMU Manufacturing Futures Institute',
+    problem: 'Balance impact absorption, mobility, and cooling in a goalie chest protector.',
+    stack: ['Product Design', 'Impact Protection', 'Thermal Management'],
+    result: 'Covestro licensed the design. It was selected for potential commercialization with Bauer Hockey.',
+    href: '/projects/rethink-the-rink',
+    photo: aegisVestPrototype,
+    imageAlt: aegisVestPrototype.alt,
+    summary: 'A goalie chest protector concept pairing motion powered airflow with a Type 5 pentagonal impact lattice.',
+    tools: 'Product design, impact protection, thermal management, manufacturing design',
+    facts: [
+      'Compared stock foam and three lattice geometries in impact simulation',
+      'Designed a movement powered bellows and one way air channels for cooling',
+      'Design licensed by Covestro and selected for potential Bauer Hockey commercialization',
+    ],
+  },
+  {
+    id: '06',
+    slug: 'first-global-uae',
+    title: 'FIRST Global Team UAE 2024',
+    role: 'National Robotics Vice President',
+    problem: "Led the UAE's 22 member national team at FIRST Global 2024 in Athens, Greece.",
+    stack: ['Mechanical Design', 'Team Leadership', 'Cascade Lift Mechanisms', 'Omni Wheel Drivetrains'],
+    result: 'Team UAE placed second among 193 countries and scored a record 172 points.',
+    href: '/projects/first-global-uae',
+    photo: { src: firstGlobalUaePhoto },
+    imageAlt: 'The UAE flag raised above a packed stadium at FIRST Global',
+    summary:
+      "Led the UAE's 22 member national team to second place among 193 countries at FIRST Global 2024 in Athens, Greece, building a robot with a 6 foot telescoping cascade lift and an omni wheel drivetrain.",
+    tools: 'Mechanical Design, Team Leadership, Cascade Lift Mechanisms, Omni Wheel Drivetrains',
+    facts: [
+      'Led a 22 member national team as Robotics Vice President',
+      'Robot featured a 6 foot telescoping cascade lift and omni wheel drivetrain',
+      'Second place among 193 countries at FIRST Global 2024 in Athens, Greece',
+      'Team scored a record 172 points',
+    ],
+  },
+  {
+    id: '07',
     slug: 'skyryder',
     title: 'Skyryder',
     role: 'Independent Developer',
@@ -129,50 +194,22 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: '05',
-    slug: 'spirit-buggy',
-    title: 'SPIRIT Buggy · CMU Buggy',
-    role: 'Build Lead',
-    problem: "SPIRIT's first new carbon fiber buggy design in more than 15 years.",
-    stack: ['SolidWorks', 'Composites', 'Python', 'Instrumentation'],
-    result: 'The team improved its race time by 5 seconds, approximately 3 percent.',
-    href: '/projects/spirit-buggy',
-    photo: spiritShellPhoto,
-    imageAlt: spiritShellPhoto.alt,
-    summary:
-      'Composite vehicle fabrication and steering analysis, plus instrumentation and thermal control for the team’s heating box.',
-    tools: 'SolidWorks, ANSYS, carbon fiber, Nomex, Python, thermocouple instrumentation, relay control',
-    facts: [
-      'Led SPIRIT’s first new carbon fiber buggy design in more than 15 years',
-      'Introduced male mold construction with Nomex and carbon fiber',
-      '16 hardware free thermal controller regression tests',
-      '5 second team race time improvement, about 3 percent',
-    ],
-    featured: true,
+    id: '08',
+    slug: 'flight-simulator',
+    title: 'Flight Simulator · 6 DOF Physics and 3D Simulation',
+    role: 'Solo Project',
+    problem: 'Run an interactive 3D flight simulation on low spec systems with 4 GB RAM.',
+    stack: ['Python', 'Ursina', '6 DOF Dynamics', 'State Space Modeling'],
+    result: 'Won the $1,000 AppLovin prize at TartanHacks and reduced load time by 8.37 seconds.',
+    href: '/projects/flight-simulator',
+    photo: { src: flightBank },
+    imageAlt: 'A small plane banking toward a ring in the browser version of the flight simulator',
+    summary: 'An interactive flight simulator with custom six degree of freedom physics and state space dynamics connected to a 3D Ursina interface.',
+    tools: 'Python, Ursina, six degree of freedom dynamics, state space modeling',
+    facts: ['$1,000 AppLovin prize at TartanHacks among 1,200+ competitors', '8.37 second reduction in load time'],
   },
   {
-    id: '06',
-    slug: 'first-global-uae',
-    title: 'FIRST Global Team UAE 2024',
-    role: 'National Robotics Vice President',
-    problem: "Led the UAE's 22 member national team at FIRST Global 2024 in Athens, Greece.",
-    stack: ['Mechanical Design', 'Team Leadership', 'Cascade Lift Mechanisms', 'Omni Wheel Drivetrains'],
-    result: 'Team UAE placed second among 193 countries and scored a record 172 points.',
-    href: '/projects/first-global-uae',
-    photo: cardImage(firstGlobalUaePhoto, firstGlobalUaeSrcSet),
-    summary:
-      "Led the UAE's 22 member national team to second place among 193 countries at FIRST Global 2024 in Athens, Greece, building a robot with a 6 foot telescoping cascade lift and an omni wheel drivetrain.",
-    tools: 'Mechanical Design, Team Leadership, Cascade Lift Mechanisms, Omni Wheel Drivetrains',
-    facts: [
-      'Led a 22 member national team as Robotics Vice President',
-      'Robot featured a 6 foot telescoping cascade lift and omni wheel drivetrain',
-      'Second place among 193 countries at FIRST Global 2024 in Athens, Greece',
-      'Team scored a record 172 points',
-    ],
-  },
-
-  {
-    id: '07',
+    id: '09',
     slug: 'halcon',
     title: 'HALCON · Aerodynamics Internship',
     role: 'Aerodynamics Engineering Intern',
@@ -190,40 +227,6 @@ export const projects: Project[] = [
       'Performed CFD and stability analysis using ANSYS Fluent and XFLR5',
       'Built state space utilities, a matrix calculator, and a Pygame simulation environment',
       '93% accuracy in a Pygame simulation with 500 hits',
-    ],
-  },
-  {
-    id: '08',
-    slug: 'flight-simulator',
-    title: 'Flight Simulator · 6 DOF Physics and 3D Simulation',
-    role: 'Solo Project',
-    problem: 'Run an interactive 3D flight simulation on low spec systems with 4 GB RAM.',
-    stack: ['Python', 'Ursina', '6 DOF Dynamics', 'State Space Modeling'],
-    result: 'Won the $1,000 AppLovin prize at TartanHacks and reduced load time by 8.37 seconds.',
-    href: '/projects/flight-simulator',
-    photo: flightSimulatorImage,
-    imageAlt: flightSimulatorImageAlt,
-    summary: 'An interactive flight simulator with custom six degree of freedom physics and state space dynamics connected to a 3D Ursina interface.',
-    tools: 'Python, Ursina, six degree of freedom dynamics, state space modeling',
-    facts: ['$1,000 AppLovin prize at TartanHacks among 1,200+ competitors', '8.37 second reduction in load time'],
-  },
-  {
-    id: '09',
-    slug: 'rethink-the-rink',
-    title: 'AegisVest · Rethink the Rink',
-    role: 'Engineer, CMU Manufacturing Futures Institute',
-    problem: 'Balance impact absorption, mobility, and cooling in a goalie chest protector.',
-    stack: ['Product Design', 'Impact Protection', 'Thermal Management'],
-    result: 'Covestro licensed the design. It was selected for potential commercialization with Bauer Hockey.',
-    href: '/projects/rethink-the-rink',
-    photo: aegisVestPrototype,
-    imageAlt: aegisVestPrototype.alt,
-    summary: 'A goalie chest protector concept pairing motion powered airflow with a Type 5 pentagonal impact lattice.',
-    tools: 'Product design, impact protection, thermal management, manufacturing design',
-    facts: [
-      'Compared stock foam and three lattice geometries in impact simulation',
-      'Designed a movement powered bellows and one way air channels for cooling',
-      'Design licensed by Covestro and selected for potential Bauer Hockey commercialization',
     ],
   },
   {

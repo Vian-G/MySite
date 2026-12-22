@@ -134,7 +134,6 @@
   padding-top: clamp(28px, 4vw, 56px);
 }
 
-.home-emit,
 .home-spirit,
 .home-more,
 .home-skills,
@@ -143,27 +142,10 @@
   gap: var(--site-gap);
 }
 
-.home-weld-photo img {
-  aspect-ratio: 6 / 5;
-  height: auto;
-  object-fit: cover;
-  object-position: center 63%;
-}
-
-.home-weld-plot {
-  align-self: center;
-}
-
-.home-weld-plot img {
-  height: auto;
-  border: 1px solid var(--site-rule);
-}
-
 .home-spirit-photo img {
-  aspect-ratio: 1;
+  aspect-ratio: 3 / 2;
   height: auto;
   object-fit: cover;
-  object-position: center 42%;
 }
 
 .home-more,
@@ -178,36 +160,19 @@
   font-size: clamp(2.1rem, 3.3vw, 3.4rem);
 }
 
-.home-more ul {
-  border-top: 1px solid var(--site-rule);
-}
-
-.home-more li {
-  border-bottom: 1px solid var(--site-rule);
-}
-
-.home-more a {
-  display: grid;
-  grid-template-columns: 96px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 16px;
-  padding-block: 12px;
-}
+.home-more ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px clamp(16px, 3vw, 44px); }
+.home-more a { display: grid; gap: 4px; }
 
 .home-more img {
-  width: 96px;
+  width: 100%;
+  height: auto;
   aspect-ratio: 4 / 3;
+  margin-bottom: 8px;
   object-fit: cover;
   background: var(--site-wash);
 }
 
-.home-more strong { display: block; font-size: 1.05rem; font-weight: 600; }
-.home-more a .site-note { display: block; margin-top: 4px; }
-
-.home-more svg {
-  flex-shrink: 0;
-  color: var(--site-accent);
-}
+.home-more strong { font-size: 1.05rem; font-weight: 600; }
 
 .home-skill-panel {
   min-width: 0;
@@ -238,16 +203,7 @@
     gap: clamp(16px, 3vw, 44px);
   }
 
-  .home-emit {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .home-emit .home-project-copy {
-    grid-column: 1 / -1;
-  }
-
   .home-spirit,
-  .home-more,
   .home-skills,
   .home-about {
     grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
@@ -260,20 +216,7 @@
     justify-self: end;
   }
 
-  .home-emit {
-    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr) minmax(0, 1fr);
-    align-items: start;
-  }
-
-  .home-emit .home-project-copy {
-    grid-column: auto;
-  }
-}
-
-@media (max-width: 699px) {
-  .home-spirit-photo {
-    grid-row: 2;
-  }
+  .home-more ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 @media (min-width: 700px) {

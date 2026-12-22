@@ -45,6 +45,8 @@ interface ProjectLayoutProps {
     label: string;
     caption: string;
   };
+  /** An interactive model, shown full width between the introduction and the details. */
+  model?: ReactNode;
   reinforced: string;
   slots?: ReactNode;
   photos?: ProjectPhoto[];
@@ -63,6 +65,7 @@ export function ProjectLayout({
   challenges,
   cover,
   primaryFigure,
+  model,
   reinforced,
   slots,
   photos = [],
@@ -116,6 +119,8 @@ export function ProjectLayout({
           </section>
         </div>
       </div>
+
+      {model}
 
       <div className="site-section case-body">
         <div className="case-evidence">

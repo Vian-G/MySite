@@ -1,3 +1,4 @@
+import { CascadeModel } from '@/components/ProjectModels';
 import { ProjectLayout } from '@/components/layout/ProjectLayout';
 import { useSEO } from '@/hooks/use-seo';
 import firstGlobalUaePhoto from '@/assets/projects/first-global-uae.jpg?format=webp&w=1280&quality=82';
@@ -35,11 +36,12 @@ export default function FirstGlobalUae() {
         'Designing a reliable 6 foot cascade lift within competition weight and size limits.',
         'Coordinating a 22 member team across design, build, and competition phases.',
       ]}
+      model={<CascadeModel />}
       reinforced="Team UAE placed second among 193 countries and scored a record 172 points at FIRST Global 2024."
       photos={[
         { src: firstGlobalUaePhoto, caption: 'Team UAE at FIRST Global 2024', altText: 'Team UAE at the FIRST Global 2024 competition in Athens' },
-        { src: firstGlobalUaePhoto2, caption: 'Cascade lift mechanism', altText: '6 foot telescoping cascade lift mechanism on the competition robot' },
-        { src: firstGlobalUaePhoto3, caption: 'Competition robot', altText: 'Full competition robot with omni wheel drivetrain on the field' },
+        { src: firstGlobalUaePhoto2, caption: 'Raising the UAE flag in the stadium.', altText: 'A person in white raising the UAE flag above a packed stadium' },
+        { src: firstGlobalUaePhoto3, caption: 'FIRST Global The Emirates logo.', altText: 'Falcon emblem in UAE flag colors above the words FIRST Global The Emirates' },
       ]}
       links={[
         { label: 'FIRST Global Team UAE 2024', href: 'https://first.global/2024-nations/united-arab-emirates-2024/' },
