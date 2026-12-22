@@ -16,11 +16,15 @@ interface ModelStageProps {
   children: ReactNode;
   size?: 'wide' | 'tall';
   drag?: boolean;
+  /** Large and without a panel background. Its still image loads first. */
+  hero?: boolean;
+  /** Dark backdrop, for scenes that make their own light. */
+  night?: boolean;
   stageProps?: HTMLAttributes<HTMLDivElement>;
 }
 
 /** Shows a still image, then swaps in a live 3D model when it scrolls near and the device can draw it. */
-export function ModelStage({ name, description, poster, load, values, caption, children, size = 'wide', drag = true, stageProps }: ModelStageProps) {
+export function ModelStage({ name, description, poster, load, values, caption, children, size = 'wide', drag = true, hero = false, night = false, stageProps }: ModelStageProps) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const overlay = useRef<HTMLDivElement>(null);
   const output = useRef<HTMLOutputElement>(null);
@@ -86,9 +90,9 @@ export function ModelStage({ name, description, poster, load, values, caption, c
   useEffect(() => stage.current?.setReducedMotion(reducedMotion), [reducedMotion, ready]);
 
   return (
-    <section className="model" aria-label={name} data-status={status} data-size={size}>
+    <section className="model" aria-label={name} data-status={status} data-size={size} data-hero={hero || undefined} data-night={night || undefined}>
       <div className="model-stage" {...(ready ? stageProps : undefined)}>
-        <img className="model-poster" src={poster} alt="" loading="lazy" decoding="async" />
+        <img className="model-poster" src={poster} alt="" loading={hero ? 'eager' : 'lazy'} fetchPriority={hero ? 'high' : undefined} decoding="async" />
         <canvas
           ref={canvas}
           role="img"

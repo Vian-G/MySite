@@ -1,6 +1,5 @@
 .track-hero {
   position: relative;
-  margin-block: clamp(-72px, -4vw, -16px) var(--site-section-gap);
 }
 
 .track-stage {

@@ -2,6 +2,8 @@ import roverWide from '@/assets/projects/moon-miners-field-test.jpg?format=webp&
 import roverSizes from '@/assets/projects/moon-miners-field-test.jpg?format=webp&w=640;960;1280&quality=82&as=srcset';
 import weldPhoto from '@/assets/projects/emit-weld-closeup.jpg?format=webp&w=840&quality=82';
 import weldPlot from '@/assets/projects/emit-weld-telemetry.png?format=webp&quality=90';
+import buggiesPhoto from '@/assets/projects/spirit-buggy.jpg?format=webp&w=1280&quality=82';
+import buggiesSizes from '@/assets/projects/spirit-buggy.jpg?format=webp&w=640;960;1280&quality=82&as=srcset';
 import shellPhoto from '@/assets/projects/spirit-carbon-shell.jpg?format=webp&w=960&quality=78';
 
 export const roverFieldPhoto = {
@@ -32,4 +34,13 @@ export const spiritShellPhoto = {
   alt: 'Carbon fiber buggy shell on a fabrication fixture in the SPIRIT workshop',
   width: 3120,
   height: 4160,
+};
+
+export const spiritBuggiesPhoto = {
+  src: buggiesPhoto,
+  srcSet: buggiesSizes,
+  sizes: '(min-width: 700px) 50vw, calc(100vw - 40px)',
+  alt: 'Three SPIRIT buggies painted in blue, red, and purple stripes, lined up on crates',
+  width: 6000,
+  height: 4000,
 };

@@ -1,7 +1,7 @@
 import {
   ACESFilmicToneMapping, BoxGeometry, Color, CylinderGeometry, DirectionalLight, ExtrudeGeometry, Group,
   HemisphereLight, InstancedMesh, LineSegments, Mesh, MeshStandardMaterial, PCFShadowMap, PerspectiveCamera,
-  PlaneGeometry, PMREMGenerator, Points, Scene, ShadowMaterial, Shape, Vector3, WebGLRenderer,
+  PlaneGeometry, PMREMGenerator, Points, Scene, Sprite, ShadowMaterial, Shape, Vector3, WebGLRenderer,
   type BufferGeometry, type Material, type Object3D, type Texture,
 } from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
@@ -22,6 +22,8 @@ export interface ModelScene {
     pitch: number;
     floor?: number | null;
   };
+  /** Strength of the sunlight and of the room reflections. */
+  light?: { sun: number; environment: number };
   labels?: { text: string; at: Object3D; when?: () => boolean }[];
   /** Replaces the default orbit camera. */
   moveCamera?(camera: PerspectiveCamera): void;
@@ -100,7 +102,6 @@ export function createStage(create: ModelFactory, options: StageOptions): Stage 
   const environment = pmrem.fromScene(new RoomEnvironment(), 0.04);
   pmrem.dispose();
   scene.environment = environment.texture;
-  scene.environmentIntensity = 0.8;
   scene.add(new HemisphereLight('#fff6e6', '#8f7b61', 0.35));
   const root = new Group();
   scene.add(root);
@@ -139,7 +140,8 @@ export function createStage(create: ModelFactory, options: StageOptions): Stage 
   const { view } = model;
   const reach = Math.max(view.width, view.height);
 
-  const sun = new DirectionalLight('#fff1d8', 3.4);
+  const sun = new DirectionalLight('#fff1d8', model.light?.sun ?? 3.4);
+  scene.environmentIntensity = model.light?.environment ?? 0.8;
   sun.position.set(-0.5 * reach, 1.15 * reach, 0.75 * reach);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
@@ -252,7 +254,7 @@ export function createStage(create: ModelFactory, options: StageOptions): Stage 
       labels.forEach(({ node }) => node.remove());
       const materials = new Set<Material>([tools.metal, tools.steel, tools.dark, tools.accent]);
       scene.traverse((object) => {
-        if (!(object instanceof Mesh || object instanceof Points || object instanceof LineSegments)) return;
+        if (!(object instanceof Mesh || object instanceof Points || object instanceof LineSegments || object instanceof Sprite)) return;
         object.geometry.dispose();
         if (object instanceof InstancedMesh) object.dispose();
         [object.material].flat().forEach((material: Material) => materials.add(material));

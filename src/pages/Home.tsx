@@ -2,15 +2,15 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Link } from 'wouter';
 import { ResumeAction } from '@/components/ui/ResumeAction';
 import { SkillGraph } from '@/components/ui/SkillGraph';
-import { TrackHero } from '@/components/TrackHero';
+import { RoverModel, WeldModel } from '@/components/ProjectModels';
 import { EMAIL } from '@/config/contact';
-import { roverFieldPhoto, spiritShellPhoto, weldingArcPhoto, weldingTelemetryPlot } from '@/config/featured-media';
+import { roverFieldPhoto, spiritBuggiesPhoto } from '@/config/featured-media';
 import { projects } from '@/config/projects';
 import { useSEO } from '@/hooks/use-seo';
 import './Home.css';
 
 const paths = Object.fromEntries(projects.map(({ slug, href }) => [slug, href]));
-const selectedProjects = ['moon-ranger', 'flight-simulator', 'halcon', 'rethink-the-rink', 'first-global-uae']
+const selectedProjects = ['moon-ranger', 'rethink-the-rink', 'first-global-uae', 'skyryder', 'flight-simulator', 'halcon']
   .flatMap((slug) => projects.filter((project) => project.slug === slug));
 
 function CaseStudyLink({ slug, name }: { slug: string; name: string }) {
@@ -57,7 +57,7 @@ export default function Home() {
         </div>
       </header>
 
-      <TrackHero />
+      <RoverModel />
 
       <section aria-label="Featured projects" className="home-featured">
         <article className="home-rover" aria-labelledby="home-rover-title">
@@ -81,40 +81,29 @@ export default function Home() {
           </div>
         </article>
 
-        <article className="home-emit home-project-section" aria-labelledby="home-emit-title">
-          <div className="home-project-copy">
-            <p className="site-kicker">Industrial robotic welding</p>
-            <h2 id="home-emit-title">EMIT Lab</h2>
-            <p>I built software that turns detected weld paths into robot motion and records what the robot and welder do during an experiment.</p>
+        <article aria-labelledby="home-emit-title">
+          <WeldModel />
+          <div className="home-rover-copy">
+            <div>
+              <p className="site-kicker">Industrial robotic welding</p>
+              <h2 id="home-emit-title">EMIT Lab</h2>
+            </div>
+            <div className="home-project-summary">
+              <p>I built software that turns detected weld paths into robot motion and records what the robot and welder do during an experiment.</p>
+              <CaseStudyLink slug="emit-lab" name="EMIT Lab" />
+            </div>
             <ProjectResult value="296">Offline tests for robot and welder control tooling</ProjectResult>
-            <CaseStudyLink slug="emit-lab" name="EMIT Lab" />
           </div>
-          <figure className="home-figure home-weld-photo">
-            <img
-              {...weldingArcPhoto}
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption>Welding arc at the test piece, from lab footage.</figcaption>
-          </figure>
-          <figure className="home-figure home-weld-plot">
-            <img
-              {...weldingTelemetryPlot}
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption>Recorded current, voltage, wire feed, and gas flow during a separate weld trial.</figcaption>
-          </figure>
         </article>
 
         <article className="home-spirit home-project-section" aria-labelledby="home-spirit-title">
           <figure className="home-figure home-spirit-photo">
             <img
-              {...spiritShellPhoto}
+              {...spiritBuggiesPhoto}
               loading="lazy"
               decoding="async"
             />
-            <figcaption>Carbon fiber shell in the SPIRIT workshop.</figcaption>
+            <figcaption>SPIRIT buggies at RaceDay 2026.</figcaption>
           </figure>
           <div className="home-project-copy">
             <p className="site-kicker">Composite fabrication · CMU Buggy</p>
@@ -132,12 +121,9 @@ export default function Home() {
           {selectedProjects.map((project) => (
             <li key={project.id}>
               <Link href={project.href}>
-                <img src={project.photo?.src} srcSet={project.photo?.srcSet} sizes="96px" alt="" width={96} height={72} loading="lazy" decoding="async" />
-                <span>
-                  <strong>{project.title}</strong>
-                  <span className="site-note">{project.result}</span>
-                </span>
-                <ArrowRight size={17} aria-hidden="true" />
+                <img src={project.photo?.src} srcSet={project.photo?.srcSet} sizes="(min-width: 1000px) 33vw, 50vw" alt="" width={640} height={480} loading="lazy" decoding="async" />
+                <strong>{project.title}</strong>
+                <span className="site-note">{project.result}</span>
               </Link>
             </li>
           ))}

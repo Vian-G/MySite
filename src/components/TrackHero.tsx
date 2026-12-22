@@ -88,7 +88,7 @@ export function TrackHero() {
         ))}
       </div>
       <div className="track-caption">
-        <p className="site-note">Simplified model of the metal track I designed for Moon Miners. {ready && 'Drag to turn it.'}</p>
+        <p className="site-note">Simplified model of last year’s metal track, which I designed for Moon Miners. {ready && 'Drag to turn it.'}</p>
         {ready && (
           <div className="site-actions">
             <button type="button" className="site-text-link" onClick={() => scene.current?.turn(Math.PI / 4)}>Turn</button>

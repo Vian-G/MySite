@@ -3,15 +3,24 @@ import aegisPoster from '@/assets/models/aegis.webp';
 import buggyPoster from '@/assets/models/buggy.webp';
 import cascadePoster from '@/assets/models/cascade.webp';
 import flightPoster from '@/assets/models/flight.webp';
+import roverPoster from '@/assets/models/rover.webp';
 import shroudPoster from '@/assets/models/shroud.webp';
 import weldPoster from '@/assets/models/weld.webp';
+import roverMeshes from '@/assets/models/rover.bin?url';
 import { Choice, ModelStage, Slider } from '@/components/ModelStage';
+import type { StageTools } from '@/lib/models/stage';
 import { usePrefersReducedMotion } from '@/hooks/use-reduced-motion';
 
 const loadAegis = () => import('@/lib/models/aegis').then((module) => module.createAegis);
 const loadBuggy = () => import('@/lib/models/buggy').then((module) => module.createBuggy);
 const loadCascade = () => import('@/lib/models/cascade').then((module) => module.createCascade);
 const loadFlight = () => import('@/lib/models/flight').then((module) => module.createFlight);
+const loadRover = async () => {
+  const [{ createRover }, response] = await Promise.all([import('@/lib/models/rover'), fetch(roverMeshes)]);
+  if (!response.ok) throw new Error(`Rover meshes returned ${response.status}`);
+  const meshes = await response.arrayBuffer();
+  return (stage: StageTools) => createRover(stage, meshes);
+};
 const loadShroud = () => import('@/lib/models/shroud').then((module) => module.createShroud);
 const loadWeld = () => import('@/lib/models/weld').then((module) => module.createWeld);
 
@@ -68,6 +77,26 @@ export function CascadeModel() {
   );
 }
 
+export function RoverModel() {
+  const reduced = usePrefersReducedMotion();
+  const [motion, setMotion] = useState<'drive' | 'spin'>('drive');
+  const [running, setRunning] = useState(true);
+  const [apart, setApart] = useState(false);
+  return (
+    <ModelStage name="Rover drive base model" hero poster={roverPoster} load={loadRover} values={{ motion, running, apart }}
+      description="3D model of a tracked rover drive base with an aluminum chassis, red wheels, and two printed tracks"
+      caption="This year’s Moon Miners drive base, drawn from our team’s Onshape assembly. Each track is a loop of 78 printed links. Fasteners are left out.">
+      {!reduced && !apart && (
+        <>
+          <Choice label="Motion" value={motion} onChange={(next) => { setMotion(next); setRunning(true); }} options={[['drive', 'Drive'], ['spin', 'Spin in place']]} />
+          <button type="button" className="site-text-link" onClick={() => setRunning(!running)}>{running ? 'Pause rover' : 'Run rover'}</button>
+        </>
+      )}
+      <button type="button" className="site-text-link" onClick={() => setApart(!apart)}>{apart ? 'Put it back together' : 'Take it apart'}</button>
+    </ModelStage>
+  );
+}
+
 export function ShroudModel() {
   const [split, setSplit] = useState(50);
   const [cones, setCones] = useState(false);
@@ -85,10 +114,12 @@ export function WeldModel() {
   const reduced = usePrefersReducedMotion();
   const [running, setRunning] = useState(true);
   const [restarts, setRestarts] = useState(0);
+  const [close, setClose] = useState(false);
   return (
-    <ModelStage name="Welding robot model" poster={weldPoster} load={loadWeld} values={{ running, restarts }}
-      description="3D model of a UR10e style arm and a Yaskawa style arm side by side, welding the same square path"
-      caption="Both arms run the same waypoints and speeds from a URScript file my Python pipeline generated for the UR10e. The Yaskawa pass is illustrative, and both arms are simplified.">
+    <ModelStage name="Welding robot model" night poster={weldPoster} load={loadWeld} values={{ running, restarts, close }}
+      description="3D model of a UR10e style arm and a Yaskawa style arm side by side, each stacking weld beads into a twisted square tower"
+      caption="The first layer follows the square and the 20 mm/s speed in a URScript file my Python pipeline generated for the UR10e. The twisted tower, the Yaskawa pass, and the size of each bead are illustrative. Both arms are simplified.">
+      <button type="button" className="site-text-link" onClick={() => setClose(!close)}>{close ? 'Show both robots' : 'Look closer'}</button>
       {!reduced && (
         <>
           <button type="button" className="site-text-link" onClick={() => setRunning(!running)}>{running ? 'Pause robots' : 'Run robots'}</button>

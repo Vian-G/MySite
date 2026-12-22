@@ -3,13 +3,13 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 const projectRoutes = [
   { path: 'moon-miners', title: 'CMU Moon Miners' },
   { path: 'emit-lab', title: 'EMIT Lab' },
-  { path: 'moon-ranger', title: 'MoonRanger' },
-  { path: 'skyryder', title: 'Skyryder' },
   { path: 'spirit-buggy', title: 'SPIRIT Buggy' },
-  { path: 'first-global-uae', title: 'FIRST Global Team UAE 2024' },
-  { path: 'halcon', title: 'HALCON · Aerodynamics Internship' },
-  { path: 'flight-simulator', title: 'Flight Simulator' },
+  { path: 'moon-ranger', title: 'MoonRanger' },
   { path: 'rethink-the-rink', title: 'Rethink the Rink' },
+  { path: 'first-global-uae', title: 'FIRST Global Team UAE 2024' },
+  { path: 'skyryder', title: 'Skyryder' },
+  { path: 'flight-simulator', title: 'Flight Simulator' },
+  { path: 'halcon', title: 'HALCON · Aerodynamics Internship' },
   { path: 'surface-frame', title: 'SurfaceFrame' },
 ] as const;
 
@@ -153,29 +153,30 @@ test.describe('portfolio smoke tests', () => {
     const archive = page.getByRole('list', { name: 'Project archive' });
     await expect(archive.getByRole('article')).toHaveCount(projectRoutes.length);
     const emit = archive.getByRole('article').filter({ has: page.getByRole('heading', { name: /EMIT Lab/ }) });
-    await expect(emit.getByRole('img', { name: /bright welding arc/ })).toBeVisible();
+    await expect(emit.getByRole('img', { name: /torch throwing sparks/ })).toBeVisible();
     await emit.getByText('Tools and key outcomes').click();
     await expect(emit.getByText(/296 offline tests/).last()).toBeVisible();
     await expect(emit.getByRole('link', { name: /Read case study/ })).toHaveAttribute('href', '#/projects/emit-lab');
   });
 
-  test('shows three photo-led case studies and links to the existing project routes', async ({ page }) => {
+  test('leads with the strongest work and links to the existing project routes', async ({ page }) => {
     await visit(page, '');
     const featured = page.getByRole('region', { name: 'Featured projects' });
     await expect(featured.getByRole('heading', { level: 2 })).toHaveText(['Moon Miners', 'EMIT Lab', 'SPIRIT Buggy']);
-    await expect(featured.getByRole('img')).toHaveCount(4);
+    await expect(featured.getByRole('img')).toHaveCount(3);
     const hero = featured.getByRole('img', { name: /Moon Miners tracked excavation rover/ });
     await expect(hero).toHaveAttribute('fetchpriority', 'high');
     await expect(hero).toHaveCSS('opacity', '1');
-    await expect(featured.getByRole('img', { name: /Recorded traces/ })).toBeVisible();
+    await expect(featured.getByRole('img', { name: /UR10e style arm and a Yaskawa style arm/ })).toBeVisible();
+    await expect(featured.getByRole('img', { name: /Three SPIRIT buggies/ })).toBeVisible();
     await expect(featured.locator('svg animateTransform')).toHaveCount(0);
     await expect(featured.locator('dl dd')).toHaveText(['1.55', '296', '5 s']);
     for (const [name, slug] of [['Moon Miners', 'moon-miners'], ['EMIT Lab', 'emit-lab'], ['SPIRIT Buggy', 'spirit-buggy']]) {
       await expect(featured.getByRole('link', { name: `Read the ${name} case study` })).toHaveAttribute('href', `#/projects/${slug}`);
     }
     const selected = page.getByRole('region', { name: 'Selected work' });
-    await expect(selected.getByRole('link')).toHaveCount(5);
-    for (const [index, slug] of ['moon-ranger', 'flight-simulator', 'halcon', 'rethink-the-rink', 'first-global-uae'].entries()) {
+    await expect(selected.getByRole('link')).toHaveCount(6);
+    for (const [index, slug] of ['moon-ranger', 'rethink-the-rink', 'first-global-uae', 'skyryder', 'flight-simulator', 'halcon'].entries()) {
       await expect(selected.getByRole('link').nth(index)).toHaveAttribute('href', `#/projects/${slug}`);
     }
     await featured.getByRole('link', { name: 'Read the Moon Miners case study' }).click();
@@ -183,10 +184,11 @@ test.describe('portfolio smoke tests', () => {
     await expect(page.getByRole('heading', { level: 1, name: /CMU Moon Miners/ })).toBeVisible();
   });
 
-  test('shows the rover track on the landing page with or without WebGL', async ({ page }) => {
-    await visit(page, '');
+  test('shows last year’s metal track with or without WebGL', async ({ page }) => {
+    await visit(page, 'projects/moon-miners');
     const track = page.getByRole('region', { name: 'Rover track model' });
-    await expect(track.getByText(/Simplified model of the metal track/)).toBeVisible();
+    await expect(track.getByText(/Simplified model of last year’s metal track/)).toBeVisible();
+    await track.scrollIntoViewIfNeeded();
     await expect.poll(() => track.locator('.track-poster').evaluate((image) => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
     // Machines without a GPU keep the still image and never see controls that do nothing.
     await expect(track).not.toHaveAttribute('data-status', 'loading', { timeout: 15_000 });
@@ -206,6 +208,14 @@ test.describe('portfolio smoke tests', () => {
   });
 
   for (const [slug, name, run] of [
+    ['', 'Rover drive base model', async (model) => {
+      await model.getByRole('button', { name: 'Spin in place' }).click();
+      await expect(model.getByRole('button', { name: 'Spin in place', pressed: true })).toBeVisible();
+      await model.getByRole('button', { name: 'Take it apart' }).click();
+      await expect(model.locator('.model-label[data-shown="true"]').filter({ hasText: 'Printed TPU link' })).toHaveCount(1);
+      await model.getByRole('button', { name: 'Put it back together' }).click();
+      await expect(model.getByRole('button', { name: 'Pause rover' })).toBeVisible();
+    }],
     ['rethink-the-rink', 'AegisVest model', async (model) => {
       await model.getByRole('button', { name: 'Lattice' }).click();
       await model.getByRole('button', { name: 'Drop the puck' }).click();
@@ -232,7 +242,10 @@ test.describe('portfolio smoke tests', () => {
       await expect(model.getByRole('button', { name: 'Hide camera views' })).toBeVisible();
     }],
     ['emit-lab', 'Welding robot model', async (model) => {
-      await expect(model.locator('output')).toHaveText(/Both welding at 20 mm\/s, shown at 5X/);
+      await expect(model.locator('output')).toHaveText(/Layer \d+ of 12, 20 mm\/s shown at 5X/);
+      await model.getByRole('button', { name: 'Look closer' }).click();
+      await expect(model.locator('.model-label[data-shown="true"]')).toHaveCount(0);
+      await model.getByRole('button', { name: 'Show both robots' }).click();
       await model.getByRole('button', { name: 'Pause robots' }).click();
       await expect(model.getByRole('button', { name: 'Run robots' })).toBeVisible();
     }],
@@ -248,8 +261,8 @@ test.describe('portfolio smoke tests', () => {
       await expect(model.locator('output')).toHaveText(before!);
     }],
   ] as [string, string, (model: Locator, page: Page) => Promise<void>][]) {
-    test(`shows the interactive model with or without WebGL: ${slug}`, async ({ page }) => {
-      await visit(page, `projects/${slug}`);
+    test(`shows the interactive model with or without WebGL: ${slug || 'home'}`, async ({ page }) => {
+      await visit(page, slug && `projects/${slug}`);
       const model = page.getByRole('region', { name, exact: true });
       await model.scrollIntoViewIfNeeded();
       await expect.poll(() => model.locator('.model-poster').evaluate((image) => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
