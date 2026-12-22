@@ -1,0 +1,14 @@
+RewriteEngine On
+
+# Serve real files and directories normally
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Preserve direct links to pages and project case studies.
+RewriteRule ^(about|academics|projects(?:/[a-z0-9-]+)?|resume)/?$ /user/viang/#/$1 [R=301,L,NE]
+RewriteRule ^skyryder/?$ /user/viang/#/projects/skyryder [R=301,L,NE]
+
+# Redirect unknown paths (not /user/viang/ itself) to home
+RewriteCond %{REQUEST_URI} !^/user/viang/$
+RewriteRule ^ /user/viang/ [R=301,L]
