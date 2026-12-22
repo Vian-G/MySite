@@ -2,6 +2,7 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Link } from 'wouter';
 import { ResumeAction } from '@/components/ui/ResumeAction';
 import { SkillGraph } from '@/components/ui/SkillGraph';
+import { TrackHero } from '@/components/TrackHero';
 import { EMAIL } from '@/config/contact';
 import { roverFieldPhoto, spiritShellPhoto, weldingArcPhoto, weldingTelemetryPlot } from '@/config/featured-media';
 import { projects } from '@/config/projects';
@@ -56,6 +57,8 @@ export default function Home() {
         </div>
       </header>
 
+      <TrackHero />
+
       <section aria-label="Featured projects" className="home-featured">
         <article className="home-rover" aria-labelledby="home-rover-title">
           <figure className="home-figure home-rover-figure">
@@ -74,7 +77,7 @@ export default function Home() {
               <p>I designed and fabricated a metal track system and measured how the rover moved under load across 13 field trials.</p>
               <CaseStudyLink slug="moon-miners" name="Moon Miners" />
             </div>
-            <ProjectResult value="1.55">Drawbar pull ratio on BP-1 lunar simulant</ProjectResult>
+            <ProjectResult value="1.55">Drawbar pull ratio on BP‑1 lunar simulant</ProjectResult>
           </div>
         </article>
 
@@ -129,7 +132,11 @@ export default function Home() {
           {selectedProjects.map((project) => (
             <li key={project.id}>
               <Link href={project.href}>
-                <span>{project.title}</span>
+                <img src={project.photo?.src} srcSet={project.photo?.srcSet} sizes="96px" alt="" width={96} height={72} loading="lazy" decoding="async" />
+                <span>
+                  <strong>{project.title}</strong>
+                  <span className="site-note">{project.result}</span>
+                </span>
                 <ArrowRight size={17} aria-hidden="true" />
               </Link>
             </li>

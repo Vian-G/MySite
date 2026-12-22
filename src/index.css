@@ -1,5 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
-
+@import '@fontsource-variable/hanken-grotesk';
+@import '@fontsource-variable/hepta-slab';
+@import '@fontsource-variable/jetbrains-mono';
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @import './components/layout/Site.css';
@@ -30,9 +31,9 @@
 }
 
 :root {
-  --app-font-sans: 'Inter', sans-serif;
-  --app-font-serif: 'IBM Plex Serif', serif;
-  --app-font-mono: 'JetBrains Mono', monospace;
+  --app-font-sans: 'Hanken Grotesk Variable', sans-serif;
+  --app-font-serif: 'Hepta Slab Variable', serif;
+  --app-font-mono: 'JetBrains Mono Variable', monospace;
 }
 
 @layer base {

@@ -76,7 +76,7 @@ useSEO('EMIT Lab · Robotic Welding | Vian Garg', 'Robotic welding research at C
               <li>Simulation, mocks, and native fake transport validate behavior without a real controller connection.</li>
             </ul>
             <TechnicalFigure src={weldingTelemetryPlot.src} label="Weld telemetry" caption="Recorded current, voltage, wire feed, and gas flow during a separate weld trial." altText={weldingTelemetryPlot.alt} />
-            <TechnicalFigure src={yaskawaDiagram} label="YASKAWA SOFTWARE ARCHITECTURE / CONCEPTUAL" caption="MATLAB experiment interface, C++ gateway, and Yaskawa/ESAB workflows, supported by simulation and session logging. Live workflow acceptance remains pending." altText="Software architecture diagram connecting MATLAB through a C++ gateway to Yaskawa and ESAB workflows, with simulation and logging." />
+            <TechnicalFigure src={yaskawaDiagram} label="Yaskawa software architecture / conceptual" caption="MATLAB experiment interface, C++ gateway, and Yaskawa/ESAB workflows, supported by simulation and session logging. Live workflow acceptance remains pending." altText="Software architecture diagram connecting MATLAB through a C++ gateway to Yaskawa and ESAB workflows, with simulation and logging." />
           </section>
         </>
       }

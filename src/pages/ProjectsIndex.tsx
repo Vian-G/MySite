@@ -4,6 +4,11 @@ import { PageIntro } from '@/components/layout/PageIntro';
 import { projects } from '@/config/projects';
 import { useSEO } from '@/hooks/use-seo';
 
+// Featured case studies lead, then the rest keep their usual order.
+const ordered = [...projects].sort((a, b) => Number(b.featured ?? false) - Number(a.featured ?? false));
+// An odd number of compact entries would leave the last one beside a gap, so it gets a full row.
+const loneIndex = ordered.filter(({ featured }) => !featured).length % 2 ? ordered.length - 1 : -1;
+
 export default function ProjectsIndex() {
   useSEO('Engineering Work | Vian Garg', 'Projects spanning rover systems, industrial automation, perception workflows, and interactive development.');
 
@@ -14,14 +19,14 @@ export default function ProjectsIndex() {
         eyebrow={<p className="site-kicker">Project archive</p>}
         description="Case studies in robotics, industrial automation, fabrication, and simulation."
       />
-      <ul className="site-list" aria-label="Project archive">
-        {projects.map((project) => {
+      <ul className="archive-list" aria-label="Project archive">
+        {ordered.map((project, index) => {
           const preview = project.photo && {
             ...project.photo,
             alt: project.imageAlt ?? `Project image for ${project.title}`,
           };
           return (
-            <li key={project.slug}>
+            <li key={project.slug} className={project.featured || index === loneIndex ? 'archive-lead' : undefined}>
               <article className="archive-entry">
                 <div className="archive-copy">
                   <p className="site-kicker">{project.type ?? project.role}</p>

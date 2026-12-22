@@ -2,7 +2,7 @@
 
 Personal portfolio for [Vian Garg](https://www.andrew.cmu.edu/user/viang/), an ECE student pursuing a Robotics minor at Carnegie Mellon University.
 
-Built with React 19, TypeScript, Vite, Wouter, Tailwind CSS, and Framer Motion. The static site is hosted on CMU AFS at `/user/viang/`.
+Built with React 19, TypeScript, Vite, Wouter, Tailwind CSS, and Three.js. The static site is hosted on CMU AFS at `/user/viang/`.
 
 ## Local development
 
