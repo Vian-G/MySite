@@ -1,6 +1,8 @@
+import { ArrowUpRight } from 'lucide-react';
 import { roverFieldPhoto } from '@/config/featured-media';
 import { ProjectLayout } from '@/components/layout/ProjectLayout';
 import { TechnicalFigure } from '@/components/ui/TechnicalFigure';
+import { TrackRuns } from '@/components/TrackRuns';
 import { useSEO } from '@/hooks/use-seo';
 import moonMinersPhoto from '@/assets/projects/moon-miners.jpg?format=webp&w=1280&quality=82';
 import moonMinersPhoto2 from '@/assets/projects/moon-miners-2.jpg?format=webp&w=1280&quality=82';
@@ -71,13 +73,16 @@ useSEO('Moon Miners · NASA Lunabotics | Vian Garg', 'Rover mobility, Nav2 tunin
           <h3 id="lunabotics-gallery" className="site-entry-title">Field testing, pit work &amp; competition</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
 
-            <TechnicalFigure src={digging} label="EXCAVATION" caption="The excavation conveyor working in the test arena." altText="Moon Miners rover digging into simulant with its excavation conveyor inside an enclosed arena." />
-            <TechnicalFigure src={pitWork} label="PIT WORK" caption="Electronics and integration work at the pit table." altText="Team members working with rover electronics, wiring, batteries, and laptops on a pit table." />
-            <TechnicalFigure src={award} label="TEAM / COMPETITION" caption="Moon Miners team members with a NASA Lunabotics award." altText="Four Moon Miners team members holding an award in front of the NASA globe sign." />
-            <TechnicalFigure src={trackingSetup} label="MOBILITY / TRACKING SETUP" caption="Weighted tracked test platform with a tracking prism mounted above the chassis." altText="Tracked rover test platform carrying weight plates and a raised survey prism, with a tether held beside the test area." />
+            <TechnicalFigure src={digging} label="Excavation" caption="The excavation conveyor working in the test arena." altText="Moon Miners rover digging into simulant with its excavation conveyor inside an enclosed arena." />
+            <TechnicalFigure src={pitWork} label="Pit work" caption="Electronics and integration work at the pit table." altText="Team members working with rover electronics, wiring, batteries, and laptops on a pit table." />
+            <TechnicalFigure src={award} label="Team / competition" caption="Moon Miners team members with a NASA Lunabotics award." altText="Four Moon Miners team members holding an award in front of the NASA globe sign." />
+            <TechnicalFigure src={trackingSetup} label="Mobility / tracking setup" caption="Weighted tracked test platform with a tracking prism mounted above the chassis." altText="Tracked rover test platform carrying weight plates and a raised survey prism, with a tether held beside the test area." />
           </div>
-          <a href={trackingResults} target="_blank" rel="noopener noreferrer" className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-            <TechnicalFigure src={trackingResults} label="OCTOBER 31 / TRACKING ANALYSIS" caption="Supplied Leica tracking summary for 11 runs. Distances use exported coordinate units; radii describe the prism path, not necessarily the rover centerline. Open image for a larger view." altText="October 31 Leica tracking chart showing 11 rover trajectories, per run speeds, fitted turning radii, and notes qualifying coordinate units and short arc fits." />
+          <TechnicalFigure label="October 31 tracking runs" caption="Leica paths for 11 runs, rebuilt from 893 observations. Distances and speeds use exported coordinate units. Paths and radii describe the prism, not necessarily the rover centerline.">
+            <TrackRuns />
+          </TechnicalFigure>
+          <a href={trackingResults} target="_blank" rel="noopener noreferrer" className="site-text-link">
+            Open the original analysis chart <ArrowUpRight size={16} aria-hidden="true" />
           </a>
         </section>
       }

@@ -46,7 +46,7 @@ export default function Halcon() {
       slots={
         <>
           <TechnicalFigure
-            label="XFLR5 / MODULAR GLIDER"
+            label="XFLR5 / modular glider"
             caption="I used the same scale model to compare how moving the center of gravity and changing the horizontal stabilizer affected stability."
           >
             <div className="grid grid-cols-2 items-center gap-3 max-w-lg">
@@ -55,7 +55,7 @@ export default function Halcon() {
             </div>
           </TechnicalFigure>
           <TechnicalFigure
-            label="STATE SPACE MODEL / PITCH RESPONSE"
+            label="State space model / pitch response"
             caption="The plots show the same four variables over ten seconds. With feedback, the body angle settles sooner. The vertical scales differ between runs."
           >
             <div className="grid grid-cols-1 min-[520px]:grid-cols-2 gap-4 max-w-xl">
@@ -72,13 +72,13 @@ export default function Halcon() {
           <TechnicalFigure
             src={wake}
             altText="Four Fluent plots at 0°, 15°, 30°, and 45°. The wake extends straight behind the rocket at 0° and angles upward at 45°."
-            label="ANSYS FLUENT / MODEL ROCKET"
+            label="Ansys Fluent / model rocket"
             caption="Turbulent kinetic energy in the wake at four angles of attack, from my internship presentation. Each panel has its own color scale, so compare the wake shape rather than the colors across panels."
           />
         </>
       }
       primaryFigure={{
-        label: 'AERODYNAMICS / LIVE FLUID SIMULATION',
+        label: 'Aerodynamics / live fluid simulation',
         content: <AirfoilFlowDemo />,
         caption: 'Live, coarse grid 2D flow solver created for this portfolio. Adjust the airfoil angle to restart the flow around a new orientation. This is not HALCON simulation data.',
       }}

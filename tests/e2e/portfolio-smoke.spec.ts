@@ -183,6 +183,44 @@ test.describe('portfolio smoke tests', () => {
     await expect(page.getByRole('heading', { level: 1, name: /CMU Moon Miners/ })).toBeVisible();
   });
 
+  test('shows the rover track on the landing page with or without WebGL', async ({ page }) => {
+    await visit(page, '');
+    const track = page.getByRole('region', { name: 'Rover track model' });
+    await expect(track.getByText(/Simplified model of the metal track/)).toBeVisible();
+    await expect.poll(() => track.locator('.track-poster').evaluate((image) => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+    // Machines without a GPU keep the still image and never see controls that do nothing.
+    await expect(track).not.toHaveAttribute('data-status', 'loading', { timeout: 15_000 });
+    if (await track.getAttribute('data-status') === 'still') {
+      await expect(track.getByRole('button')).toHaveCount(0);
+      return;
+    }
+    const canvas = track.locator('canvas');
+    const distance = async () => Number(await canvas.getAttribute('data-distance'));
+    const before = await distance();
+    await expect.poll(distance).toBeGreaterThan(before);
+    await track.getByRole('button', { name: 'Pause track' }).click();
+    await track.getByRole('button', { name: 'Take it apart' }).click();
+    await expect(track).toHaveAttribute('data-apart', 'true');
+    await track.getByRole('button', { name: 'Put it back together' }).click();
+    await expect(track).toHaveAttribute('data-apart', 'false');
+  });
+
+  test('traces recorded rover runs from the keyboard and respects reduced motion', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await visit(page, 'projects/moon-miners');
+    const chart = page.getByTestId('track-runs');
+    await expect(chart.locator('.track-run')).toHaveCount(11);
+    await expect(chart.locator('.track-run-line').first()).toHaveCSS('stroke-dasharray', 'none');
+    const run = chart.getByRole('button', { name: /^Run 10,/ });
+    await run.focus();
+    await page.keyboard.press('Enter');
+    await expect(run).toHaveAttribute('aria-pressed', 'true');
+    await expect(chart.getByRole('img', { name: /Path of run 10/ })).toBeVisible();
+    await expect(chart.getByText(/radius is less reliable/)).toBeVisible();
+    await page.keyboard.press('Enter');
+    await expect(run).toHaveAttribute('aria-pressed', 'false');
+  });
+
   test('groups both welding systems under EMIT and heating under SPIRIT', async ({ page }) => {
     await visit(page, 'projects/emit-lab');
     await expect(page.getByRole('heading', { name: 'UR10e / Human motion recreation' })).toBeVisible();

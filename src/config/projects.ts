@@ -56,7 +56,7 @@ export const projects: Project[] = [
     role: 'Mobility Lead',
     problem: 'Developing a high payload autonomous lunar excavation rover for competition.',
     stack: ['Onshape', 'ROS 2 / Nav2', 'ESP32', 'Python'],
-    result: 'Designed and fabricated a metal track system achieving a drawbar pull ratio of 1.55 on BP-1 simulant.',
+    result: 'Designed and fabricated a metal track system achieving a drawbar pull ratio of 1.55 on BP‑1 simulant.',
     href: '/projects/moon-miners',
     photo: roverFieldPhoto,
     imageAlt: roverFieldPhoto.alt,

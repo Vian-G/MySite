@@ -75,16 +75,16 @@ useSEO('SPIRIT Buggy · CMU Buggy | Vian Garg', 'Composite vehicle fabrication, 
               <li>Separate CSV event logs record simulation configuration, state transitions, resets, and stops.</li>
               <li>The October 16 simulator kept heating requests separate from physical outputs.</li>
             </ul>
-            <TechnicalFigure src={heatingDiagram} label="HEATING BOX ARCHITECTURE / CONCEPTUAL" caption="Architecture of the October 16 monitoring and four zone simulation stage." altText="Heating box architecture diagram showing thermocouple acquisition, a Python dashboard, CSV history, and a separate four zone simulator without hardware actuation." />
+            <TechnicalFigure src={heatingDiagram} label="Heating box architecture / conceptual" caption="Architecture of the October 16 monitoring and four zone simulation stage." altText="Heating box architecture diagram showing thermocouple acquisition, a Python dashboard, CSV history, and a separate four zone simulator without hardware actuation." />
             <div className="max-w-sm">
-              <TechnicalFigure src={heatingSimulation} label="SRS DASHBOARD / SOFTWARE SIMULATION" caption="Saved October 16, 2026 verification screenshot: a synthetic 23°C input produces a simulated heating request. No hardware actuation." altText="SRS heating dashboard showing Zone 0 at a synthetic 23 degrees Celsius, a simulated heating request, and the label No hardware actuation." />
+              <TechnicalFigure src={heatingSimulation} label="SRS dashboard / software simulation" caption="Saved October 16, 2026 verification screenshot: a synthetic 23°C input produces a simulated heating request. No hardware actuation." altText="SRS heating dashboard showing Zone 0 at a synthetic 23 degrees Celsius, a simulated heating request, and the label No hardware actuation." />
             </div>
             <p className="text-sm leading-relaxed text-muted-foreground">The October 16 verification records 43 passing tests covering device inventory, mappings, simulation states, hysteresis boundaries, faults, reset, and logging failures. Temperature acquisition had been verified earlier; disconnected thermocouples were not revalidated in Phase 2. Relay wiring, polarity, heater assignments, and physical output states were unverified in that report.</p>
           </section>
           <section aria-labelledby="spirit-workshop" className="flex flex-col gap-5">
             <h3 id="spirit-workshop" className="site-entry-title">Workshop &amp; heating run documentation</h3>
 
-            <TechnicalFigure src={heatingRun} label="OCTOBER 31 / TEMPERATURE LOGGING" caption="Photographed heating run display showing four temperature channels, a rising temperature history, and a heater ON software indicator. The display alone does not verify physical output behavior." altText="Laptop displaying a four channel temperature log and rising temperature curves during an October 31 heating run." />
+            <TechnicalFigure src={heatingRun} label="October 31 / temperature logging" caption="Photographed heating run display showing four temperature channels, a rising temperature history, and a heater ON software indicator. The display alone does not verify physical output behavior." altText="Laptop displaying a four channel temperature log and rising temperature curves during an October 31 heating run." />
           </section>
         </>
       }

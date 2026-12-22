@@ -89,13 +89,18 @@ export function SkillGraph() {
 
         <div aria-hidden="true" className="relative">
           <svg className="absolute inset-0 size-full" viewBox="0 0 100 100" preserveAspectRatio="none">
-            {connections.map(({ key, skillIndex, path }) => (
+            {connections.map(({ key, path }) => (
               <path
                 key={key}
                 d={path}
                 vectorEffect="non-scaling-stroke"
-                className={cn('fill-none', skillIndex === activeIndex ? 'stroke-primary stroke-2' : 'stroke-border')}
+                className="fill-none stroke-border"
               />
+            ))}
+          </svg>
+          <svg key={activeIndex} className="skill-links absolute inset-0 size-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+            {connections.filter(({ skillIndex }) => skillIndex === activeIndex).map(({ key, path }) => (
+              <path key={key} d={path} vectorEffect="non-scaling-stroke" className="fill-none stroke-primary stroke-2" />
             ))}
           </svg>
         </div>
