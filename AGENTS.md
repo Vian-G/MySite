@@ -20,3 +20,14 @@
 16. Tint shadows to suit colored surfaces.
 17. Where practical, hang opening quotation marks outside the text alignment edge.
 18. Avoid hyphens, en dashes, and em dashes in visible portfolio copy. Rephrase compounds, use “to” for ranges, and separate titles with a middle dot. Preserve exact names, identifiers, URLs, code, and mathematical operators.
+
+## Deployment
+
+Whenever the user says “deploy” or “use the deploy workflow”, complete the full CMU release unless they explicitly limit the scope. Use the `publish-cmu-portfolio` skill.
+
+1. Verify that Build AFS Portfolio succeeded for the intended main revision and that `afs-deploy` matches it.
+2. Run the MobaXterm `git-pull-site` session and confirm that the CMU checkout reached the expected deployment commit.
+3. Publish Personal Web Pages for `viang` through CMU Publishing and confirm success.
+4. Verify that https://www.andrew.cmu.edu/user/viang/ serves the expected build and that the requested changes and assets are live on the affected pages.
+
+Only report deployment complete after live verification. If blocked, state the last verified step and resume from there.
