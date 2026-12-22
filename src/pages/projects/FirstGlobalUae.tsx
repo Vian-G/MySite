@@ -1,3 +1,4 @@
+import { CascadeModel } from '@/components/ProjectModels';
 import { ProjectLayout } from '@/components/layout/ProjectLayout';
 import { useSEO } from '@/hooks/use-seo';
 import firstGlobalUaePhoto from '@/assets/projects/first-global-uae.jpg?format=webp&w=1280&quality=82';
@@ -35,6 +36,7 @@ export default function FirstGlobalUae() {
         'Designing a reliable 6 foot cascade lift within competition weight and size limits.',
         'Coordinating a 22 member team across design, build, and competition phases.',
       ]}
+      model={<CascadeModel />}
       reinforced="Team UAE placed second among 193 countries and scored a record 172 points at FIRST Global 2024."
       photos={[
         { src: firstGlobalUaePhoto, caption: 'Team UAE at FIRST Global 2024', altText: 'Team UAE at the FIRST Global 2024 competition in Athens' },

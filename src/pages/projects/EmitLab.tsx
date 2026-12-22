@@ -1,4 +1,5 @@
 import { weldingArcPhoto, weldingTelemetryPlot } from '@/config/featured-media';
+import { WeldModel } from '@/components/ProjectModels';
 import { ProjectLayout } from '@/components/layout/ProjectLayout';
 import { TechnicalFigure } from '@/components/ui/TechnicalFigure';
 import { useSEO } from '@/hooks/use-seo';
@@ -55,6 +56,7 @@ useSEO('EMIT Lab · Robotic Welding | Vian Garg', 'Robotic welding research at C
         'Remote script validation without physical lab access.',
         'Keeping job review and experiment preparation separate from explicit live actions.',
       ]}
+      model={<WeldModel />}
       reinforced="Validated command readback, stop, and fault handling with 296 offline tests for the robot and welder control tooling. Separate physical sweeps and synchronized logs exposed a delay in arc feedback."
       links={[
         { label: 'CMU EMIT Lab', href: 'https://www.meche.engineering.cmu.edu/faculty/emit-lab.html' },

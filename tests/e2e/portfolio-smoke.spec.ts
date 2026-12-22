@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 
 const projectRoutes = [
   { path: 'moon-miners', title: 'CMU Moon Miners' },
@@ -204,6 +204,64 @@ test.describe('portfolio smoke tests', () => {
     await track.getByRole('button', { name: 'Put it back together' }).click();
     await expect(track).toHaveAttribute('data-apart', 'false');
   });
+
+  for (const [slug, name, run] of [
+    ['rethink-the-rink', 'AegisVest model', async (model) => {
+      await model.getByRole('button', { name: 'Lattice' }).click();
+      await model.getByRole('button', { name: 'Drop the puck' }).click();
+      await expect(model.getByRole('slider')).toHaveCount(0);
+      await expect(model.locator('output')).toHaveText(/Force moves outward/);
+    }],
+    ['spirit-buggy', 'Buggy model', async (model) => {
+      await model.getByRole('slider', { name: 'Steer' }).fill('12');
+      await expect(model.locator('output')).toHaveText(/12°/);
+      await model.getByRole('button', { name: 'Peel the shell' }).click();
+      await expect(model.getByRole('button', { name: 'Close the shell' })).toBeVisible();
+    }],
+    ['first-global-uae', 'Competition robot model', async (model) => {
+      const before = await model.locator('output').textContent();
+      await model.getByRole('slider', { name: 'Raise the lift' }).fill('100');
+      await expect(model.locator('output')).not.toHaveText(before!);
+      await model.getByRole('button', { name: 'Open the gate' }).click();
+      await expect(model.getByRole('button', { name: 'Close the gate' })).toBeVisible();
+    }],
+    ['moon-ranger', 'Camera shroud comparison', async (model) => {
+      await model.getByRole('slider', { name: 'Compare' }).fill('100');
+      await expect(model.locator('output')).toHaveText('My revision');
+      await model.getByRole('button', { name: 'Show camera views' }).click();
+      await expect(model.getByRole('button', { name: 'Hide camera views' })).toBeVisible();
+    }],
+    ['emit-lab', 'Welding robot model', async (model) => {
+      await model.getByRole('button', { name: 'Yaskawa' }).click();
+      await expect(model.getByRole('button', { name: 'Yaskawa' })).toHaveAttribute('aria-pressed', 'true');
+      await expect(model.locator('output')).toHaveText(/4 mm\/s/);
+    }],
+    ['flight-simulator', 'Flight demo', async (model, page) => {
+      const before = await model.locator('output').textContent();
+      await model.getByRole('group', { name: /Flight view/ }).focus();
+      await page.keyboard.down('s');
+      await expect(model.getByRole('button', { name: 'Pause' })).toBeVisible();
+      await expect(model.locator('output')).not.toHaveText(before!);
+      await page.keyboard.up('s');
+      await model.getByRole('button', { name: 'Start over' }).click();
+      await expect(model.getByRole('button', { name: 'Fly', exact: true })).toBeVisible();
+      await expect(model.locator('output')).toHaveText(before!);
+    }],
+  ] as [string, string, (model: Locator, page: Page) => Promise<void>][]) {
+    test(`shows the interactive model with or without WebGL: ${slug}`, async ({ page }) => {
+      await visit(page, `projects/${slug}`);
+      const model = page.getByRole('region', { name, exact: true });
+      await model.scrollIntoViewIfNeeded();
+      await expect.poll(() => model.locator('.model-poster').evaluate((image) => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+      await expect(model).not.toHaveAttribute('data-status', 'loading', { timeout: 15_000 });
+      if (await model.getAttribute('data-status') === 'still') {
+        await expect(model.getByRole('button')).toHaveCount(0);
+        await expect(model.getByRole('slider')).toHaveCount(0);
+        return;
+      }
+      await run(model, page);
+    });
+  }
 
   test('traces recorded rover runs from the keyboard and respects reduced motion', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });

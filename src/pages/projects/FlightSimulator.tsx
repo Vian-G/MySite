@@ -1,3 +1,4 @@
+import { FlightModelDemo } from '@/components/ProjectModels';
 import { ProjectLayout } from '@/components/layout/ProjectLayout';
 import flightAnalytics from '@/assets/projects/flight-simulator-analytics.jpg?format=webp&w=1280&quality=82';
 import { flightSimulatorImage, flightSimulatorImageAlt } from '@/config/projects';
@@ -22,6 +23,7 @@ export default function FlightSimulator() {
         'Connected the model to a 3D Ursina interface and optimized loading and runtime for low spec systems.',
       ]}
       approach={['Python', 'Ursina', '6 DOF flight dynamics', 'State space modeling']}
+      model={<FlightModelDemo />}
       reinforced="Reduced load time by 8.37 seconds and won the $1,000 AppLovin prize at TartanHacks, which drew more than 1,200 competitors."
       photos={[
         { src: flightSimulatorImage, caption: 'The working simulator during a test flight.', altText: flightSimulatorImageAlt },

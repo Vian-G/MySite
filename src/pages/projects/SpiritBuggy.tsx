@@ -1,4 +1,5 @@
 import { spiritShellPhoto } from '@/config/featured-media';
+import { BuggyModel } from '@/components/ProjectModels';
 import { ProjectLayout } from '@/components/layout/ProjectLayout';
 import { TechnicalFigure } from '@/components/ui/TechnicalFigure';
 import { useSEO } from '@/hooks/use-seo';
@@ -54,6 +55,7 @@ useSEO('SPIRIT Buggy · CMU Buggy | Vian Garg', 'Composite vehicle fabrication, 
         'Validating steering geometry under race loads before first physical test.',
         'Separating temperatures, software requests, and hardware state when diagnosing heating runs.',
       ]}
+      model={<BuggyModel />}
       reinforced="The team’s race time improved by 5 seconds, about 3 percent. The heating box thermal controller passed 16 hardware free regression tests. Physical runs provided temperature and heater state logs for warmup analysis."
       photos={[
         { src: spiritBuggyPhoto, caption: 'SPIRIT buggies at RaceDay 2026', altText: 'SPIRIT buggies at RaceDay 2026' },
