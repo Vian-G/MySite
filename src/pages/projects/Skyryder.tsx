@@ -1,17 +1,23 @@
+import { ArrowUpRight } from 'lucide-react';
 import { ProjectLayout } from '@/components/layout/ProjectLayout';
 import { useSEO } from '@/hooks/use-seo';
-import skyryderPhoto from '@/assets/projects/skyryder.jpg?format=webp&w=1280&quality=82';
-import skyryderPhoto2 from '@/assets/projects/skyryder-2.jpg?format=webp&w=1280&quality=82';
-import skyryderPhoto3 from '@/assets/projects/skyryder-3.jpg?format=webp&w=1280&quality=82';
+import skyryderPhoto from '@/assets/projects/skyryder.jpg?format=webp&w=1280&quality=82&as=metadata:src;width;height';
+import skyryderPhoto2 from '@/assets/projects/skyryder-2.jpg?format=webp&w=1280&quality=82&as=metadata:src;width;height';
+import skyryderPhoto3 from '@/assets/projects/skyryder-3.jpg?format=webp&w=1280&quality=82&as=metadata:src;width;height';
 
 export default function Skyryder() {
-  useSEO('Skyryder | Vian Garg', 'An original playable game project published independently on itch.io.');
+  useSEO('/projects/skyryder');
 
   return (
     <ProjectLayout
       slug="skyryder"
       title="Skyryder"
       subtitle="An original playable game project, designed and built independently."
+      action={
+        <a className="site-button" href="https://vian-g.itch.io/skyryder" target="_blank" rel="noopener noreferrer">
+          Play on itch.io <ArrowUpRight size={16} aria-hidden="true" />
+        </a>
+      }
       metadata={[
         { key: 'ROLE', value: 'Independent Developer' },
         { key: 'CONTEXT', value: 'Personal Project' },
@@ -29,14 +35,11 @@ export default function Skyryder() {
         'Level Design',
         'Itch.io',
       ]}
-      reinforced="Published independently on itch.io. Demonstrates the ability to scope, execute, and ship a self-directed creative project from concept to completion."
+      reinforced="Skyryder is published on itch.io, where anyone can play it for free."
       photos={[
         { src: skyryderPhoto, caption: 'Skyryder gameplay', altText: 'Skyryder game screenshot showing gameplay' },
         { src: skyryderPhoto2, caption: 'Award at TartanHacks 2026', altText: 'Skyryder awarded at TartanHacks 2026' },
         { src: skyryderPhoto3, caption: 'Multi computer set up for hackathon', altText: 'Setup with multiple computers for hackathon participation' },
-      ]}
-      links={[
-        { label: 'Play on itch.io', href: 'https://vian-g.itch.io/skyryder' },
       ]}
     />
   );

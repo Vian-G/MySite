@@ -5,10 +5,6 @@ import './TrackRuns.css';
 const LEFT = -2.2, RIGHT = 2.2, TOP = 3.6, BOTTOM = -2.3;
 const grid = { x: [-2, -1, 0, 1, 2], y: [-2, -1, 0, 1, 2, 3] };
 const toPath = (points: [number, number][]) => points.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${-y}`).join('');
-const notes: Record<number, string> = {
-  6: 'The radius fits the outbound arc only.',
-  10: 'This arc is short, so its radius is less reliable.',
-};
 
 /** Paths from the Leica export. Runs draw once when the chart scrolls into view. */
 export function TrackRuns() {
@@ -62,9 +58,7 @@ export function TrackRuns() {
             </button>
           ))}
         </div>
-        <p className="site-note" aria-live="polite">
-          {(active && notes[active.run]) ?? 'Select a run to trace it. Dots mark starts and crosses mark ends.'}
-        </p>
+        <p className="site-note">Select a run to trace it. Dots mark starts and crosses mark ends.</p>
       </div>
     </div>
   );

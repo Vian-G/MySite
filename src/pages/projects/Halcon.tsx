@@ -1,4 +1,4 @@
-import { ProjectLayout } from '@/components/layout/ProjectLayout';
+import { CaseSection, ProjectLayout } from '@/components/layout/ProjectLayout';
 import { TechnicalFigure } from '@/components/ui/TechnicalFigure';
 import glider from '@/assets/projects/halcon-glider.png?format=webp&quality=90';
 import response from '@/assets/projects/halcon-response.png?format=webp&quality=90';
@@ -19,11 +19,19 @@ function SlidePanel({ src, alt, x, y, width, height }: {
 }
 
 export default function Halcon() {
-  useSEO('HALCON · Aerodynamics Internship | Vian Garg', 'Aerodynamics Engineering Internship at HALCON, EDGE Group in Abu Dhabi: CFD, stability analysis, engineering utilities, and simulation programming.');
+  useSEO('/projects/halcon');
 
   return (
     <ProjectLayout
       slug="halcon"
+      cover={{
+        image: {
+          src: wake, width: 960, height: 540,
+          alt: 'Four Fluent plots at 0°, 15°, 30°, and 45°. The wake extends straight behind the rocket at 0° and angles upward at 45°.',
+        },
+        caption: 'Turbulent kinetic energy in a model rocket’s wake at four angles of attack, from my internship presentation. Each panel has its own color scale, so compare the wake shape rather than the colors across panels.',
+        layout: 'slide',
+      }}
       title="HALCON · Aerodynamics Internship"
       subtitle="Eight weeks studying flight stability, from a modular glider in XFLR5 to a playable flight model in Python."
       metadata={[
@@ -69,19 +77,16 @@ export default function Halcon() {
               </div>
             </div>
           </TechnicalFigure>
-          <TechnicalFigure
-            src={wake}
-            altText="Four Fluent plots at 0°, 15°, 30°, and 45°. The wake extends straight behind the rocket at 0° and angles upward at 45°."
-            label="Ansys Fluent / model rocket"
-            caption="Turbulent kinetic energy in the wake at four angles of attack, from my internship presentation. Each panel has its own color scale, so compare the wake shape rather than the colors across panels."
-          />
         </>
       }
-      primaryFigure={{
-        label: 'Aerodynamics / live fluid simulation',
-        content: <AirfoilFlowDemo />,
-        caption: 'Live, coarse grid 2D flow solver created for this portfolio. Adjust the airfoil angle to restart the flow around a new orientation. This is not HALCON simulation data.',
-      }}
+      evidenceTitle="Stability studies"
+      after={
+        <CaseSection title="Try an airfoil" intro="I wrote this small flow solver for the portfolio, separately from the internship. Tilt the airfoil and watch the slow wake grow behind it.">
+          <TechnicalFigure caption="Air moves from left to right. The plot shows speed or pressure relative to the incoming flow on a coarse 2D grid. It is not HALCON simulation data.">
+            <AirfoilFlowDemo />
+          </TechnicalFigure>
+        </CaseSection>
+      }
       reinforced="The NEAT controller recorded 93% accuracy in a Pygame simulation with 500 hits."
     />
   );

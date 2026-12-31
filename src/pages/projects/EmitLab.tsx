@@ -1,25 +1,18 @@
 import { weldingArcPhoto, weldingTelemetryPlot } from '@/config/featured-media';
-import { WeldModel } from '@/components/ProjectModels';
+import { WeldJourney } from '@/components/ModelJourneys';
 import { ProjectLayout } from '@/components/layout/ProjectLayout';
+import { Steps } from '@/components/Steps';
 import { TechnicalFigure } from '@/components/ui/TechnicalFigure';
 import { useSEO } from '@/hooks/use-seo';
-import ur10ePhoto from '@/assets/projects/ur10e.jpg?format=webp&w=1280&quality=82';
-import weldingCell from '@/assets/projects/ur10e-2.jpg?format=webp&w=1280&quality=82';
-import motionCaptureSetup from '@/assets/projects/ur10e-3.jpg?format=webp&w=1280&quality=82';
 import yaskawaDiagram from '@/assets/projects/yaskawa-welding.svg';
 
 export default function EmitLab() {
-useSEO('EMIT Lab · Robotic Welding | Vian Garg', 'Robotic welding research at CMU EMIT Lab: UR10e motion recreation and Yaskawa experiment software, simulation, and logging.');
+  useSEO('/projects/emit-lab');
 
   return (
     <ProjectLayout
       slug="emit-lab"
       cover={{ image: weldingArcPhoto, caption: "Welding arc at the test piece, from lab footage.", layout: "arc" }}
-      photos={[
-        { src: ur10ePhoto, caption: 'UR10e robot arm.', altText: 'UR10e cobot arm beside a work surface in the lab' },
-        { src: weldingCell, caption: 'Robotic welding hardware.', altText: 'Close view of a robotic welding head and its cabling' },
-        { src: motionCaptureSetup, caption: 'Lab test area.', altText: 'Overhead view of a fenced robot test cell' },
-      ]}
       title="EMIT Lab · Robotic Welding"
       subtitle="Human motion recreation and industrial welding experiment software at CMU."
       metadata={[
@@ -56,7 +49,8 @@ useSEO('EMIT Lab · Robotic Welding | Vian Garg', 'Robotic welding research at C
         'Remote script validation without physical lab access.',
         'Keeping job review and experiment preparation separate from explicit live actions.',
       ]}
-      model={<WeldModel />}
+      journey={{ title: 'From a detected path to a robot command', Model: WeldJourney }}
+      evidenceTitle="Two workstreams"
       reinforced="Validated command readback, stop, and fault handling with 296 offline tests for the robot and welder control tooling. Separate physical sweeps and synchronized logs exposed a delay in arc feedback."
       links={[
         { label: 'CMU EMIT Lab', href: 'https://www.meche.engineering.cmu.edu/faculty/emit-lab.html' },
@@ -67,18 +61,33 @@ useSEO('EMIT Lab · Robotic Welding | Vian Garg', 'Robotic welding research at C
           <section aria-labelledby="ur10e-workstream" className="flex flex-col gap-4">
             <h3 id="ur10e-workstream" className="site-entry-title">UR10e / Human motion recreation</h3>
             <p className="leading-relaxed">I mapped the motion capture pipeline and built the Python perception to motion layer that turned detected weld waypoints into URScript. Remote upload and script testing over VPN and SSH made it possible to inspect programs without being in the lab.</p>
+            <Steps label="UR10e pipeline" steps={[
+              { title: 'Path', text: 'Computer vision detects the weld waypoints.' },
+              { title: 'Command', text: 'My Python pipeline writes them as URScript.' },
+              { title: 'Check', text: 'The script is uploaded and tested over VPN and SSH.' },
+            ]} />
           </section>
           <section aria-labelledby="yaskawa-workstream" className="flex flex-col gap-4">
             <h3 id="yaskawa-workstream" className="site-entry-title">Yaskawa / Welding experiment software</h3>
             <p className="leading-relaxed">I developed MATLAB workspaces backed by a C++ gateway to YMConnect for motion preparation, ESAB status and parameter workflows, diagnostics, and experiment logging.</p>
+            <Steps label="Yaskawa experiment" steps={[
+              { title: 'Prepare', text: 'MATLAB sets up the robot job and the welding parameters.' },
+              { title: 'Run', text: 'The C++ gateway passes the job to the robot through YMConnect.' },
+              { title: 'Log', text: 'Robot and welder logs are aligned to compare commanded and measured speeds.' },
+            ]} />
             <ul className="list-disc list-inside space-y-2 leading-relaxed">
               <li>INFORM job editing, preview, and upload/readback workflows, with job review separated from execution.</li>
               <li>Connection state, reviewed jobs, HOLD, and global STOP remain visible while navigating long experiment forms.</li>
               <li>Navigation and resizing preserve experiment drafts and queued targets without issuing commands.</li>
               <li>Simulation, mocks, and native fake transport validate behavior without a real controller connection.</li>
             </ul>
-            <TechnicalFigure src={weldingTelemetryPlot.src} label="Weld telemetry" caption="Recorded current, voltage, wire feed, and gas flow during a separate weld trial." altText={weldingTelemetryPlot.alt} />
-            <TechnicalFigure src={yaskawaDiagram} label="Yaskawa software architecture / conceptual" caption="MATLAB experiment interface, C++ gateway, and Yaskawa/ESAB workflows, supported by simulation and session logging. Live workflow acceptance remains pending." altText="Software architecture diagram connecting MATLAB through a C++ gateway to Yaskawa and ESAB workflows, with simulation and logging." />
+            <h4 className="case-subhead">What each test covers</h4>
+            <dl className="case-compare">
+              <div><dt>Offline</dt><dd>296 software tests of command readback, stop, and fault handling.</dd></div>
+              <div><dt>On hardware</dt><dd>Wire feed and travel speed sweeps. Their synchronized logs exposed a delay in arc feedback.</dd></div>
+            </dl>
+            <TechnicalFigure src={weldingTelemetryPlot} label="Weld telemetry" caption="Recorded current, voltage, wire feed, and gas flow during a separate weld trial." altText={weldingTelemetryPlot.alt} />
+            <TechnicalFigure src={{ src: yaskawaDiagram, width: 800, height: 500 }} label="Yaskawa software architecture / conceptual" caption="MATLAB experiment interface, C++ gateway, and Yaskawa/ESAB workflows, supported by simulation and session logging." altText="Software architecture diagram connecting MATLAB through a C++ gateway to Yaskawa and ESAB workflows, with simulation and logging." />
           </section>
         </>
       }

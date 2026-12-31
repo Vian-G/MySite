@@ -1,0 +1,106 @@
+.case-cover img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: var(--site-wash); }
+.case-cover-wide img { object-position: center 69%; }
+.case-cover-tall img { aspect-ratio: 4 / 5; object-position: center 45%; }
+.case-cover-arc img { aspect-ratio: 6 / 5; object-position: center 63%; }
+.case-cover-field img { aspect-ratio: 4 / 3; }
+.case-cover-slide img { aspect-ratio: 16 / 9; }
+
+.case-lead {
+  display: grid;
+  gap: var(--site-gap);
+}
+
+.case-lead-split { align-items: center; }
+.case-overview { max-width: 66ch; }
+.case-result { max-width: 46ch; padding-inline-start: 16px; border-inline-start: 2px solid var(--site-accent); }
+.case-results { display: grid; gap: var(--site-gap); }
+.case-results > div { display: grid; gap: var(--site-gap); align-items: end; }
+.case-results .case-result { font-size: clamp(1.15rem, 1.7vw, 1.5rem); line-height: 1.5; }
+
+/* Outcome first, then who and when. */
+.case-summary { display: grid; gap: 0 var(--site-gap); }
+.case-summary > div { padding-block: 12px; border-top: 1px solid var(--site-rule); }
+.case-summary > div:first-child { border-top: 2px solid var(--site-accent); }
+.case-summary dt { color: var(--site-muted); font-size: 0.875rem; line-height: 1.5; }
+.case-summary dd { font-size: 1rem; line-height: 1.45; }
+.case-summary > div:first-child dd { font-size: clamp(1.125rem, 1.6vw, 1.4rem); line-height: 1.4; }
+
+.case-section { display: grid; min-width: 0; gap: var(--site-gap); }
+.case-section > *, .case-section .model { min-width: 0; }
+.case-section-head { display: grid; gap: 12px var(--site-gap); }
+.case-section-head > p { max-width: 62ch; }
+.case-subhead { color: var(--site-ink); font-weight: 600; }
+
+.case-steps { display: grid; gap: 0 24px; counter-reset: step; }
+.case-steps > li { padding-block: 12px; border-top: 1px solid var(--site-rule); counter-increment: step; }
+.case-steps strong { display: block; color: var(--site-ink); font-weight: 600; }
+.case-steps strong::before { margin-inline-end: 8px; color: var(--site-accent); content: counter(step); }
+.case-steps p { font-size: 0.9375rem; line-height: 1.5; }
+
+.case-compare { display: grid; gap: 0 var(--site-gap); }
+.case-compare > div { padding-block: 12px; border-top: 1px solid var(--site-rule); }
+.case-compare dt { color: var(--site-ink); font-weight: 600; }
+.case-compare dd { color: var(--site-muted); line-height: 1.55; }
+
+.case-pair { display: grid; gap: 24px var(--site-gap); }
+.case-index { margin-top: calc(var(--site-gap) - var(--site-section-gap)); }
+
+.case-body,
+.case-aside,
+.case-evidence,
+.case-gallery {
+  display: grid;
+  min-width: 0;
+  gap: var(--site-gap);
+}
+
+.case-aside { align-content: start; }
+
+.case-body h2,
+.case-aside h2 {
+  margin-bottom: 12px;
+}
+
+.case-gallery {
+  gap: clamp(20px, 3vw, 40px);
+}
+
+.case-next {
+  display: grid;
+  gap: 16px var(--site-gap);
+}
+
+.case-next a {
+  display: grid;
+  gap: 4px;
+  padding-block: 8px;
+  color: var(--site-ink);
+}
+
+.case-next a:hover { color: var(--site-accent); }
+.case-next a > span { display: inline-flex; align-items: center; gap: 8px; }
+.case-next a > strong { font-family: var(--app-font-serif); font-size: clamp(1.8rem, 5vw, 4.6rem); font-weight: 500; letter-spacing: -0.05em; line-height: 1; }
+.project-index-links { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.project-index-links a[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }
+
+@media (min-width: 700px) {
+  .case-next, .case-pair, .case-compare, .case-section-head { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .case-results > div:has(.site-stat) { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+  .case-section-head { align-items: end; }
+  .case-summary { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); }
+  .case-summary > div:first-child { border-top-width: 2px; }
+  .case-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .case-gallery { display: block; columns: 2; column-gap: 32px; }
+  .case-gallery > * { break-inside: avoid; margin-bottom: 32px; }
+  .case-next a:last-child { justify-items: end; text-align: right; }
+}
+
+@media (min-width: 1000px) {
+  .case-body { grid-template-columns: minmax(0, 1.6fr) minmax(0, .85fr); gap: clamp(48px, 8vw, 120px); }
+  .case-aside { position: sticky; top: 32px; align-self: start; }
+  .case-cover img { aspect-ratio: 2.2; }
+  .case-cover-tall img { aspect-ratio: 4 / 5; }
+  .case-cover-arc img { aspect-ratio: 6 / 5; }
+  .case-cover-field img { aspect-ratio: 4 / 3; }
+  .case-cover-slide img { aspect-ratio: 16 / 9; }
+}

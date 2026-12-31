@@ -18,7 +18,7 @@ function readVerified(): boolean {
  * every time they click a résumé link during the same visit.
  */
 export function useResumeVerification() {
-  const [isVerified, setIsVerified] = useState(readVerified);
+  const [verifiedHere, setVerifiedHere] = useState(readVerified);
 
   const verify = useCallback(() => {
     try {
@@ -26,8 +26,11 @@ export function useResumeVerification() {
     } catch {
       // ignore storage failures; verification still applies for the rest of this page life
     }
-    setIsVerified(true);
+    setVerifiedHere(true);
   }, []);
+
+  // Another résumé button may have passed the check since this one rendered.
+  const isVerified = useCallback(() => verifiedHere || readVerified(), [verifiedHere]);
 
   return { isVerified, verify };
 }

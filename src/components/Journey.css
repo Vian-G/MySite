@@ -1,0 +1,123 @@
+.journey { position: relative; z-index: 0; }
+.journey.site-night { padding-block: 0; }
+
+/* One transparent canvas stays in view while the page scrolls beneath it. */
+.journey-stage {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  width: 100vw;
+  height: 100svh;
+  margin: 0 calc(50% - 50vw) -100svh;
+  overflow: hidden;
+  pointer-events: none;
+}
+.journey-stage canvas { display: block; width: 100%; height: 100%; }
+
+/* Drafting paper behind the name and the parts drawing. */
+.journey-steps::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(50% - 50vw);
+  background:
+    linear-gradient(var(--site-rule) 1px, transparent 1px) 0 0 / 100% 48px,
+    linear-gradient(90deg, var(--site-rule) 1px, transparent 1px) 50% 0 / 48px 100%;
+  content: '';
+  opacity: .3;
+}
+.journey-steps::before { mask-image: linear-gradient(#000 calc(100% - 60svh), transparent); }
+
+.journey-steps { position: relative; }
+/* The model passes in front of the name, then behind everything that follows until it reaches the photo. */
+.journey-pin { z-index: 3; display: grid; gap: 16px; padding-block: 24px; }
+.journey-bay { min-width: 0; min-height: 0; }
+.journey-bay[role] { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 8px; }
+.journey-bay [data-drag] { cursor: grab; touch-action: pan-y; }
+.journey-bay [data-drag]:active { cursor: grabbing; }
+.journey-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 24px; }
+.journey-bay > img { width: 100%; height: auto; }
+.journey-parts { display: grid; gap: 12px; align-content: start; }
+.journey-parts .part-list { grid-template-columns: minmax(0, 1fr); }
+
+.journey[data-mode='live'] .journey-steps { height: calc(100svh + min(130svh, var(--steps) * 42svh)); }
+.journey[data-mode='live'] .journey-pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+.journey-photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+  /* The photo develops around the model as it lands. */
+  opacity: calc(.22 + .78 * var(--landed, 1));
+}
+
+.track-label { position: absolute; top: 0; left: 0; opacity: 0; transition: opacity .25s var(--site-ease); }
+.track-label > span {
+  position: absolute;
+  bottom: 40px;
+  left: 0;
+  padding: 4px 8px;
+  transform: translateX(-50%);
+  border: 1px solid var(--site-rule);
+  background: var(--site-paper);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.track-label::before { position: absolute; bottom: 0; left: 0; border-left: 1px solid; content: ''; }
+.track-label::before { height: 40px; border-color: var(--site-accent); }
+.track-label::after {
+  position: absolute;
+  bottom: -4px;
+  left: -3.5px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--site-accent);
+  content: '';
+}
+.track-label[data-shown] { opacity: 1; transition-delay: .2s; }
+
+/* The model's own labels wait for the steps, so they never cover the title. */
+.journey:not([data-step]) .journey-stage .model-label { opacity: 0; }
+
+/* A close view can fill the window, so the text keeps a dark backing. */
+.site-night .journey-pin::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(50% - 50vw);
+  background: linear-gradient(var(--site-paper) 14%, transparent 22% 50%, var(--site-paper) 60%);
+  content: '';
+  opacity: 0;
+  transition: opacity .4s var(--site-ease);
+}
+.site-night[data-step] .journey-pin::before { opacity: .94; }
+
+/* While the model plays, only the current part spells out its note. */
+@media (max-width: 899px), (max-height: 799px) {
+  .journey[data-mode='live'] .part-list button { min-height: 40px; padding-block: 8px; }
+  .journey[data-mode='live'] .part-list button:not([aria-pressed='true']) .part-note {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 900px) {
+  .site-night .journey-pin::before { background: linear-gradient(var(--site-paper) 14%, transparent 34%), linear-gradient(90deg, var(--site-paper) 34%, transparent 48%); }
+  .journey-pin { grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 2fr); gap: 24px var(--site-gap); padding-block: 40px; }
+  .journey[data-mode='live'] .journey-pin { grid-template-rows: auto minmax(0, 1fr); }
+  .journey-pin > :first-child { grid-area: 1 / 1 / 2 / -1; }
+  .journey-parts { grid-area: 2 / 1; }
+  .journey-bay { grid-area: 2 / 2; }
+  .journey-photo img { aspect-ratio: var(--ratio); }
+}

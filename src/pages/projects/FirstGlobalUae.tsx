@@ -1,12 +1,12 @@
-import { CascadeModel } from '@/components/ProjectModels';
+import { CascadeJourney } from '@/components/ModelJourneys';
 import { ProjectLayout } from '@/components/layout/ProjectLayout';
 import { useSEO } from '@/hooks/use-seo';
-import firstGlobalUaePhoto from '@/assets/projects/first-global-uae.jpg?format=webp&w=1280&quality=82';
-import firstGlobalUaePhoto2 from '@/assets/projects/first-global-uae-2.jpg?format=webp&w=1280&quality=82';
-import firstGlobalUaePhoto3 from '@/assets/projects/first-global-uae-3.jpg?format=webp&w=1280&quality=82';
+import firstGlobalUaePhoto from '@/assets/projects/first-global-uae.jpg?format=webp&w=1280&quality=82&as=metadata:src;width;height';
+import firstGlobalUaePhoto2 from '@/assets/projects/first-global-uae-2.jpg?format=webp&w=1280&quality=82&as=metadata:src;width;height';
+import firstGlobalUaePhoto3 from '@/assets/projects/first-global-uae-3.jpg?format=webp&w=1280&quality=82&as=metadata:src;width;height';
 
 export default function FirstGlobalUae() {
-  useSEO('FIRST Global Team UAE 2024 | Vian Garg', "Led the UAE's national team to second place among 193 countries at FIRST Global 2024.");
+  useSEO('/projects/first-global-uae');
 
   return (
     <ProjectLayout
@@ -15,7 +15,7 @@ export default function FirstGlobalUae() {
       subtitle="Led the UAE's 22 member national team at FIRST Global 2024 in Athens, Greece."
       metadata={[
         { key: 'ROLE', value: 'National Robotics Vice President' },
-    { key: 'CONTEXT', value: 'FIRST Global 2024 · Athens, Greece' },
+        { key: 'CONTEXT', value: 'FIRST Global 2024 · Athens, Greece' },
         { key: 'TOOLS', value: 'Mechanical Design, Team Leadership, Cascade Lift Mechanisms, Omni Wheel Drivetrains' },
         { key: 'TIMEFRAME', value: 'Jan to Oct 2024' },
         { key: 'STATUS', value: 'Completed' },
@@ -36,7 +36,7 @@ export default function FirstGlobalUae() {
         'Designing a reliable 6 foot cascade lift within competition weight and size limits.',
         'Coordinating a 22 member team across design, build, and competition phases.',
       ]}
-      model={<CascadeModel />}
+      journey={{ title: 'How the lift climbs', Model: CascadeJourney }}
       reinforced="Team UAE placed second among 193 countries and scored a record 172 points at FIRST Global 2024."
       photos={[
         { src: firstGlobalUaePhoto, caption: 'Team UAE at FIRST Global 2024', altText: 'Team UAE at the FIRST Global 2024 competition in Athens' },

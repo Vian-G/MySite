@@ -1,18 +1,19 @@
 import { spiritShellPhoto } from '@/config/featured-media';
-import { BuggyModel } from '@/components/ProjectModels';
-import { ProjectLayout } from '@/components/layout/ProjectLayout';
+import { BuggyRolls } from '@/components/BuggyRolls';
+import { HeatRuns } from '@/components/HeatRuns';
+import { BuggyJourney } from '@/components/ModelJourneys';
+import { CaseSection, ProjectLayout } from '@/components/layout/ProjectLayout';
 import { TechnicalFigure } from '@/components/ui/TechnicalFigure';
 import { useSEO } from '@/hooks/use-seo';
 import heatingDiagram from '@/assets/projects/srs-heating-control.svg';
-import heatingSimulation from '@/assets/projects/srs-simulation.png?format=webp&w=1280&quality=82';
-import spiritBuggyPhoto from '@/assets/projects/spirit-buggy.jpg?format=webp&w=1280&quality=82';
-import spiritBuggyPhoto2 from '@/assets/projects/spirit-buggy-2.jpg?format=webp&w=1280&quality=82';
-import spiritBuggyPhoto3 from '@/assets/projects/spirit-buggy-3.jpg?format=webp&w=1280&quality=82';
-import heatingRun from '@/assets/projects/spirit-heating-run.jpg?format=webp&w=1280&quality=82';
-import rollsStaging from '@/assets/projects/spirit-rolls-staging.jpg?format=webp&w=1280&quality=82';
+import heatingSimulation from '@/assets/projects/srs-simulation.png?format=webp&w=1280&quality=82&as=metadata:src;width;height';
+import spiritBuggyPhoto from '@/assets/projects/spirit-buggy.jpg?format=webp&w=1280&quality=82&as=metadata:src;width;height';
+import spiritBuggyPhoto3 from '@/assets/projects/spirit-buggy-3.jpg?format=webp&w=1280&quality=82&as=metadata:src;width;height';
+import heatingRun from '@/assets/projects/spirit-heating-run.jpg?format=webp&w=1280&quality=82&as=metadata:src;width;height';
+import rollsStaging from '@/assets/projects/spirit-rolls-staging.jpg?format=webp&w=1280&quality=82&as=metadata:src;width;height';
 
 export default function SpiritBuggy() {
-useSEO('SPIRIT Buggy · CMU Buggy | Vian Garg', 'Composite vehicle fabrication, steering analysis, and heating box instrumentation and thermal control for SPIRIT Buggy.');
+  useSEO('/projects/spirit-buggy');
 
   return (
     <ProjectLayout
@@ -35,7 +36,7 @@ useSEO('SPIRIT Buggy · CMU Buggy | Vian Garg', 'Composite vehicle fabrication, 
         'Led carbon fiber layup using Nomex honeycomb core sandwiched between carbon fiber weave',
         'Built SRS heating box temperature monitoring, CSV logging, and Phidget device discovery in Python',
         'Built a Python thermal controller with four thermocouple inputs, time proportioned relay control, and latched fault shutdown',
-        'Logged temperature and heater state data during physical runs to investigate warmup behavior and isolate setup issues',
+        'Logged temperature and heater state data during physical runs to investigate warmup behavior',
       ]}
       approach={[
         'SolidWorks',
@@ -55,11 +56,23 @@ useSEO('SPIRIT Buggy · CMU Buggy | Vian Garg', 'Composite vehicle fabrication, 
         'Validating steering geometry under race loads before first physical test.',
         'Separating temperatures, software requests, and hardware state when diagnosing heating runs.',
       ]}
-      model={<BuggyModel />}
+      journey={{ title: 'Inside the shell', Model: BuggyJourney }}
+      after={
+        <>
+          <CaseSection title="Nine practice rolls" intro="GPS from cameras on two SPIRIT buggies, logged about once a second on September 21, 2025. Each line is one roll, from the end of the first hills to the top of Frew Street. The data is the team’s and the chart is mine.">
+            <BuggyRolls />
+            <p className="site-note">Speeds are averaged over five seconds.</p>
+          </CaseSection>
+          <CaseSection title="Two heating runs" intro="On December 3 one sensor suddenly read much colder than the rest. The controller saw them disagree by more than 30 °C and switched every heater off.">
+            <HeatRuns />
+            <p className="site-note">Logs from the team’s heating box, one reading every five seconds. The two runs used different numbers of heaters and different control settings.</p>
+          </CaseSection>
+        </>
+      }
+      evidenceTitle="Heating box work"
       reinforced="The team’s race time improved by 5 seconds, about 3 percent. The heating box thermal controller passed 16 hardware free regression tests. Physical runs provided temperature and heater state logs for warmup analysis."
       photos={[
         { src: spiritBuggyPhoto, caption: 'SPIRIT buggies at RaceDay 2026', altText: 'SPIRIT buggies at RaceDay 2026' },
-        { src: spiritBuggyPhoto2, caption: 'Carbon fiber layup', altText: 'Carbon fiber layup process with Nomex honeycomb core' },
         { src: rollsStaging, caption: 'SPIRIT buggies and tools staged for October practice rolls.', altText: 'Blue and red buggies on stands beside toolboxes and crates' },
         { src: spiritBuggyPhoto3, caption: 'SPIRIT buggy on track, 1985', altText: 'SPIRIT buggy on track, 1985' },
       ]}
@@ -75,18 +88,17 @@ useSEO('SPIRIT Buggy · CMU Buggy | Vian Garg', 'Composite vehicle fabrication, 
               <li>Phidget discovery and attach/detach reporting distinguish device descriptors from measured I/O values.</li>
               <li>Four independent simulated zones handle hysteresis, stale or missing sensors, and latched overtemperature faults.</li>
               <li>Separate CSV event logs record simulation configuration, state transitions, resets, and stops.</li>
-              <li>The October 16 simulator kept heating requests separate from physical outputs.</li>
             </ul>
-            <TechnicalFigure src={heatingDiagram} label="Heating box architecture / conceptual" caption="Architecture of the October 16 monitoring and four zone simulation stage." altText="Heating box architecture diagram showing thermocouple acquisition, a Python dashboard, CSV history, and a separate four zone simulator without hardware actuation." />
+            <TechnicalFigure src={{ src: heatingDiagram, width: 800, height: 500 }} label="Heating box architecture / conceptual" caption="Architecture of the October 16 monitoring and four zone simulation stage." altText="Heating box architecture diagram showing thermocouple acquisition, a Python dashboard, CSV history, and a separate four zone simulator." />
             <div className="max-w-sm">
-              <TechnicalFigure src={heatingSimulation} label="SRS dashboard / software simulation" caption="Saved October 16, 2026 verification screenshot: a synthetic 23°C input produces a simulated heating request. No hardware actuation." altText="SRS heating dashboard showing Zone 0 at a synthetic 23 degrees Celsius, a simulated heating request, and the label No hardware actuation." />
+              <TechnicalFigure src={heatingSimulation} label="SRS dashboard / software simulation" caption="Saved October 16, 2026 verification screenshot: a synthetic 23°C input produces a simulated heating request." altText="SRS heating dashboard showing Zone 0 at a synthetic 23 degrees Celsius and a simulated heating request." />
             </div>
-            <p className="text-sm leading-relaxed text-muted-foreground">The October 16 verification records 43 passing tests covering device inventory, mappings, simulation states, hysteresis boundaries, faults, reset, and logging failures. Temperature acquisition had been verified earlier; disconnected thermocouples were not revalidated in Phase 2. Relay wiring, polarity, heater assignments, and physical output states were unverified in that report.</p>
+            <p className="text-sm leading-relaxed text-muted-foreground">The October 16 verification records 43 passing tests covering device inventory, mappings, simulation states, hysteresis boundaries, faults, reset, and logging failures.</p>
           </section>
           <section aria-labelledby="spirit-workshop" className="flex flex-col gap-5">
             <h3 id="spirit-workshop" className="site-entry-title">Workshop &amp; heating run documentation</h3>
 
-            <TechnicalFigure src={heatingRun} label="October 31 / temperature logging" caption="Photographed heating run display showing four temperature channels, a rising temperature history, and a heater ON software indicator. The display alone does not verify physical output behavior." altText="Laptop displaying a four channel temperature log and rising temperature curves during an October 31 heating run." />
+            <TechnicalFigure src={heatingRun} label="October 31 / temperature logging" caption="Photographed heating run display showing four temperature channels, a rising temperature history, and a heater ON software indicator." altText="Laptop displaying a four channel temperature log and rising temperature curves during an October 31 heating run." />
           </section>
         </>
       }

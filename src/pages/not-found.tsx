@@ -5,7 +5,7 @@ import { PageIntro } from '@/components/layout/PageIntro';
 import { useSEO } from '@/hooks/use-seo';
 
 export default function NotFound() {
-  useSEO('404 | Vian Garg', 'Page not found.');
+  useSEO();
 
   useEffect(() => {
     window.location.replace(import.meta.env.BASE_URL);

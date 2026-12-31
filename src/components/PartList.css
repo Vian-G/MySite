@@ -1,0 +1,45 @@
+.part-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 0 24px; }
+.part-list > li { min-width: 0; }
+.part-list > li > * {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
+  width: 100%;
+  height: 100%;
+  min-height: 44px;
+  align-content: start;
+  padding-block: 12px;
+  border-top: 1px solid var(--site-rule);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  text-align: left;
+}
+.part-list button { cursor: pointer; transition: border-color .15s var(--site-ease), color .15s var(--site-ease); }
+.part-list button:hover { border-color: var(--site-accent); }
+.part-list button[aria-pressed='true'] { border-color: var(--site-accent); box-shadow: inset 0 1px var(--site-accent); }
+.part-list strong { display: block; font-weight: 600; }
+.part-list button[aria-pressed='true'] strong { color: var(--site-accent); text-decoration: underline; text-underline-offset: 4px; }
+.part-note { color: var(--site-muted); display: block; text-wrap: pretty; }
+
+.part-number {
+  display: inline-grid;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  place-items: center;
+  border: 1px solid var(--site-ink);
+  border-radius: 50%;
+  background: var(--site-paper);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1;
+}
+.part-list button[aria-pressed='true'] .part-number,
+[data-selected='true'] .part-number { border-color: var(--site-accent); color: var(--site-paper); background: var(--site-accent); }
+
+/* Numbered callouts carry the part name when the drawing has room for it. */
+:is(.model-label, .track-label) span[data-numbered] { display: flex; align-items: center; gap: 8px; padding: 3px 10px 3px 4px; border-radius: 16px; }
+@media (max-width: 699px) {
+  :is(.model-label, .track-label) span[data-numbered] { padding: 0; border: 0; background: none; }
+  :is(.model-label, .track-label) .part-name { display: none; }
+}

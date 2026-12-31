@@ -2,6 +2,8 @@ import { ArrowRight } from 'lucide-react';
 import { Link } from 'wouter';
 import { FactList } from '@/components/layout/FactList';
 import { PageIntro } from '@/components/layout/PageIntro';
+import { Tread } from '@/components/Tread';
+import { Stat } from '@/components/ui/Stat';
 import { useSEO } from '@/hooks/use-seo';
 
 const education = [
@@ -48,7 +50,7 @@ const coursework = [
 ];
 
 export default function Academics() {
-  useSEO('Academics | Vian Garg', 'Vian Garg is pursuing a B.S. in Electrical and Computer Engineering with a Robotics minor at Carnegie Mellon University.');
+  useSEO('/academics');
 
   return (
     <div className="site-stack">
@@ -56,13 +58,15 @@ export default function Academics() {
         title="Academic Record"
         eyebrow={<p className="site-kicker">Carnegie Mellon University</p>}
         description="Electrical and Computer Engineering with a Robotics minor. Pittsburgh, Pennsylvania."
+        aside={<Stat value="4.0" label="GPA out of 4.0, with Dean’s List honors both semesters of my first year" />}
       />
 
-      <section className="site-section site-split" aria-label="Education and coursework">
+      <Tread />
+
+      <section className="site-split" aria-label="Education and coursework">
         <div className="site-prose">
           <h2 className="site-heading">Education</h2>
           <FactList items={education} />
-          <p className="site-copy">Somehow, I still have a 4.0. I’m taking Statistical Inference next semester to find out what the odds were.</p>
           <p className="site-copy">This fall I studied how circuits handle signals and how computers run code. Next semester I’ll be studying how robots plan their movements and how to make musical instruments play themselves.</p>
           <div className="site-actions">
             <Link href="/projects" className="site-button">See my work <ArrowRight size={16} aria-hidden="true" /></Link>
