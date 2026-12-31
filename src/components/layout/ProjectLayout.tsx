@@ -1,11 +1,14 @@
-import type { ReactNode } from 'react';
+import type { ComponentType, ReactNode } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Link } from 'wouter';
 import { FactList } from '@/components/layout/FactList';
-import { PageIntro } from '@/components/layout/PageIntro';
+import { IntroParts, PageIntro } from '@/components/layout/PageIntro';
+import { Tread } from '@/components/Tread';
+import { Stat } from '@/components/ui/Stat';
 import { TechnicalFigure } from '@/components/ui/TechnicalFigure';
-import { getAdjacentProjects, projects } from '@/config/projects';
+import { getAdjacentProjects, projects, shortTitle } from '@/config/projects';
 import { imageAttributes, type ImageSource } from '@/types/images';
+import './ProjectLayout.css';
 
 export interface ProjectPhoto {
   src: ImageSource;
@@ -26,7 +29,7 @@ export interface ProjectMetadataEntry {
 interface ProjectCover {
   image: { src: string; alt: string; width: number; height: number; srcSet?: string; sizes?: string };
   caption: string;
-  layout?: 'tall' | 'arc';
+  layout?: 'tall' | 'arc' | 'field' | 'slide';
 }
 
 interface ProjectLayoutProps {
@@ -45,13 +48,53 @@ interface ProjectLayoutProps {
     label: string;
     caption: string;
   };
-  /** An interactive model, shown full width between the introduction and the details. */
-  model?: ReactNode;
+  /** A model that travels from the title to its own chapter. */
+  journey?: { title: string; Model: ComponentType<{ intro: ReactNode; title: ReactNode; titleId: string }> };
+  /** An interactive figure, shown full width between the introduction and the details. */
+  model?: CaseSectionProps;
+  /** Full width sections after the evidence. */
+  after?: ReactNode;
+  evidenceTitle?: string;
+  /** A main action beside the introduction, such as a link to play the project. */
+  action?: ReactNode;
   reinforced: string;
   slots?: ReactNode;
   photos?: ProjectPhoto[];
   links?: ProjectLink[];
 }
+
+interface CaseSectionProps {
+  title: string;
+  intro?: ReactNode;
+  children: ReactNode;
+}
+
+export function CaseSection({ title, intro, children }: CaseSectionProps) {
+  return (
+    <section className="site-section case-section">
+      <div className="case-section-head">
+        <h2 className="site-heading">{title}</h2>
+        {intro && <p className="site-copy">{intro}</p>}
+      </div>
+      {children}
+    </section>
+  );
+}
+
+/** The outcome and the role, before any long reading. */
+export function CaseSummary({ slug, facts }: { slug: string; facts: { label: string; value: string }[] }) {
+  const project = projects.find((entry) => entry.slug === slug)!;
+  return (
+    <dl className="case-summary">
+      <div><dt>Result</dt><dd>{project.result}</dd></div>
+      {facts.map(({ label, value }) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+    </dl>
+  );
+}
+
+// These appear in the summary under the title.
+const SUMMARY_KEYS = ['ROLE', 'TIMEFRAME'];
+const sentenceCase = (key: string) => key.charAt(0) + key.slice(1).toLowerCase();
 
 export function ProjectLayout({
   slug,
@@ -65,7 +108,11 @@ export function ProjectLayout({
   challenges,
   cover,
   primaryFigure,
+  journey,
   model,
+  after,
+  evidenceTitle = 'Process and evidence',
+  action,
   reinforced,
   slots,
   photos = [],
@@ -75,29 +122,38 @@ export function ProjectLayout({
   const gallery = cover ? photos : photos.slice(1);
   const splitCover = cover?.layout;
   const coverClass = splitCover ? `case-cover-${splitCover}` : 'case-cover-wide';
+  const summary = metadata.filter(({ key }) => SUMMARY_KEYS.includes(key));
+  const details = metadata.filter(({ key }) => key !== 'TOOLS' && !SUMMARY_KEYS.includes(key));
   const leadFigure = primaryFigure && (
     <TechnicalFigure label={primaryFigure.label} caption={primaryFigure.caption}>
       {primaryFigure.content}
     </TechnicalFigure>
   );
 
+  const intro = {
+    title,
+    eyebrow: (
+      <Link href="/projects" className="site-text-link">
+        <ArrowLeft size={16} aria-hidden="true" /> All projects
+      </Link>
+    ),
+    description: subtitle,
+    children: action && <div className="site-actions">{action}</div>,
+    aside: <CaseSummary slug={slug} facts={summary.map(({ key, value }) => ({ label: sentenceCase(key), value }))} />,
+  };
+  const { stat } = projects.find((entry) => entry.slug === slug)!;
+
   return (
     <article className="site-stack">
-      <div className="case-heading">
-        <PageIntro
-          title={title}
-          eyebrow={
-            <Link href="/projects" className="site-text-link">
-              <ArrowLeft size={16} aria-hidden="true" /> All projects
-            </Link>
-          }
-          description={subtitle}
-        />
+      {journey
+        ? <journey.Model intro={<IntroParts {...intro} />} titleId="model-title" title={<h2 id="model-title" className="site-heading">{journey.title}</h2>} />
+        : <PageIntro {...intro} />}
+      {journey && <Tread />}
 
         <div className={splitCover ? 'site-split case-lead case-lead-split' : 'case-lead'}>
           {cover && (
             <figure className={`site-figure case-cover ${coverClass}`}>
-              <img {...cover.image} fetchPriority="high" decoding="async" />
+              <img {...cover.image} fetchPriority={journey ? undefined : 'high'} loading={journey ? 'lazy' : undefined} decoding="async" />
               <figcaption>{cover.caption}</figcaption>
             </figure>
           )}
@@ -115,19 +171,21 @@ export function ProjectLayout({
           <section className="site-prose case-overview">
             <h2 className="site-heading">Overview</h2>
             <p className="site-copy">{brief}</p>
+            {objective && <p className="site-copy"><strong>The goal.</strong> {objective}</p>}
             {splitCover && leadFigure}
           </section>
         </div>
-      </div>
 
-      {model}
+      {model && <CaseSection {...model} />}
 
       <div className="site-section case-body">
         <div className="case-evidence">
-          {objective && (
+          {challenges && challenges.length > 0 && (
             <section>
-              <h2 className="site-heading">Objective</h2>
-              <p className="site-copy">{objective}</p>
+              <h2 className="site-heading">Key challenges</h2>
+              <ul className="site-bullets site-copy">
+                {challenges.map((item) => <li key={item}>{item}</li>)}
+              </ul>
             </section>
           )}
           {workedOn && workedOn.length > 0 && (
@@ -138,34 +196,21 @@ export function ProjectLayout({
               </ul>
             </section>
           )}
-          {challenges && challenges.length > 0 && (
-            <section>
-              <h2 className="site-heading">Key challenges</h2>
-              <ul className="site-bullets site-copy">
-                {challenges.map((item) => <li key={item}>{item}</li>)}
-              </ul>
-            </section>
-          )}
-          <section>
-            <h2 className="site-heading">Results</h2>
-            <p className="site-copy case-result">{reinforced}</p>
-          </section>
           {slots && (
             <section>
-              <h2 className="site-heading">Process and evidence</h2>
+              <h2 className="site-heading">{evidenceTitle}</h2>
               <div className="case-evidence site-copy">{slots}</div>
             </section>
           )}
         </div>
 
         <aside className="case-aside" aria-label="Project details and resources">
-          <section>
-            <h2 className="site-entry-title">Project details</h2>
-            <FactList items={metadata.filter(({ key }) => key !== 'TOOLS').map(({ key, value }) => ({
-              label: key.charAt(0) + key.slice(1).toLowerCase(),
-              value,
-            }))} />
-          </section>
+          {details.length > 0 && (
+            <section>
+              <h2 className="site-entry-title">Project details</h2>
+              <FactList items={details.map(({ key, value }) => ({ label: sentenceCase(key), value }))} />
+            </section>
+          )}
           <section>
             <h2 className="site-entry-title">Tools and methods</h2>
             <p className="site-copy">{approach.join(', ')}</p>
@@ -187,6 +232,16 @@ export function ProjectLayout({
         </aside>
       </div>
 
+      <section className="site-night case-results">
+        <h2 className="site-heading">Results</h2>
+        <div>
+          <p className="case-result">{reinforced}</p>
+          {stat && <Stat {...stat} />}
+        </div>
+      </section>
+
+      {after}
+
       {gallery.length > 0 && (
         <section className="site-section site-prose" aria-label="Project gallery">
           <h2 className="site-heading">Gallery</h2>
@@ -203,6 +258,7 @@ export function ProjectLayout({
         </section>
       )}
 
+      <Tread back />
       <ProjectNavigation slug={slug} />
     </article>
   );
@@ -215,28 +271,31 @@ export function ProjectNavigation({ slug }: { slug: string }) {
       <nav aria-label="Adjacent projects" className="site-section case-next">
         <Link href={prev.href} data-testid="nav-prev">
           <span className="site-kicker"><ArrowLeft size={16} aria-hidden="true" /> Previous project</span>
-          <strong>{prev.title}</strong>
+          <strong>{shortTitle(prev)}</strong>
         </Link>
         <Link href={next.href} data-testid="nav-next">
           <span className="site-kicker">Next project <ArrowRight size={16} aria-hidden="true" /></span>
-          <strong>{next.title}</strong>
+          <strong>{shortTitle(next)}</strong>
         </Link>
       </nav>
-      <nav aria-label="Project navigation">
-        <ul className="project-index-links">
-          {projects.map((project) => (
-            <li key={project.slug}>
-              <Link
-                className="site-text-link"
-                href={project.href}
-                aria-current={project.slug === slug ? 'page' : undefined}
-              >
-                {project.title.split(' · ')[0]}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      <details className="site-disclosure case-index">
+        <summary>All projects</summary>
+        <nav aria-label="Project navigation">
+          <ul className="project-index-links">
+            {projects.map((project) => (
+              <li key={project.slug}>
+                <Link
+                  className="site-text-link"
+                  href={project.href}
+                  aria-current={project.slug === slug ? 'page' : undefined}
+                >
+                  {shortTitle(project)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </details>
     </>
   );
 }

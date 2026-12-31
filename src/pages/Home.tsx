@@ -2,152 +2,137 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Link } from 'wouter';
 import { ResumeAction } from '@/components/ui/ResumeAction';
 import { SkillGraph } from '@/components/ui/SkillGraph';
-import { RoverModel, WeldModel } from '@/components/ProjectModels';
-import { EMAIL } from '@/config/contact';
-import { roverFieldPhoto, spiritBuggiesPhoto } from '@/config/featured-media';
-import { projects } from '@/config/projects';
+import { RoverJourney } from '@/components/RoverJourney';
+import { Tread } from '@/components/Tread';
+import { Stat } from '@/components/ui/Stat';
+import { WeldModel } from '@/components/ProjectModels';
+import { roverFieldPhotoSmall, spiritBuggiesPhoto } from '@/config/featured-media';
+import { projects, shortTitle } from '@/config/projects';
 import { useSEO } from '@/hooks/use-seo';
 import './Home.css';
 
-const paths = Object.fromEntries(projects.map(({ slug, href }) => [slug, href]));
+const bySlug = Object.fromEntries(projects.map((project) => [project.slug, project]));
 const selectedProjects = ['moon-ranger', 'rethink-the-rink', 'first-global-uae', 'skyryder', 'flight-simulator', 'halcon']
   .flatMap((slug) => projects.filter((project) => project.slug === slug));
 
 function CaseStudyLink({ slug, name }: { slug: string; name: string }) {
   return (
-    <Link className="site-text-link" href={paths[slug]} aria-label={`Read the ${name} case study`}>
+    <Link className="site-text-link" href={bySlug[slug].href} aria-label={`Read the ${name} case study`}>
       Read the case study <ArrowRight size={17} aria-hidden="true" />
     </Link>
   );
 }
 
-function ProjectResult({ value, children }: { value: string; children: string }) {
+function ChapterTitle({ number, id, kicker, children }: { number: string; id: string; kicker?: string; children: string }) {
   return (
-    <dl className="home-result">
-      <dt>{children}</dt>
-      <dd>{value}</dd>
-    </dl>
+    <header className="chapter-title">
+      <p className="chapter-number" aria-hidden="true">{number}</p>
+      <div>
+        {kicker && <p className="site-kicker">{kicker}</p>}
+        <h2 id={id}>{children}</h2>
+      </div>
+    </header>
   );
 }
 
 export default function Home() {
-  useSEO('Vian Garg | ECE + Robotics', 'Portfolio of Vian Garg, an ECE student with a Robotics minor working across robotics, automation, controls, autonomous systems, and embedded perception.');
+  useSEO('/');
 
   return (
     <div className="portfolio-home">
-      <header className="home-intro">
-        <div>
-          <p className="site-kicker">Carnegie Mellon University · ECE + Robotics</p>
-          <h1>Vian Garg</h1>
+      <RoverJourney
+        intro={(
+          <>
+            <p className="site-kicker page-eyebrow">Carnegie Mellon University · ECE + Robotics</p>
+            <h1><span>Vian</span> <span>Garg</span></h1>
+            <div className="page-copy">
+              <p>I build and test robotic systems, from lunar rover tracks to industrial welding cells.</p>
+              <div className="site-actions">
+                <Link href="/projects" className="site-button">
+                  View projects <ArrowRight size={17} aria-hidden="true" />
+                </Link>
+                <ResumeAction mode="view">
+                  {(openResume) => (
+                    <button type="button" className="site-text-link" onClick={openResume}>
+                      Résumé <ArrowUpRight size={16} aria-hidden="true" />
+                    </button>
+                  )}
+                </ResumeAction>
+              </div>
+            </div>
+          </>
+        )}
+        title={<ChapterTitle number="01" id="home-rover-title" kicker="NASA Lunabotics">Moon Miners</ChapterTitle>}
+        titleId="home-rover-title"
+      >
+        <div className="home-chapter-copy">
+          <p>This year’s rover drives on two printed tracks, each with its own motor. We followed the test platform with a Leica total station to see how it moves.</p>
+          <Stat value="11" label="Test runs traced from 893 Leica observations" />
+          <CaseStudyLink slug="moon-miners" name="Moon Miners" />
         </div>
-        <div className="home-intro-copy">
-          <p>I build and test robotic systems, from lunar rover tracks to industrial welding cells.</p>
-          <div className="site-actions">
-            <Link href="/projects" className="site-button">
-              View projects <ArrowRight size={17} aria-hidden="true" />
-            </Link>
-            <ResumeAction mode="view">
-              {(openResume) => (
-                <button type="button" className="site-text-link" onClick={openResume}>
-                  Résumé <ArrowUpRight size={16} aria-hidden="true" />
-                </button>
-              )}
-            </ResumeAction>
+        <div className="home-last-year">
+          <figure className="home-figure">
+            <img {...roverFieldPhotoSmall} loading="lazy" decoding="async" />
+            <figcaption>Last year’s excavation rover on its metal tracks during an outdoor mobility test.</figcaption>
+          </figure>
+          <div>
+            <h3 className="site-entry-title">Last year’s metal track</h3>
+            <p>{bySlug['moon-miners'].contribution}</p>
+            <Stat {...bySlug['moon-miners'].stat!} />
           </div>
         </div>
-      </header>
+      </RoverJourney>
 
-      <RoverModel />
+      <Tread />
 
-      <section aria-label="Featured projects" className="home-featured">
-        <article className="home-rover" aria-labelledby="home-rover-title">
-          <figure className="home-figure home-rover-figure">
-            <img
-              {...roverFieldPhoto}
-              fetchPriority="high"
-            />
-            <figcaption>Moon Miners excavation rover during an outdoor mobility test.</figcaption>
-          </figure>
-          <div className="home-rover-copy">
-            <div>
-              <p className="site-kicker">NASA Lunabotics</p>
-              <h2 id="home-rover-title">Moon Miners</h2>
-            </div>
-            <div className="home-project-summary">
-              <p>I designed and fabricated a metal track system and measured how the rover moved under load across 13 field trials.</p>
-              <CaseStudyLink slug="moon-miners" name="Moon Miners" />
-            </div>
-            <ProjectResult value="1.55">Drawbar pull ratio on BP‑1 lunar simulant</ProjectResult>
-          </div>
-        </article>
-
-        <article aria-labelledby="home-emit-title">
-          <WeldModel />
-          <div className="home-rover-copy">
-            <div>
-              <p className="site-kicker">Industrial robotic welding</p>
-              <h2 id="home-emit-title">EMIT Lab</h2>
-            </div>
-            <div className="home-project-summary">
-              <p>I built software that turns detected weld paths into robot motion and records what the robot and welder do during an experiment.</p>
-              <CaseStudyLink slug="emit-lab" name="EMIT Lab" />
-            </div>
-            <ProjectResult value="296">Offline tests for robot and welder control tooling</ProjectResult>
-          </div>
-        </article>
-
-        <article className="home-spirit home-project-section" aria-labelledby="home-spirit-title">
-          <figure className="home-figure home-spirit-photo">
-            <img
-              {...spiritBuggiesPhoto}
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption>SPIRIT buggies at RaceDay 2026.</figcaption>
-          </figure>
-          <div className="home-project-copy">
-            <p className="site-kicker">Composite fabrication · CMU Buggy</p>
-            <h2 id="home-spirit-title">SPIRIT Buggy</h2>
-            <p>I led the composite build, designed the steering assembly, and instrumented the team’s heating box to study warmup behavior.</p>
-            <ProjectResult value="5 s">Faster team race time</ProjectResult>
-            <CaseStudyLink slug="spirit-buggy" name="SPIRIT Buggy" />
-          </div>
-        </article>
+      <section className="home-chapter site-night" aria-labelledby="home-emit-title">
+        <ChapterTitle number="02" id="home-emit-title" kicker="Industrial robotic welding">EMIT Lab</ChapterTitle>
+        <WeldModel />
+        <div className="home-chapter-copy">
+          <p>{bySlug['emit-lab'].contribution}</p>
+          <Stat {...bySlug['emit-lab'].stat!} />
+          <CaseStudyLink slug="emit-lab" name="EMIT Lab" />
+        </div>
       </section>
 
-      <section className="home-more home-project-section" aria-labelledby="home-more-title">
-        <h2 id="home-more-title">Selected work</h2>
+      <section className="home-chapter" aria-labelledby="home-spirit-title">
+        <ChapterTitle number="03" id="home-spirit-title" kicker="Composite fabrication · CMU Buggy">SPIRIT Buggy</ChapterTitle>
+        <figure className="home-figure home-spirit-photo">
+          <img {...spiritBuggiesPhoto} loading="lazy" decoding="async" />
+          <figcaption>SPIRIT buggies at RaceDay 2026.</figcaption>
+        </figure>
+        <div className="home-chapter-copy">
+          <p>{bySlug['spirit-buggy'].contribution}</p>
+          <Stat {...bySlug['spirit-buggy'].stat!} />
+          <CaseStudyLink slug="spirit-buggy" name="SPIRIT Buggy" />
+        </div>
+      </section>
+
+      <Tread back />
+
+      <section className="home-chapter home-more" aria-labelledby="home-more-title">
+        <ChapterTitle number="04" id="home-more-title">Selected work</ChapterTitle>
         <ul>
           {selectedProjects.map((project) => (
             <li key={project.id}>
               <Link href={project.href}>
                 <img src={project.photo?.src} srcSet={project.photo?.srcSet} sizes="(min-width: 1000px) 33vw, 50vw" alt="" width={640} height={480} loading="lazy" decoding="async" />
-                <strong>{project.title}</strong>
+                <strong>{shortTitle(project)}</strong>
                 <span className="site-note">{project.result}</span>
               </Link>
             </li>
           ))}
         </ul>
+        <Link className="site-text-link" href="/projects">See all {projects.length} projects <ArrowRight size={17} aria-hidden="true" /></Link>
       </section>
 
-      <section className="home-skills home-project-section" aria-labelledby="home-skills-title">
-        <div>
-          <h2 id="home-skills-title">Skill graph</h2>
-          <p>Select a skill to see where I used it.</p>
-        </div>
+      <Tread />
+
+      <section className="home-chapter home-skills" aria-labelledby="home-skills-title">
+        <ChapterTitle number="05" id="home-skills-title">Skill graph</ChapterTitle>
+        <p>Select a skill to see where I used it.</p>
         <div className="home-skill-panel">
           <SkillGraph />
-        </div>
-      </section>
-
-      <section className="home-about home-project-section" aria-labelledby="home-about-title">
-        <div>
-          <h2 id="home-about-title">About me</h2>
-          <p>I’m looking for internships in robotics, embedded systems, controls, and hardware software integration.</p>
-        </div>
-        <div className="site-actions">
-          <Link className="site-text-link" href="/about">More about me <ArrowRight size={17} aria-hidden="true" /></Link>
-          <a className="site-text-link" href={`mailto:${EMAIL}`}>Get in touch <ArrowUpRight size={16} aria-hidden="true" /></a>
         </div>
       </section>
     </div>

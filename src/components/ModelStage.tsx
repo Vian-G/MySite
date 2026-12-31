@@ -3,6 +3,9 @@ import { usePrefersReducedMotion } from '@/hooks/use-reduced-motion';
 import type { ModelFactory, ModelValues, Stage } from '@/lib/models/stage';
 import { hasFastWebGL } from '@/lib/webgl';
 import './ModelStage.css';
+import './PartList.css';
+
+type ModelStatus = 'loading' | 'ready' | 'still';
 
 interface ModelStageProps {
   /** Names the region for assistive technology. */
@@ -11,9 +14,11 @@ interface ModelStageProps {
   poster: string;
   load: () => Promise<ModelFactory>;
   values: ModelValues;
-  caption: ReactNode;
+  caption?: ReactNode;
   /** Shown only while the live model is running. */
   children: ReactNode;
+  /** Notes under the figure. These can also appear beside the still image. */
+  details?: (status: ModelStatus) => ReactNode;
   size?: 'wide' | 'tall';
   drag?: boolean;
   /** Large and without a panel background. Its still image loads first. */
@@ -23,8 +28,18 @@ interface ModelStageProps {
   stageProps?: HTMLAttributes<HTMLDivElement>;
 }
 
+/** Resolves once the page has not scrolled for a moment. Building a model takes long enough to interrupt a scroll. */
+function scrollPause() {
+  return new Promise<void>((resolve) => {
+    const done = () => { window.removeEventListener('scroll', again); resolve(); };
+    let timer = setTimeout(done, 200);
+    const again = () => { clearTimeout(timer); timer = setTimeout(done, 200); };
+    window.addEventListener('scroll', again, { passive: true });
+  });
+}
+
 /** Shows a still image, then swaps in a live 3D model when it scrolls near and the device can draw it. */
-export function ModelStage({ name, description, poster, load, values, caption, children, size = 'wide', drag = true, hero = false, night = false, stageProps }: ModelStageProps) {
+export function ModelStage({ name, description, poster, load, values, caption, children, details, size = 'wide', drag = true, hero = false, night = false, stageProps }: ModelStageProps) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const overlay = useRef<HTMLDivElement>(null);
   const output = useRef<HTMLOutputElement>(null);
@@ -32,7 +47,7 @@ export function ModelStage({ name, description, poster, load, values, caption, c
   const pointer = useRef<{ id: number; x: number; y: number } | null>(null);
   const current = useRef(values);
   const loader = useRef(load);
-  const [status, setStatus] = useState<'loading' | 'ready' | 'still'>('loading');
+  const [status, setStatus] = useState<ModelStatus>('loading');
   const reducedMotion = usePrefersReducedMotion();
   const ready = status === 'ready';
 
@@ -48,6 +63,7 @@ export function ModelStage({ name, description, poster, load, values, caption, c
       if (!hasFastWebGL()) { setStatus('still'); return; }
       try {
         const [{ createStage }, create] = await Promise.all([import('@/lib/models/stage'), loader.current()]);
+        await scrollPause();
         if (cancelled) return;
         stage.current = createStage(create, {
           canvas: element,
@@ -92,7 +108,7 @@ export function ModelStage({ name, description, poster, load, values, caption, c
   return (
     <section className="model" aria-label={name} data-status={status} data-size={size} data-hero={hero || undefined} data-night={night || undefined}>
       <div className="model-stage" {...(ready ? stageProps : undefined)}>
-        <img className="model-poster" src={poster} alt="" loading={hero ? 'eager' : 'lazy'} fetchPriority={hero ? 'high' : undefined} decoding="async" />
+        <img className="model-poster" src={poster} alt="" loading="lazy" decoding="async" />
         <canvas
           ref={canvas}
           role="img"
@@ -121,6 +137,7 @@ export function ModelStage({ name, description, poster, load, values, caption, c
         </div>
         <output ref={output} className="model-readout" aria-live="off" />
       </div>
+      {details?.(status)}
       <p className="site-note">{caption} {ready && drag && 'Drag to turn it.'}</p>
     </section>
   );

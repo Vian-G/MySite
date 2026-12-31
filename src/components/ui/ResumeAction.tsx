@@ -39,7 +39,7 @@ export function ResumeAction({ mode, children }: ResumeActionProps) {
   const handleClick = useCallback(
     (event: React.MouseEvent) => {
       event.preventDefault();
-      if (isVerified) {
+      if (isVerified()) {
         performResumeAction(mode);
       } else {
         trigger.current = event.currentTarget instanceof HTMLElement ? event.currentTarget : null;

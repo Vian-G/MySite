@@ -58,7 +58,7 @@ const connections = skills.flatMap((skill, skillIndex) =>
   }),
 );
 
-const nodeStyle = 'flex min-h-11 w-full items-center rounded-sm border px-2 py-2 text-left text-xs leading-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:px-3 sm:text-sm';
+const nodeStyle = 'flex min-h-11 w-full items-center rounded-sm border px-2 py-2 text-left text-[0.8125rem] leading-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:px-3 sm:text-sm';
 const selectedStyle = 'border-primary bg-primary/10 font-semibold text-foreground';
 const idleStyle = 'border-border bg-card text-foreground hover:border-primary/60';
 
@@ -69,8 +69,8 @@ export function SkillGraph() {
   return (
     <div className="space-y-5">
       <div className="grid grid-cols-[minmax(0,1fr)_clamp(1.25rem,8vw,4rem)_minmax(0,1fr)] gap-y-2">
-        <span className="font-mono text-xs text-muted-foreground">Skills</span>
-        <span className="col-start-3 font-mono text-xs text-muted-foreground">Projects</span>
+        <span className="text-sm text-muted-foreground">Skills</span>
+        <span className="col-start-3 text-sm text-muted-foreground">Projects</span>
 
         <div role="group" aria-label="Skills" className="grid auto-rows-fr">
           {skills.map((skill, index) => (

@@ -32,3 +32,8 @@ declare module '*.png?format=webp&quality=90' {
   const src: string;
   export default src;
 }
+
+declare module '*&as=metadata:src;width;height' {
+  const image: { src: string; width: number; height: number };
+  export default image;
+}

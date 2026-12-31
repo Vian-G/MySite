@@ -1,21 +1,24 @@
 import { ArrowRight, ArrowUpRight, Download } from 'lucide-react';
 import { Link } from 'wouter';
 import { PageIntro } from '@/components/layout/PageIntro';
+import { Tread } from '@/components/Tread';
 import { ResumeAction } from '@/components/ui/ResumeAction';
 import { EMAIL } from '@/config/contact';
 import { useSEO } from '@/hooks/use-seo';
 
 export default function Resume() {
-  useSEO('Résumé | Vian Garg', 'Download the current résumé for a concise overview of education, technical experience, and projects.');
+  useSEO('/resume');
 
   return (
     <div className="site-stack">
       <PageIntro title="Résumé" description="Education, technical experience, and selected engineering projects." />
 
-      <section className="site-section site-split" aria-labelledby="resume-actions-title">
+      <Tread />
+
+      <section className="site-split" aria-labelledby="resume-actions-title">
         <div className="site-prose">
           <h2 className="site-heading" id="resume-actions-title">View or download</h2>
-          <p className="site-copy">A brief human check opens the PDF.</p>
+          <p className="site-copy">Hold a button for about a second to show you’re human, and the PDF opens. You only need to do it once per visit.</p>
         </div>
         <div className="site-actions resume-actions">
           <ResumeAction mode="view">

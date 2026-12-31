@@ -10,6 +10,6 @@
     <g stroke="#b8422d" stroke-width="2" fill="none" marker-end="url(#arrow)"><path d="M258 214h40"/><path d="M500 214h40"/><path d="M400 332v-56"/></g>
     <g font-size="22" font-weight="700"><text x="68" y="195">MATLAB UI</text><text x="320" y="195">C++ gateway</text><text x="562" y="195">Yaskawa / ESAB</text><text x="68" y="372">Simulation + session logging</text></g>
     <g font-size="17" fill="#5b594f"><text x="68" y="226">Review jobs</text><text x="68" y="251">Prepare experiments</text><text x="320" y="226">YMConnect API</text><text x="320" y="251">Controller interface</text><text x="562" y="226">Robot-job workflows</text><text x="562" y="251">Welding integration</text><text x="68" y="405">Offline tests · explicit live actions · recorded experiment history</text></g>
-    <text x="48" y="473" font-size="13" letter-spacing="1.5" fill="#5b594f">CONCEPTUAL SOFTWARE FLOW / LIVE ACCEPTANCE PENDING</text>
+    <text x="48" y="473" font-size="13" letter-spacing="1.5" fill="#5b594f">CONCEPTUAL SOFTWARE FLOW</text>
   </g>
 </svg>

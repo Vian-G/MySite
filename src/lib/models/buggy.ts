@@ -207,7 +207,7 @@ export const createBuggy: ModelFactory = (stage) => {
   }
   add(box(1.75, 0.14, 0.26), stage.metal, fork).position.set(0, 0.06, -1.3);
 
-  let peel = 0, steer = 0, rolling = 0;
+  let peel = 0, steer = 0, rolling = 0, slide = 0;
   return {
     view: { width: 21.5, height: 11.6, center: 4.8, yaw: 1.12, pitch: 0.2 },
     labels: [
@@ -225,6 +225,9 @@ export const createBuggy: ModelFactory = (stage) => {
       fork.rotation.y = steer;
       const roll = Boolean(values.rolling) && !still;
       if (roll) rolling += dt * 3.4;
+      // The wheels also cover the ground the buggy crosses as it arrives.
+      rolling += (stage.slide() - slide) / 0.9;
+      slide = stage.slide();
       [front, ...rear].forEach((group) => { group.rotation.x = rolling; });
       stage.readout(`Steering ${Math.round((steer * 180) / Math.PI)}°`);
       return roll || peel !== wanted || steer !== angle;

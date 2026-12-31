@@ -1,5 +1,7 @@
 import roverWide from '@/assets/projects/moon-miners-field-test.jpg?format=webp&w=1920&quality=70';
 import roverSizes from '@/assets/projects/moon-miners-field-test.jpg?format=webp&w=640;960;1280&quality=82&as=srcset';
+import platformWide from '@/assets/projects/moon-miners-tracking-setup.jpg?format=webp&w=1920&quality=70';
+import platformSizes from '@/assets/projects/moon-miners-tracking-setup.jpg?format=webp&w=640;960;1280&quality=82&as=srcset';
 import weldPhoto from '@/assets/projects/emit-weld-closeup.jpg?format=webp&w=840&quality=82';
 import weldPlot from '@/assets/projects/emit-weld-telemetry.png?format=webp&quality=90';
 import buggiesPhoto from '@/assets/projects/spirit-buggy.jpg?format=webp&w=1280&quality=82';
@@ -14,6 +16,19 @@ export const roverFieldPhoto = {
   width: 2000,
   height: 1500,
 };
+
+/** The weighted platform that carries this year's printed tracks. */
+export const platformPhoto = {
+  src: platformWide,
+  srcSet: `${platformSizes}, ${platformWide} 1920w`,
+  sizes: roverFieldPhoto.sizes,
+  alt: 'Tracked test platform on printed tracks, carrying weight plates and a survey prism, on lunar simulant',
+  width: 4032,
+  height: 3024,
+};
+
+/** Half width, for the case study and the archive. */
+export const roverFieldPhotoSmall = { ...roverFieldPhoto, sizes: '(min-width: 700px) 50vw, calc(100vw - 40px)' };
 
 export const weldingArcPhoto = {
   src: weldPhoto,

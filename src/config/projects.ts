@@ -46,6 +46,10 @@ export type Project = {
   summary: string;
   tools: string;
   facts: string[];
+  /** One sentence on my own part of the work, for featured projects. */
+  contribution?: string;
+  /** The headline number, shown large. */
+  stat?: { value: string; label: string };
   /** When true, this project is surfaced in featured contexts (e.g. homepage highlights). */
   featured?: boolean;
 };
@@ -60,6 +64,7 @@ export const projects: Project[] = [
     problem: 'Developing a high payload autonomous lunar excavation rover for competition.',
     stack: ['Onshape', 'ROS 2 / Nav2', 'ESP32', 'Python'],
     result: 'Designed and fabricated a metal track system achieving a drawbar pull ratio of 1.55 on BP‑1 simulant.',
+    stat: { value: '1.55', label: 'Drawbar pull ratio of last year’s metal track on BP‑1 lunar simulant' },
     href: '/projects/moon-miners',
     photo: { src: diggingPhoto },
     imageAlt: 'Moon Miners rover throwing up dust as its conveyor digs in the test arena',
@@ -72,6 +77,7 @@ export const projects: Project[] = [
       '71 passing teleoperation software tests',
       'Team earned NASA Lunabotics autonomy points and the Caterpillar First Steps Award',
     ],
+    contribution: 'I designed and fabricated a metal track system and measured how the rover moved under load across 13 field trials.',
     featured: true,
   },
   {
@@ -82,6 +88,7 @@ export const projects: Project[] = [
     problem: 'Connecting perception, robot motion, and welding telemetry in a testable industrial workflow.',
     stack: ['UR10e', 'MATLAB / C++', 'YMConnect', 'ESAB'],
     result: 'Validated robot and welder control behavior with 296 offline tests.',
+    stat: { value: '296', label: 'Offline software tests for robot and welder control' },
     href: '/projects/emit-lab',
     photo: { src: weldClose },
     imageAlt: '3D model of a robot torch throwing sparks while it stacks weld beads into a twisted square tower',
@@ -92,6 +99,7 @@ export const projects: Project[] = [
       'Automated physical wire feed and travel speed sweeps and aligned robot and welder logs',
       '296 offline tests for command readback, stop, and fault handling',
     ],
+    contribution: 'I built software that turns detected weld paths into robot motion and records what the robot and welder do during an experiment.',
     featured: true,
   },
   {
@@ -102,6 +110,7 @@ export const projects: Project[] = [
     problem: "SPIRIT's first new carbon fiber buggy design in more than 15 years.",
     stack: ['SolidWorks', 'Composites', 'Python', 'Instrumentation'],
     result: 'The team improved its race time by 5 seconds, approximately 3 percent.',
+    stat: { value: '5 s', label: 'Faster team race time' },
     href: '/projects/spirit-buggy',
     photo: spiritBuggiesPhoto,
     imageAlt: spiritBuggiesPhoto.alt,
@@ -114,6 +123,7 @@ export const projects: Project[] = [
       '16 hardware free thermal controller regression tests',
       '5 second team race time improvement, about 3 percent',
     ],
+    contribution: 'I led the composite build, designed the steering assembly, and instrumented the team’s heating box to study warmup behavior.',
     featured: true,
   },
   {
@@ -162,6 +172,7 @@ export const projects: Project[] = [
     problem: "Led the UAE's 22 member national team at FIRST Global 2024 in Athens, Greece.",
     stack: ['Mechanical Design', 'Team Leadership', 'Cascade Lift Mechanisms', 'Omni Wheel Drivetrains'],
     result: 'Team UAE placed second among 193 countries and scored a record 172 points.',
+    stat: { value: '2nd', label: 'Among 193 countries at FIRST Global 2024' },
     href: '/projects/first-global-uae',
     photo: { src: firstGlobalUaePhoto },
     imageAlt: 'The UAE flag raised above a packed stadium at FIRST Global',
@@ -201,6 +212,7 @@ export const projects: Project[] = [
     problem: 'Run an interactive 3D flight simulation on low spec systems with 4 GB RAM.',
     stack: ['Python', 'Ursina', '6 DOF Dynamics', 'State Space Modeling'],
     result: 'Won the $1,000 AppLovin prize at TartanHacks and reduced load time by 8.37 seconds.',
+    stat: { value: '8.37 s', label: 'Shorter load time' },
     href: '/projects/flight-simulator',
     photo: { src: flightBank },
     imageAlt: 'A small plane banking toward a ring in the browser version of the flight simulator',
@@ -216,6 +228,7 @@ export const projects: Project[] = [
     problem: 'Exploring aerodynamic behavior and stability through engineering analysis and simulation.',
     stack: ['ANSYS Fluent', 'XFLR5', 'Python', 'Simulation'],
     result: 'The NEAT controller reached 93% accuracy in a Pygame simulation with 500 hits.',
+    stat: { value: '93%', label: 'Accuracy of the NEAT controller in a Pygame simulation with 500 hits' },
     href: '/projects/halcon',
     photo: { src: halconWake },
     imageAlt: 'Ansys Fluent wake plots for a model rocket at four angles of attack, from 0° to 45°',
@@ -236,7 +249,7 @@ export const projects: Project[] = [
     role: 'Personal project',
     problem: 'Update a slideshow from an Immich album while keeping a working collection available.',
     stack: ['Immich', 'Raspberry Pi OS', 'SSH', 'SHA-256'],
-    result: 'Receiver installed and tested in isolation. Album monitoring and sender integration are pending.',
+    result: 'Receiver installed and tested.',
     href: '/projects/surface-frame',
     photo: cardImage(surfacePhoto, surfaceSrcSet),
     imageAlt: 'Surface RT on a side table displaying a waterfront skyline beside a glowing lamp',
@@ -248,6 +261,9 @@ export const projects: Project[] = [
     ],
   },
 ];
+
+/** The name without its context, such as “EMIT Lab”. */
+export const shortTitle = ({ title }: Project) => title.split(' · ')[0];
 
 /**
  * Returns the previous and next projects relative to the given slug,

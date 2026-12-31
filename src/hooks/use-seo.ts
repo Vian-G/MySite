@@ -1,14 +1,19 @@
 import { useEffect } from 'react';
+import { cardUrl, NOT_FOUND, pages, shareUrl } from '@/config/pages';
 
-export function useSEO(title: string, description: string) {
+/** Sets the title and preview tags for a path listed in `config/pages.ts`. */
+export function useSEO(path?: string) {
   useEffect(() => {
-    document.title = title;
-    for (const selector of ['meta[property="og:title"]', 'meta[name="twitter:title"]']) {
-      document.querySelector<HTMLMetaElement>(selector)!.content = title;
-    }
-    for (const selector of ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]']) {
-      document.querySelector<HTMLMetaElement>(selector)!.content = description;
-    }
-    document.querySelector<HTMLMetaElement>('meta[property="og:url"]')!.content = window.location.href;
-  }, [title, description]);
+    const page = pages.find((entry) => entry.path === path) ?? NOT_FOUND;
+    const set = (content: string, ...names: string[]) => {
+      for (const name of names) {
+        document.querySelector<HTMLMetaElement>(`meta[property="${name}"], meta[name="${name}"]`)!.content = content;
+      }
+    };
+    document.title = page.title;
+    set(page.title, 'og:title', 'twitter:title', 'og:image:alt', 'twitter:image:alt');
+    set(page.description, 'description', 'og:description', 'twitter:description');
+    set(cardUrl(page.card), 'og:image', 'twitter:image');
+    set(shareUrl(page.path), 'og:url');
+  }, [path]);
 }

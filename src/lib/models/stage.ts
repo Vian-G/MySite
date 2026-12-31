@@ -1,9 +1,10 @@
 import {
   ACESFilmicToneMapping, BoxGeometry, Color, CylinderGeometry, DirectionalLight, ExtrudeGeometry, Group,
-  HemisphereLight, InstancedMesh, LineSegments, Mesh, MeshStandardMaterial, PCFShadowMap, PerspectiveCamera,
+  HemisphereLight, InstancedMesh, LineSegments, Matrix4, Mesh, MeshStandardMaterial, PCFShadowMap, PerspectiveCamera,
   PlaneGeometry, PMREMGenerator, Points, Scene, Sprite, ShadowMaterial, Shape, Vector3, WebGLRenderer,
   type BufferGeometry, type Material, type Object3D, type Texture,
 } from 'three';
+import { mix, ramp, type JourneySceneFactory } from '@/lib/journey';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
 export type ModelValues = Record<string, number | boolean | string>;
@@ -24,7 +25,7 @@ export interface ModelScene {
   };
   /** Strength of the sunlight and of the room reflections. */
   light?: { sun: number; environment: number };
-  labels?: { text: string; at: Object3D; when?: () => boolean }[];
+  labels?: { text: string; at: Object3D; when?: () => boolean; number?: number; selected?: () => boolean }[];
   /** Replaces the default orbit camera. */
   moveCamera?(camera: PerspectiveCamera): void;
 }
@@ -46,6 +47,8 @@ export interface StageTools {
   many(geometry: BufferGeometry, material: Material, count: number, parent?: Object3D): InstancedMesh;
   readout(text: string): void;
   reducedMotion(): boolean;
+  /** How far right of its place the model still is while it arrives, in world units. Turns wheels at the right speed. */
+  slide(): number;
 }
 
 export interface Stage {
@@ -53,6 +56,8 @@ export interface Stage {
   setReducedMotion(reduced: boolean): void;
   setVisible(visible: boolean): void;
   turn(yaw: number, pitch?: number): void;
+  /** Fits the model into a box. `lock` skips the easing. */
+  place(box: StageBox, lock?: boolean): void;
   dispose(): void;
 }
 
@@ -86,12 +91,21 @@ interface StageOptions {
   reduced: boolean;
   onReady(): void;
   onSlow(): void;
+  /** Lets `place` move the picture around a canvas that covers the window. */
+  travels?: boolean;
+  /** Slide in from the side. */
+  enter?: boolean;
+  /** The side it comes from. A vehicle has to arrive nose first. */
+  from?: 'left' | 'right';
 }
 
+/** A box on the canvas, in pixels from its corner. */
+export interface StageBox { x: number; y: number; width: number; height: number; turn: number }
+
 export function createStage(create: ModelFactory, options: StageOptions): Stage {
-  const { canvas, overlay, output } = options;
+  const { canvas, overlay, output, travels = false } = options;
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, failIfMajorPerformanceCaveat: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, travels ? 1.5 : 2));
   renderer.toneMapping = ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.08;
   renderer.shadowMap.enabled = true;
@@ -134,6 +148,7 @@ export function createStage(create: ModelFactory, options: StageOptions): Stage 
     },
     readout(text) { if (output && output.textContent !== text) output.textContent = text; },
     reducedMotion: () => reduced,
+    slide: () => spot ? (offset() / spot.width) * 2 * distance() * half * (spot.width / spot.height) : 0,
   };
 
   const model = create(tools);
@@ -158,22 +173,40 @@ export function createStage(create: ModelFactory, options: StageOptions): Stage 
     scene.add(floor);
   }
 
-  const labels = (model.labels ?? []).map(({ text, at, when }) => {
+  const labels = (model.labels ?? []).map(({ text, at, when, number, selected }) => {
     const node = document.createElement('div');
     node.className = 'model-label';
     const span = document.createElement('span');
-    span.textContent = text;
+    if (number) {
+      // Matches the numbered list beside the figure. See PartList.
+      span.dataset.numbered = '';
+      for (const [className, content] of [['part-number', String(number)], ['part-name', text]]) {
+        const part = document.createElement('span');
+        part.className = className;
+        part.textContent = content;
+        span.append(part);
+      }
+    } else span.textContent = text;
     node.append(span);
     overlay.append(node);
-    return { node, at, when };
+    return { node, at, when, selected, middle: span.offsetWidth / 2 };
   });
 
   const camera = new PerspectiveCamera(24, 1, reach / 50, reach * 60);
+  const half = Math.tan((camera.fov * Math.PI) / 360);
   let values = options.values;
   let yaw = view.yaw, targetYaw = view.yaw, pitch = view.pitch, targetPitch = view.pitch;
-  let visible = true, disposed = false, ready = false;
+  let visible = true, disposed = false, ready = false, compiled = false;
   let frame = 0, last = 0, ticks = 0, average = 16;
   const anchor = new Vector3();
+  let target: StageBox | null = null, spot: StageBox | null = null;
+  let entered = options.enter ? 0 : 1, simplified = false;
+  const shift = new Matrix4();
+
+  /** Distance that keeps the whole view in frame. Scenes may change their view as they move. */
+  const distance = () => Math.max(view.height / 2 / half, view.width / 2 / (half * camera.aspect)) + view.width * 0.2;
+  /** Pixels between the model and its place while it arrives. */
+  const offset = () => (1 - entered) ** 3 * canvas.clientWidth * (options.from === 'left' ? -1 : 1);
 
   function resize() {
     const { clientWidth, clientHeight } = canvas;
@@ -184,19 +217,29 @@ export function createStage(create: ModelFactory, options: StageOptions): Stage 
   }
 
   function render() {
+    if (!compiled || (travels && !spot)) return;
+    if (spot) { camera.aspect = spot.width / spot.height; camera.updateProjectionMatrix(); }
     if (model.moveCamera) model.moveCamera(camera);
     else {
-      const half = Math.tan((camera.fov * Math.PI) / 360);
-      const distance = Math.max(view.height / 2 / half, view.width / 2 / (half * camera.aspect)) + view.width * 0.2;
-      camera.position.set(0, view.center + Math.sin(pitch) * distance, Math.cos(pitch) * distance);
+      const away = distance();
+      camera.position.set(0, view.center + Math.sin(pitch) * away, Math.cos(pitch) * away);
       camera.lookAt(0, view.center, 0);
-      root.rotation.y = yaw;
+      root.rotation.y = yaw + (spot?.turn ?? 0);
+    }
+    if (spot) {
+      const { clientWidth, clientHeight } = canvas, away = offset();
+      const x = spot.width / clientWidth, y = spot.height / clientHeight;
+      shift.set(x, 0, 0, ((spot.x + away) / clientWidth) * 2 - 1, 0, y, 0, 1 - (spot.y / clientHeight) * 2, 0, 0, 1, 0, 0, 0, 0, 1);
+      camera.projectionMatrix.premultiply(shift);
+      camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
     }
     renderer.render(scene, camera);
-    for (const { node, at, when } of labels) {
+    for (const { node, at, when, selected, middle } of labels) {
       node.dataset.shown = String(when ? when() : true);
+      if (selected) node.dataset.selected = String(selected());
       at.getWorldPosition(anchor).project(camera);
-      const x = ((anchor.x + 1) / 2) * canvas.clientWidth;
+      const spotX = ((anchor.x + 1) / 2) * canvas.clientWidth;
+      const x = travels ? Math.min(canvas.clientWidth - middle - 4, Math.max(middle + 4, spotX)) : spotX;
       const y = ((1 - anchor.y) / 2) * canvas.clientHeight;
       node.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
     }
@@ -207,17 +250,32 @@ export function createStage(create: ModelFactory, options: StageOptions): Stage 
     frame = 0;
     // Below about 15 fps the still image is the better experience. The first frames compile shaders.
     if (++ticks > 10) average += (Math.min(now - last, 120) - average) * 0.05;
+    if (travels && !simplified && average > 40) {
+      simplified = true;
+      renderer.setPixelRatio(1);
+      renderer.shadowMap.enabled = sun.castShadow = false;
+      ticks = 0;
+      average = 16;
+    }
     if (average > 66) { options.onSlow(); return; }
     const dt = Math.min((now - last) / 1000, 0.05);
     last = now;
     yaw = reduced ? targetYaw : approach(yaw, targetYaw, 8, dt);
     pitch = reduced ? targetPitch : approach(pitch, targetPitch, 8, dt);
-    const busy = model.update(values, dt);
+    let busy = model.update(values, dt);
+    if (spot && target) {
+      if (entered < 1) { entered = Math.min(1, entered + dt / 1.4); busy = true; }
+      for (const key of ['x', 'y', 'width', 'height', 'turn'] as const) {
+        const close = key === 'turn' ? 0.001 : 0.4;
+        if (Math.abs(target[key] - spot[key]) < close) spot[key] = target[key];
+        else { spot[key] += (target[key] - spot[key]) * (1 - Math.exp(-dt * 11)); busy = true; }
+      }
+    }
     render();
     if (busy || yaw !== targetYaw || pitch !== targetPitch) request();
   }
   function request() {
-    if (disposed || frame || !visible || document.hidden) return;
+    if (disposed || !compiled || frame || !visible || document.hidden) return;
     frame = requestAnimationFrame(tick);
   }
   function wake() {
@@ -231,8 +289,13 @@ export function createStage(create: ModelFactory, options: StageOptions): Stage 
   document.addEventListener('visibilitychange', wake);
   resize();
   model.update(values, 0);
-  render();
-  wake();
+  // Shaders compile in the background, so a model that starts mid scroll does not freeze the page.
+  void renderer.compileAsync(scene, camera).catch(() => undefined).then(() => {
+    if (disposed) return;
+    compiled = true;
+    render();
+    wake();
+  });
 
   return {
     set(next) { values = next; wake(); },
@@ -244,6 +307,11 @@ export function createStage(create: ModelFactory, options: StageOptions): Stage 
     turn(x, y = 0) {
       targetYaw += x;
       targetPitch = clamp(targetPitch + y, 0.02, 1.25);
+      wake();
+    },
+    place(box, lock = false) {
+      target = box;
+      if (!spot || lock) spot = { ...box };
       wake();
     },
     dispose() {
@@ -269,3 +337,22 @@ export function createStage(create: ModelFactory, options: StageOptions): Stage 
     },
   };
 }
+
+/** Runs an interactive model in the scroll sequence. `swing` is how far it turns on the way to the steps. */
+export const travelling = (create: ModelFactory, { scale = 1.12, atTitle = 1.5, swing = 0.5, from }: { scale?: number; atTitle?: number; swing?: number; from?: 'left' | 'right' } = {}): JourneySceneFactory =>
+  (canvas, _labels, onReady, onSlow, { enter, overlay, output, values }) => {
+    const stage = createStage(create, { canvas, overlay, output, values, reduced: false, onReady, onSlow, travels: true, enter, from });
+    return {
+      direct({ rest, bay, arrive, dock }) {
+        const settle = ramp(arrive, 0, 1);
+        // A phone stacks the title above the model, so the model has to fit its own space there.
+        const beside = canvas.clientWidth >= 900, start = beside ? atTitle : Math.min(atTitle, 1.05);
+        const between = (key: 'x' | 'y' | 'width' | 'height') => mix(rest[key], bay[key], settle);
+        stage.place({ x: between('x'), y: between('y') - (beside ? rest.height * 0.1 * (1 - settle) : 0), width: between('width') * mix(start, scale, settle), height: between('height') * mix(start, scale, settle), turn: swing * (1 - settle) }, dock > 0);
+      },
+      set: stage.set,
+      setVisible: stage.setVisible,
+      turn: stage.turn,
+      dispose: stage.dispose,
+    };
+  };

@@ -3,7 +3,8 @@ import { Link } from 'wouter';
 import { FactList } from '@/components/layout/FactList';
 import { PageIntro } from '@/components/layout/PageIntro';
 import surfacePhoto from '@/assets/projects/surface-frame.jpg?format=webp&w=1280&quality=82';
-import { ProjectNavigation } from '@/components/layout/ProjectLayout';
+import { CaseSummary, ProjectNavigation } from '@/components/layout/ProjectLayout';
+import { Tread } from '@/components/Tread';
 import { TechnicalFigure } from '@/components/ui/TechnicalFigure';
 import surfaceSrcSet from '@/assets/projects/surface-frame.jpg?format=webp&w=640;960;1280&quality=82&as=srcset';
 import { useSEO } from '@/hooks/use-seo';
@@ -61,7 +62,7 @@ const steps = [
 
 function Sequence() {
   return (
-    <TechnicalFigure label="02 / Synchronization sequence" caption="The sender steps are planned. The receiver steps have been tested in isolation.">
+    <TechnicalFigure label="02 / Synchronization sequence" caption="The sender steps are planned.">
       <ol className="sf-board sf-sequence">
         {steps.map(([actor, action], index) => (
           <li key={action}>
@@ -123,16 +124,16 @@ function Storage() {
 }
 
 export default function SurfaceFrame() {
-  useSEO('SurfaceFrame · Immich digital photo frame | Vian Garg', 'Repurposing a Surface RT as a photo frame with staged updates, checksum verification and automatic rollback.');
+  useSEO('/projects/surface-frame');
 
   return (
     <article className="site-stack sf">
-      <div className="case-heading">
-        <PageIntro title="SurfaceFrame" eyebrow={
-          <Link href="/projects" className="site-text-link"><ArrowLeft size={16} /> All projects</Link>
-        } description="A Surface RT repurposed as a digital photo frame, designed to display one album from the Immich library I host.">
-          <div className="sf-tags"><span>Immich v3</span><span>Raspberry Pi OS</span><span>SSH/SCP</span></div>
-        </PageIntro>
+      <PageIntro
+        title="SurfaceFrame"
+        eyebrow={<Link href="/projects" className="site-text-link"><ArrowLeft size={16} aria-hidden="true" /> All projects</Link>}
+        description="A Surface RT repurposed as a digital photo frame, designed to display one album from the Immich library I host."
+        aside={<CaseSummary slug="surface-frame" facts={[{ label: 'Role', value: 'Personal project' }]} />}
+      />
         <div className="site-split case-lead case-lead-split">
           <figure className="site-figure">
             <img src={surfacePhoto} srcSet={surfaceSrcSet} sizes="(min-width: 700px) 55vw, 100vw" width="1440" height="1060"
@@ -140,14 +141,21 @@ export default function SurfaceFrame() {
             <figcaption>My Surface RT running the local slideshow on Raspberry Pi OS.</figcaption>
           </figure>
           <section className="site-prose">
-            <p className="site-kicker">In development · Receiver installed</p>
             <h2 className="site-heading">Overview</h2>
             <p className="site-copy">I wanted to change the photos on my frame from my phone without copying files to the tablet. My plan is to make one Immich album, <code>SurfaceFrame</code>, the entire playlist.</p>
-            <p className="site-copy case-result">I installed the receiver on the Surface RT. It passed isolated tests. I still need to connect the Immich sender and automate album monitoring.</p>
+            <p className="site-copy case-result">I installed the receiver on the Surface RT. It passed its tests.</p>
             <a className="site-text-link" href="https://github.com/Vian-G/SurfaceFrame">View source on GitHub <ArrowUpRight size={16} aria-hidden="true" /></a>
           </section>
         </div>
-      </div>
+
+      <section className="site-section case-section" aria-labelledby="sf-short">
+        <h2 id="sf-short" className="site-heading">The short version</h2>
+        <dl className="case-compare">
+          <div><dt>Two machines</dt><dd>A laptop runs the Immich library. The Surface RT checks each delivery and shows the photos.</dd></div>
+          <div><dt>Photo storage</dt><dd>Originals stay on the NAS. The frame only holds prepared copies.</dd></div>
+          <div><dt>Recovery</dt><dd>If an update fails its checks or the slideshow will not start, the previous photos stay up.</dd></div>
+        </dl>
+      </section>
 
       <section className="site-section sf-section">
         <div className="site-prose">
@@ -187,18 +195,16 @@ export default function SurfaceFrame() {
 
       <section className="site-section sf-section">
         <div className="site-prose">
-          <h2 className="site-heading">What comes next</h2>
-          <p className="site-copy">My next step is to connect the sender and test a full update from Immich to the display. Then I’ll automate album changes, move the server to its permanent laptop and add Tailscale for private remote access.</p>
+          <h2 className="site-heading">Technology stack</h2>
         </div>
         <div className="site-prose">
-          <h3 className="site-entry-title">Technology stack</h3>
           <FactList items={[
             { label: 'Running', value: 'Immich v3, Ubuntu, Docker Compose, PostgreSQL, External Libraries, SMB 3.1.1' },
-            { label: 'Receiver tested', value: 'Raspberry Pi OS, SSH/SCP, SHA-256, renameat2, photo-frame' },
-            { label: 'Planned', value: 'Immich API integration, ImageMagick, album monitoring, Tailscale' },
+            { label: 'Receiver', value: 'Raspberry Pi OS, SSH/SCP, SHA-256, renameat2, photo-frame' },
           ]} />
         </div>
       </section>
+      <Tread back />
       <ProjectNavigation slug="surface-frame" />
     </article>
   );

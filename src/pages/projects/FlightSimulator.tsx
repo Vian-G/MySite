@@ -1,11 +1,11 @@
 import { FlightModelDemo } from '@/components/ProjectModels';
 import { ProjectLayout } from '@/components/layout/ProjectLayout';
-import flightAnalytics from '@/assets/projects/flight-simulator-analytics.jpg?format=webp&w=1280&quality=82';
+import flightAnalytics from '@/assets/projects/flight-simulator-analytics.jpg?format=webp&w=1280&quality=82&as=metadata:src;width;height';
 import { flightSimulatorImage, flightSimulatorImageAlt } from '@/config/projects';
 import { useSEO } from '@/hooks/use-seo';
 
 export default function FlightSimulator() {
-  useSEO('Flight Simulator | Vian Garg', 'A six degree of freedom flight simulator built in Python and Ursina, awarded the AppLovin prize at TartanHacks.');
+  useSEO('/projects/flight-simulator');
 
   return (
     <ProjectLayout
@@ -23,7 +23,11 @@ export default function FlightSimulator() {
         'Connected the model to a 3D Ursina interface and optimized loading and runtime for low spec systems.',
       ]}
       approach={['Python', 'Ursina', '6 DOF flight dynamics', 'State space modeling']}
-      model={<FlightModelDemo />}
+      model={{
+        title: 'Fly the model',
+        intro: 'Each control nudges a state space model of a Cessna 172 flying near level cruise. The elevator changes pitch and speed. The ailerons and rudder change bank, heading, and sideslip. Watch the guided turn first, or take the controls.',
+        children: <FlightModelDemo />,
+      }}
       reinforced="Reduced load time by 8.37 seconds and won the $1,000 AppLovin prize at TartanHacks, which drew more than 1,200 competitors."
       photos={[
         { src: flightSimulatorImage, caption: 'The working simulator during a test flight.', altText: flightSimulatorImageAlt },

@@ -1,8 +1,8 @@
 import { ArrowRight } from 'lucide-react';
 import bellows from '@/assets/projects/aegisvest-bellows.png?format=webp&quality=90';
-import componentSamples from '@/assets/projects/aegisvest-component-samples.jpg?format=webp&w=1280&quality=82';
+import componentSamples from '@/assets/projects/aegisvest-component-samples.jpg?format=webp&w=1280&quality=82&as=metadata:src;width;height';
 import lattice from '@/assets/projects/aegisvest-lattice.png?format=webp&quality=90';
-import { AegisModel } from '@/components/ProjectModels';
+import { AegisJourney } from '@/components/ModelJourneys';
 import { ProjectLayout } from '@/components/layout/ProjectLayout';
 import { aegisVestPrototype } from '@/config/projects';
 import { useSEO } from '@/hooks/use-seo';
@@ -41,7 +41,7 @@ function AegisVestDiagram() {
 }
 
 export default function RethinkTheRink() {
-  useSEO('AegisVest · Rethink the Rink | Vian Garg', 'A hockey goalie chest protector concept with movement powered ventilation and a pentagonal impact lattice.');
+  useSEO('/projects/rethink-the-rink');
 
   return (
     <ProjectLayout
@@ -69,8 +69,8 @@ export default function RethinkTheRink() {
         'Compared stock foam, hexagonal, modified Kagome, and Type 5 pentagonal designs in impact simulations.',
       ]}
       approach={['Product design', 'Impact protection', 'Thermal management', 'Manufacturing design']}
-      model={<AegisModel />}
-      reinforced="In the team’s simulations, the Type 5 lattice spread force and absorbed energy better than stock foam. The next engineering step was testing a functional prototype made with the selected materials. Covestro licensed the team’s design. It was selected for potential commercialization with Bauer Hockey."
+      journey={{ title: 'Two mechanisms', Model: AegisJourney }}
+      reinforced="In the team’s simulations, the Type 5 lattice spread force and absorbed energy better than stock foam. Covestro licensed the team’s design. It was selected for potential commercialization with Bauer Hockey."
       photos={[
         { src: componentSamples, caption: 'The bellows mockup and lattice sample on display at the Make-a-Thon.', altText: 'Bellows mockup on a blue base next to a cutout lattice sample on a display table' },
       ]}
